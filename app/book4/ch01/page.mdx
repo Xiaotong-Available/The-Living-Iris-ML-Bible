@@ -1,0 +1,99 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import VectorBasicsPlay from '@/components/viz/VectorBasicsPlay';
+import RowColVectorPlay from '@/components/viz/RowColVectorPlay';
+import RGBVectorPlay from '@/components/viz/RGBVectorPlay';
+import LinearCombinationPlay from '@/components/viz/LinearCombinationPlay';
+import CentroidPlay from '@/components/viz/CentroidPlay';
+import GridTransformPlay from '@/components/viz/GridTransformPlay';
+import IrisScatterMatrix from '@/components/viz/IrisScatterMatrix';
+import DataProjection2D from '@/components/viz/DataProjection2D';
+import MatrixTransform2D from '@/components/viz/MatrixTransform2D';
+import WhyVectorPlay from '@/components/viz/WhyVectorPlay';
+
+<Hero 
+  title="Ch01 不止向量" 
+  subtitle="Vector and More · 数据的通用语言" 
+/>
+
+<WhyVectorPlay />
+
+<Section title="开篇" lead="刚才的游戏告诉我们：向量无处不在">
+
+花的测量值、屏幕颜色、GPS 位置——它们都是**向量**。
+
+向量是机器学习的**基础语言**：数据用向量表示，模型用向量计算，结果用向量输出。
+
+</Section>
+
+<Section title="1.1 向量基础" lead="🎯 目标：理解向量的两种表示——箭头和数组">
+
+<VectorBasicsPlay />
+
+</Section>
+
+<Section title="1.2 数据与矩阵" lead="🎯 目标：理解数据矩阵的行向量（样本）和列向量（特征）">
+
+<RowColVectorPlay />
+
+</Section>
+
+<Section title="1.3 RGB 颜色向量" lead="🎯 目标：体验向量在日常生活中的应用——颜色就是 3 维向量">
+
+<RGBVectorPlay />
+
+</Section>
+
+<Section title="1.4 线性组合" lead="🎯 目标：理解任意向量 = 基向量的加权和，系数就是坐标">
+
+<LinearCombinationPlay />
+
+</Section>
+
+<Section title="🔬 实验：探索鸢尾花数据" lead="🎯 目标：观察真实数据（150 朵花 × 4 个特征）如何分布">
+
+<IrisScatterMatrix />
+
+</Section>
+
+<Section title="🔬 实验：数据投影" lead="🎯 目标：理解投影——把高维数据「压扁」到低维">
+
+<DataProjection2D />
+
+</Section>
+
+<Section title="1.5 质心与去均值" lead="🎯 目标：理解质心（数据重心）和去均值（移到原点）">
+
+<CentroidPlay />
+
+</Section>
+
+<Section title="1.6 线性变换" lead="🎯 目标：理解矩阵如何「变形」空间——方格变平行四边形">
+
+<GridTransformPlay />
+
+</Section>
+
+<Section title="🔬 实验：矩阵变换圆" lead="🎯 目标：观察矩阵如何把圆变成椭圆">
+
+<MatrixTransform2D />
+
+</Section>
+
+<Section title="本章小结" lead="向量的多重身份">
+
+**向量的五种视角**：
+- **代数**：有序数组 [x₁, x₂, ...]ᵀ
+- **几何**：有方向的箭头
+- **数据**：一个样本的特征
+- **空间**：坐标点
+- **变换**：矩阵的输入/输出
+
+**核心公式**：
+- 数据矩阵 X：行是样本，列是特征
+- 线性组合：v = c₁e₁ + c₂e₂
+- 线性变换：y = Ax
+
+**📚 下一章**：Ch02 向量运算
+
+</Section>

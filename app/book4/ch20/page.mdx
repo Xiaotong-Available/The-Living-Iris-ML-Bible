@@ -1,0 +1,97 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import QuadraticFormPlay from '@/components/viz/QuadraticFormPlay';
+import ConicDiscriminantPlay from '@/components/viz/ConicDiscriminantPlay';
+import ConicRotationPlay from '@/components/viz/ConicRotationPlay';
+import ConicMatrixPlay from '@/components/viz/ConicMatrixPlay';
+import EccentricityPlay from '@/components/viz/EccentricityPlay';
+import WhyConicPlay from '@/components/viz/WhyConicPlay';
+
+<Hero 
+  title="Ch20 二次曲线" 
+  subtitle="Conic Sections · 矩阵特征值决定曲线形状" 
+/>
+
+<WhyConicPlay />
+
+<Section title="开篇" lead="二次型的几何就是二次曲线">
+
+<div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
+  <div className="bg-purple-50 rounded-xl p-3 text-center">
+    <div className="text-2xl mb-1">🔵</div>
+    <div className="font-bold text-purple-700 text-sm">圆</div>
+    <div className="text-xs text-slate-500">λ₁ = λ₂</div>
+  </div>
+  <div className="bg-blue-50 rounded-xl p-3 text-center">
+    <div className="text-2xl mb-1">⭕</div>
+    <div className="font-bold text-blue-700 text-sm">椭圆</div>
+    <div className="text-xs text-slate-500">λ₁, λ₂ 同号</div>
+  </div>
+  <div className="bg-amber-50 rounded-xl p-3 text-center">
+    <div className="text-2xl mb-1">🌙</div>
+    <div className="font-bold text-amber-700 text-sm">抛物线</div>
+    <div className="text-xs text-slate-500">Δ = 0</div>
+  </div>
+  <div className="bg-red-50 rounded-xl p-3 text-center">
+    <div className="text-2xl mb-1">♾️</div>
+    <div className="font-bold text-red-700 text-sm">双曲线</div>
+    <div className="text-xs text-slate-500">λ₁, λ₂ 异号</div>
+  </div>
+</div>
+
+</Section>
+
+<Section title="20.1 二次型" lead="🎯 目标：理解 xᵀAx = c 定义的曲线，A 的特征值决定形状">
+
+<QuadraticFormPlay />
+
+</Section>
+
+<Section title="20.2 判别式" lead="🎯 目标：掌握 Δ = B²-4AC 判断曲线类型：负→椭圆，零→抛物线，正→双曲线">
+
+<ConicDiscriminantPlay />
+
+</Section>
+
+<Section title="20.3 坐标旋转" lead="🎯 目标：理解旋转到主轴后消去交叉项 xy，得到标准形式">
+
+<ConicRotationPlay />
+
+</Section>
+
+<Section title="20.4 矩阵与形状" lead="🎯 目标：理解特征值的符号决定曲线开口方向">
+
+<ConicMatrixPlay />
+
+</Section>
+
+<Section title="20.5 离心率" lead="🎯 目标：理解离心率 e 如何统一描述圆锥曲线族">
+
+<EccentricityPlay />
+
+</Section>
+
+<Section title="本章小结" lead="二次曲线是线性代数与几何的完美结合">
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-slate-50 rounded-xl p-4">
+    <div className="font-bold text-slate-700 mb-2">判别规则</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• **Δ {'<'} 0**：椭圆（含圆）</div>
+      <div>• **Δ = 0**：抛物线</div>
+      <div>• **Δ {'>'} 0**：双曲线</div>
+    </div>
+  </div>
+  <div className="bg-pink-50 rounded-xl p-4">
+    <div className="font-bold text-pink-700 mb-2">矩阵视角</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• **λ₁, λ₂ 同号正** → 椭圆</div>
+      <div>• **λ₁, λ₂ 异号** → 双曲线</div>
+      <div>• **det(A) = 0** → 退化</div>
+    </div>
+  </div>
+</div>
+
+**📚 下一章**：Ch21 二次型与正定性
+
+</Section>

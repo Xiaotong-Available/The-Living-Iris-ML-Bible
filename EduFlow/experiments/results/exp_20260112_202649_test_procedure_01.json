@@ -1,0 +1,80 @@
+{
+  "experiment_id": "exp_20260112_202649_test_procedure_01",
+  "timestamp": "2026-01-12T20:26:49.547152",
+  "dsl_version": "v3",
+  "agent_version": "v5",
+  "test_node_id": "test_procedure_01",
+  "test_node": {
+    "node_id": "test_procedure_01",
+    "lesson_id": "test_lesson_001",
+    "node_type": "procedure_demo",
+    "title": "梯度下降的迭代步骤",
+    "knowledge_point": "梯度下降通过沿负梯度方向更新参数来最小化损失",
+    "knowledge_type": "procedure",
+    "learning_goal": "理解学习率对收敛速度和稳定性的影响",
+    "bloom_level": "apply",
+    "presentation_mode": "step_flow",
+    "interaction_level": "high",
+    "duration_min": 15,
+    "difficulty_level": "core",
+    "visual_intent": "动态展示参数在损失曲面上的移动，可调节学习率观察影响",
+    "theory_tags": [
+      "procedural_knowledge",
+      "parameter_exploration"
+    ],
+    "assessment_mode": "quick_quiz",
+    "agent_hooks": {
+      "html_agent": true,
+      "markdown_agent": false
+    },
+    "reveal_rule": "学习率过大会震荡，过小收敛慢，适中才能稳定收敛",
+    "manipulated_vars": [
+      "learning_rate",
+      "current_step"
+    ],
+    "observed_vars": [
+      "loss_value",
+      "parameter_position",
+      "convergence_status"
+    ],
+    "interaction_type": "step_player",
+    "layout_schema": "definition_plus_diagram",
+    "requires": [
+      "step-player",
+      "parameter-sweep"
+    ],
+    "expected_interactions": 8,
+    "description": "测试过程节点的步骤播放和参数调节"
+  },
+  "metrics": {
+    "has_edu_node_container": true,
+    "has_node_header": true,
+    "has_main_content": true,
+    "has_script": true,
+    "has_style": true,
+    "has_feedback": true,
+    "button_count": 5,
+    "input_count": 7,
+    "select_count": 1,
+    "textarea_count": 0,
+    "interaction_count": 13,
+    "has_event_listener": true,
+    "has_state_management": false,
+    "has_placeholder": false,
+    "has_forbidden_words": false,
+    "html_length": 22684,
+    "requires_satisfied": 1.0,
+    "requires_details": {
+      "step-player": true,
+      "parameter-sweep": true
+    },
+    "js_syntax_valid": true,
+    "generation_time_sec": 150.44671607017517,
+    "structure_score": 25,
+    "interaction_score": 25,
+    "content_score": 20,
+    "contract_score": 20,
+    "overall_score": 90
+  },
+  "html_file": "exp_20260112_202649_test_procedure_01.html"
+}

@@ -1,0 +1,157 @@
+{
+  "lesson_id": "L-1767771585647",
+  "title": "??????",
+  "metadata": {
+    "created_at": "2026-01-07T15:39:45.849842",
+    "target_students": "目标学习者画像:\n- 认知水平: apply级别 (应用知识解决问题)\n- 前置知识: 50%掌握程度\n- 难度期望: 核心级(适度挑战)\n- 交互偏好: medium\n- 学习目标: study",
+    "time_budget": 30,
+    "node_count": 3
+  },
+  "nodes": [
+    {
+      "node_id": "L-1767771585647-N01",
+      "node_type": "intro",
+      "kp": "[KP01] ??????的背景与动机",
+      "ped": {
+        "knowledge_type": "factual",
+        "bloom_level": "remember",
+        "difficulty_level": "core",
+        "duration_min": 10,
+        "theory_tags": [
+          "constructivism",
+          "scaffolding"
+        ]
+      },
+      "present": {
+        "presentation_mode": "narrative_with_visuals",
+        "interaction_level": "low",
+        "assessment_mode": "none",
+        "visual_intent": "通过实际案例引入??????的重要性和应用场景",
+        "presentation_guidance": {
+          "visuals": [
+            "timeline",
+            "real_world_examples"
+          ],
+          "interactions": [
+            "click_to_explore"
+          ],
+          "examples": [
+            "历史背景",
+            "现实应用"
+          ]
+        }
+      },
+      "adapt": {
+        "prerequisite_nodes": [],
+        "next_nodes": [
+          "L-1767771585647-N02"
+        ],
+        "adaptive_params": {
+          "can_skip": false,
+          "difficulty_adjustment": "none"
+        }
+      }
+    },
+    {
+      "node_id": "L-1767771585647-N02",
+      "node_type": "concept_explain",
+      "kp": "[KP02] ??????的核心原理",
+      "ped": {
+        "knowledge_type": "conceptual",
+        "bloom_level": "apply",
+        "difficulty_level": "core",
+        "duration_min": 10,
+        "theory_tags": [
+          "cognitive_load_theory"
+        ]
+      },
+      "present": {
+        "presentation_mode": "step_by_step",
+        "interaction_level": "medium",
+        "assessment_mode": "formative_check",
+        "visual_intent": "详细讲解??????的核心概念和工作原理",
+        "presentation_guidance": {
+          "visuals": [
+            "concept_diagram",
+            "flowchart",
+            "animation"
+          ],
+          "interactions": [
+            "parameter_adjustment",
+            "interactive_demo"
+          ],
+          "examples": [
+            "简单示例",
+            "对比分析"
+          ]
+        }
+      },
+      "adapt": {
+        "prerequisite_nodes": [
+          "L-1767771585647-N01"
+        ],
+        "next_nodes": [
+          "L-1767771585647-N03"
+        ],
+        "adaptive_params": {
+          "can_skip": false,
+          "difficulty_adjustment": "based_on_assessment"
+        }
+      }
+    },
+    {
+      "node_id": "L-1767771585647-N03",
+      "node_type": "example_walkthrough",
+      "kp": "[KP03] ??????的实际应用案例",
+      "ped": {
+        "knowledge_type": "procedural",
+        "bloom_level": "apply",
+        "difficulty_level": "core",
+        "duration_min": 10,
+        "theory_tags": [
+          "situated_learning"
+        ]
+      },
+      "present": {
+        "presentation_mode": "guided_practice",
+        "interaction_level": "high",
+        "assessment_mode": "practice_tasks",
+        "visual_intent": "通过具体案例展示??????的应用方法",
+        "presentation_guidance": {
+          "visuals": [
+            "step_by_step_demo",
+            "data_visualization"
+          ],
+          "interactions": [
+            "hands_on_practice",
+            "parameter_exploration"
+          ],
+          "examples": [
+            "完整案例",
+            "常见问题解决"
+          ]
+        }
+      },
+      "adapt": {
+        "prerequisite_nodes": [
+          "L-1767771585647-N02"
+        ],
+        "next_nodes": [],
+        "adaptive_params": {
+          "can_skip": false,
+          "difficulty_adjustment": "based_on_performance"
+        }
+      }
+    }
+  ],
+  "edges": [
+    {
+      "from": "L-1767771585647-N01",
+      "to": "L-1767771585647-N02"
+    },
+    {
+      "from": "L-1767771585647-N02",
+      "to": "L-1767771585647-N03"
+    }
+  ]
+}

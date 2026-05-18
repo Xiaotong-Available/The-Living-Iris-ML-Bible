@@ -1,0 +1,538 @@
+{
+  "categories": [
+    {
+      "category": "Statistical Learning",
+      "topics": [
+        {
+          "topic": "最大似然估计与最大后验估计",
+          "topic_context": "MLE/MAP 是统计学习中的核心参数估计方法。MLE 通过最大化似然函数估计参数，MAP 在 MLE 基础上引入先验分布。涵盖：频率派vs贝叶斯派、似然函数构造、梯度求解、正则化等价性。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["MLE", "MAP", "likelihood", "prior", "posterior"]
+        },
+        {
+          "topic": "PAC学习理论",
+          "topic_context": "Probably Approximately Correct Learning 框架，分析学习算法的样本复杂度和泛化能力。涵盖：可学习性定义、VC维、Rademacher复杂度、泛化界。",
+          "learner_preset": "grad_cs",
+          "keywords": ["PAC", "sample complexity", "VC dimension", "generalization"]
+        },
+        {
+          "topic": "变分推断与ELBO",
+          "topic_context": "用优化方法近似复杂的后验分布。ELBO（Evidence Lower BOund）是变分推断的核心目标函数。涵盖：KL散度、mean-field假设、重参数化技巧、ELBO推导。",
+          "learner_preset": "grad_cs",
+          "keywords": ["variational inference", "ELBO", "KL divergence", "posterior approximation"]
+        },
+        {
+          "topic": "期望最大化算法",
+          "topic_context": "EM算法是处理隐变量模型的经典方法。涵盖：E步（后验推断）、M步（参数更新）、收敛性证明、应用场景（GMM/HMM）。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["EM", "latent variable", "GMM", "HMM"]
+        },
+        {
+          "topic": "高斯混合模型",
+          "topic_context": "GMM 是聚类和密度估计的重要模型。涵盖：混合成分、责任度、EM训练、K-means作为特殊情况、软聚类vs硬聚类。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["GMM", "clustering", "EM", "soft assignment"]
+        },
+        {
+          "topic": "隐马尔可夫模型",
+          "topic_context": "HMM 是序列建模的经典方法。涵盖：状态转移矩阵、观测概率、前向-后向算法、Viterbi解码、Baum-Welch训练。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["HMM", "forward-backward", "Viterbi", "sequence modeling"]
+        },
+        {
+          "topic": "最大熵原理",
+          "topic_context": "在已知约束下，选择熵最大的分布。涵盖：信息熵、拉格朗日乘数法、指数族分布、最大熵分类器。",
+          "learner_preset": "grad_cs",
+          "keywords": ["maximum entropy", "exponential family", "constraints"]
+        },
+        {
+          "topic": "广义矩估计",
+          "topic_context": "Generalized Method of Moments（GMM）通过矩条件估计参数。涵盖：样本矩、理论矩、过识别、两阶段估计、Hansen J检验。",
+          "learner_preset": "grad_cs",
+          "keywords": ["GMM", "moment conditions", "overidentification"]
+        },
+        {
+          "topic": "伯努利分布与交叉熵",
+          "topic_context": "分类问题的核心概率模型。涵盖：伯努利分布、交叉熵损失、KL散度、softmax、多分类扩展。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["Bernoulli", "cross entropy", "softmax", "classification"]
+        },
+        {
+          "topic": "损失函数设计",
+          "topic_context": "深度学习中的损失函数选择。涵盖：MSE（回归）、交叉熵（分类）、KL散度（分布匹配）、InfoNCE（对比学习）、Triplet Loss（度量学习）。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["loss function", "MSE", "cross entropy", "InfoNCE", "triplet loss"]
+        }
+      ]
+    },
+    {
+      "category": "Regression and Bayesian Methods",
+      "topics": [
+        {
+          "topic": "线性回归与正则化",
+          "topic_context": "线性回归的三种形式：最小二乘（无约束）、岭回归（L2正则化）、Lasso回归（L1正则化）。涵盖：闭式解、梯度下降、特征选择、偏差-方差权衡。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["linear regression", "ridge", "lasso", "regularization"]
+        },
+        {
+          "topic": "贝叶斯线性回归",
+          "topic_context": "用贝叶斯框架处理线性回归。涵盖：参数先验、后验分布、预测分布、不确定性量化、与正则化的联系。",
+          "learner_preset": "grad_cs",
+          "keywords": ["Bayesian regression", "posterior", "uncertainty quantification"]
+        },
+        {
+          "topic": "高斯过程回归",
+          "topic_context": "非参数贝叶斯方法，函数空间上的概率分布。涵盖：核函数、协方差矩阵、后验推断、超参数优化、不确定性估计。",
+          "learner_preset": "grad_cs",
+          "keywords": ["Gaussian process", "kernel", "non-parametric", "uncertainty"]
+        }
+      ]
+    },
+    {
+      "category": "Sequential Models and Filtering",
+      "topics": [
+        {
+          "topic": "卡尔曼滤波",
+          "topic_context": "线性高斯系统的最优状态估计。涵盖：状态空间模型、预测步、更新步、卡尔曼增益、扩展卡尔曼滤波。",
+          "learner_preset": "grad_cs",
+          "keywords": ["Kalman filter", "state estimation", "linear dynamical system"]
+        },
+        {
+          "topic": "粒子滤波",
+          "topic_context": "非线性非高斯系统的蒙特卡洛状态估计。涵盖：重要性采样、粒子权重、重采样、粒子退化、Sequential Monte Carlo。",
+          "learner_preset": "grad_cs",
+          "keywords": ["particle filter", "importance sampling", "resampling"]
+        },
+        {
+          "topic": "狄利克雷过程",
+          "topic_context": "无限维的贝叶斯非参数方法。涵盖：stick-breaking构造、Chinese Restaurant Process、Dirichlet Process Mixture Model。",
+          "learner_preset": "phd",
+          "keywords": ["Dirichlet process", "non-parametric Bayes", "CRP"]
+        }
+      ]
+    },
+    {
+      "category": "MCMC and Sampling",
+      "topics": [
+        {
+          "topic": "蒙特卡洛采样基础",
+          "topic_context": "通过随机采样进行概率推断。涵盖：拒绝采样、重要性采样、Metropolis采样、接受率、详细平衡条件。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["Monte Carlo", "rejection sampling", "importance sampling", "Metropolis"]
+        },
+        {
+          "topic": "Metropolis-Hastings算法",
+          "topic_context": "MCMC的通用框架。涵盖：提议分布、接受概率、马尔可夫链、平稳分布、收敛诊断。",
+          "learner_preset": "grad_cs",
+          "keywords": ["Metropolis-Hastings", "MCMC", "proposal distribution"]
+        },
+        {
+          "topic": "吉布斯采样",
+          "topic_context": "条件分布采样的MCMC方法。涵盖：完全条件分布、坐标轮换、LDA训练、图模型推断。",
+          "learner_preset": "grad_cs",
+          "keywords": ["Gibbs sampling", "conditional distribution", "LDA"]
+        },
+        {
+          "topic": "切片采样",
+          "topic_context": "自适应的MCMC方法。涵盖：辅助变量、均匀采样、步长自适应、多元扩展。",
+          "learner_preset": "grad_cs",
+          "keywords": ["slice sampling", "auxiliary variable", "adaptive MCMC"]
+        },
+        {
+          "topic": "PageRank算法",
+          "topic_context": "网页排名的随机游走模型。涵盖：转移矩阵、平稳分布、阻尼因子、幂迭代法、马尔可夫链收敛。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["PageRank", "random walk", "stationary distribution"]
+        }
+      ]
+    },
+    {
+      "category": "Tree Search and Optimization",
+      "topics": [
+        {
+          "topic": "深度优先与广度优先搜索",
+          "topic_context": "图搜索的两种基本策略。涵盖：DFS栈实现、BFS队列实现、时间复杂度、空间复杂度、应用场景。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["DFS", "BFS", "graph search", "tree traversal"]
+        },
+        {
+          "topic": "模拟退火算法",
+          "topic_context": "基于热力学的全局优化方法。涵盖：退火过程、接受准则、温度调度、Metropolis准则、组合优化应用。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["simulated annealing", "global optimization", "temperature schedule"]
+        },
+        {
+          "topic": "A星搜索算法",
+          "topic_context": "启发式最短路径搜索。涵盖：评估函数f=g+h、可采纳性、一致性、优先队列、路径规划应用。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["A*", "heuristic search", "path planning"]
+        },
+        {
+          "topic": "分支定界法",
+          "topic_context": "组合优化的精确算法。涵盖：上界/下界、剪枝策略、搜索树、整数规划、旅行商问题。",
+          "learner_preset": "grad_cs",
+          "keywords": ["branch and bound", "combinatorial optimization", "pruning"]
+        },
+        {
+          "topic": "蒙特卡洛树搜索",
+          "topic_context": "AlphaGo使用的决策算法。涵盖：选择（UCB）、扩展、模拟、回传、exploration-exploitation权衡。",
+          "learner_preset": "grad_cs",
+          "keywords": ["MCTS", "UCB", "AlphaGo", "game tree"]
+        }
+      ]
+    },
+    {
+      "category": "Kernel Methods and SVM",
+      "topics": [
+        {
+          "topic": "核密度估计",
+          "topic_context": "非参数密度估计方法。涵盖：核函数选择、带宽优化、多维扩展、KDE vs 直方图。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["kernel density estimation", "bandwidth", "non-parametric"]
+        },
+        {
+          "topic": "支持向量机",
+          "topic_context": "最大间隔分类器。涵盖：线性SVM、软间隔、核技巧、RBF核、对偶问题、支持向量。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["SVM", "kernel trick", "maximum margin", "RBF kernel"]
+        },
+        {
+          "topic": "核函数理论",
+          "topic_context": "核方法的数学基础。涵盖：正定核、Mercer定理、RKHS、核组合、核设计。",
+          "learner_preset": "grad_cs",
+          "keywords": ["kernel function", "RKHS", "Mercer theorem"]
+        }
+      ]
+    },
+    {
+      "category": "Dimensionality Reduction",
+      "topics": [
+        {
+          "topic": "奇异值分解",
+          "topic_context": "矩阵分解的瑞士军刀。涵盖：SVD定理、几何解释、低秩近似、Moore-Penrose伪逆、应用（图像压缩/推荐系统）。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["SVD", "matrix decomposition", "low-rank approximation"]
+        },
+        {
+          "topic": "主成分分析",
+          "topic_context": "最大化方差的线性降维。涵盖：协方差矩阵、特征分解、主成分、碎石图、白化变换、与SVD的关系。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["PCA", "variance", "eigendecomposition", "dimensionality reduction"]
+        },
+        {
+          "topic": "典型相关分析",
+          "topic_context": "寻找两组变量间的相关性。涵盖：CCA目标函数、广义特征值问题、应用（多视角学习/跨模态检索）。",
+          "learner_preset": "grad_cs",
+          "keywords": ["CCA", "correlation", "multi-view learning"]
+        },
+        {
+          "topic": "偏最小二乘法",
+          "topic_context": "回归与降维结合的方法。涵盖：PLS vs PCA、潜变量、NIPALS算法、化学计量学应用。",
+          "learner_preset": "grad_cs",
+          "keywords": ["PLS", "latent variable", "regression"]
+        },
+        {
+          "topic": "邻域成分分析",
+          "topic_context": "度量学习方法。涵盖：NCA目标函数、梯度下降、k-NN分类、特征加权。",
+          "learner_preset": "grad_cs",
+          "keywords": ["NCA", "metric learning", "k-NN"]
+        }
+      ]
+    },
+    {
+      "category": "Statistical Tests",
+      "topics": [
+        {
+          "topic": "线性判别分析与二次判别分析",
+          "topic_context": "生成式分类器。涵盖：LDA假设（共享协方差）、QDA（独立协方差）、决策边界、与logistic回归的关系。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["LDA", "QDA", "generative classifier"]
+        },
+        {
+          "topic": "方差分析",
+          "topic_context": "多组均值比较。涵盖：组间方差、组内方差、F统计量、单因素/多因素ANOVA、事后检验。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["ANOVA", "F-test", "variance decomposition"]
+        },
+        {
+          "topic": "假设检验全景",
+          "topic_context": "统计推断的核心工具。涵盖：t检验（均值）、F检验（方差）、卡方检验（独立性）、p值、I型/II型错误。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["hypothesis testing", "t-test", "chi-square", "p-value"]
+        },
+        {
+          "topic": "协方差与相关分析",
+          "topic_context": "变量关系的度量。涵盖：协方差定义、皮尔逊相关系数、偏相关、协方差矩阵、相关 vs 因果。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["covariance", "correlation", "Pearson"]
+        }
+      ]
+    },
+    {
+      "category": "Distance Metrics",
+      "topics": [
+        {
+          "topic": "Wasserstein距离",
+          "topic_context": "最优传输理论中的距离度量。涵盖：Earth Mover's Distance、1-Wasserstein vs 2-Wasserstein、Kantorovich对偶、生成模型应用（WGAN）。",
+          "learner_preset": "grad_cs",
+          "keywords": ["Wasserstein", "optimal transport", "earth mover distance"]
+        }
+      ]
+    },
+    {
+      "category": "Math Basics - Transforms",
+      "topics": [
+        {
+          "topic": "快速傅里叶变换",
+          "topic_context": "信号处理的核心算法。涵盖：DFT定义、FFT算法（Cooley-Tukey）、复杂度O(n log n)、频域分析、应用（音频/图像处理）。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["FFT", "DFT", "frequency domain", "signal processing"]
+        },
+        {
+          "topic": "泰勒级数展开",
+          "topic_context": "函数的多项式近似。涵盖：泰勒公式、麦克劳林级数、收敛半径、常用函数展开（e^x, sin, cos）、应用（梯度近似）。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["Taylor series", "polynomial approximation", "convergence"]
+        }
+      ]
+    },
+    {
+      "category": "Math Basics - Linear Algebra",
+      "topics": [
+        {
+          "topic": "理解矩阵",
+          "topic_context": "矩阵的几何直觉。涵盖：线性变换、基变换、行列式（体积缩放）、秩（维度压缩）、可逆性、3Blue1Brown视角。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["matrix", "linear transformation", "determinant", "rank"]
+        },
+        {
+          "topic": "抽象向量空间",
+          "topic_context": "从具体向量到函数空间。涵盖：向量空间公理、线性独立、基与维数、函数作为向量、内积空间、3Blue1Brown视角。",
+          "learner_preset": "grad_cs",
+          "keywords": ["vector space", "basis", "dimension", "function space"]
+        },
+        {
+          "topic": "矩阵的四个子空间",
+          "topic_context": "线性代数的核心定理。涵盖：列空间、零空间、行空间、左零空间、秩-零化度定理、最小二乘几何解释。",
+          "learner_preset": "grad_cs",
+          "keywords": ["four fundamental subspaces", "column space", "null space"]
+        },
+        {
+          "topic": "矩阵分解全景",
+          "topic_context": "矩阵分解的六种形式。涵盖：特征分解、SVD、LU分解、QR分解、Cholesky分解、适用条件、应用场景。",
+          "learner_preset": "grad_cs",
+          "keywords": ["matrix decomposition", "eigendecomposition", "SVD", "LU", "QR", "Cholesky"]
+        }
+      ]
+    },
+    {
+      "category": "Math Basics - Calculus",
+      "topics": [
+        {
+          "topic": "微积分的本质",
+          "topic_context": "微积分的几何直觉。涵盖：导数（瞬时变化率）、积分（累积）、微分方程、链式法则、3Blue1Brown视角。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["calculus", "derivative", "integral", "chain rule"]
+        },
+        {
+          "topic": "向量微积分",
+          "topic_context": "多元函数的微积分。涵盖：梯度、散度、旋度、Jacobian矩阵、Hessian矩阵、方向导数、梯度下降。",
+          "learner_preset": "grad_cs",
+          "keywords": ["vector calculus", "gradient", "Jacobian", "Hessian"]
+        },
+        {
+          "topic": "矩阵微积分",
+          "topic_context": "深度学习中的矩阵求导。涵盖：标量对向量/矩阵求导、迹技巧、Kronecker积、常用公式（线性回归/神经网络）。",
+          "learner_preset": "grad_cs",
+          "keywords": ["matrix calculus", "trace trick", "Kronecker product"]
+        },
+        {
+          "topic": "拉格朗日乘数法",
+          "topic_context": "约束优化的经典方法。涵盖：拉格朗日函数、KKT条件、等式/不等式约束、对偶问题、SVM应用。",
+          "learner_preset": "grad_cs",
+          "keywords": ["Lagrangian", "KKT", "constrained optimization"]
+        },
+        {
+          "topic": "对偶理论",
+          "topic_context": "优化的对偶视角。涵盖：原问题/对偶问题、强对偶/弱对偶、Slater条件、对偶间隙、凸优化。",
+          "learner_preset": "phd",
+          "keywords": ["duality", "primal-dual", "convex optimization"]
+        }
+      ]
+    },
+    {
+      "category": "Milestone AI - Contrastive Learning",
+      "topics": [
+        {
+          "topic": "对比学习框架",
+          "topic_context": "自监督学习的核心范式。涵盖：SimCLR、MoCo、正负样本构造、InfoNCE损失、Triplet Loss、度量学习。",
+          "learner_preset": "grad_cs",
+          "keywords": ["contrastive learning", "SimCLR", "MoCo", "InfoNCE"]
+        }
+      ]
+    },
+    {
+      "category": "Milestone AI - Manifold Learning",
+      "topics": [
+        {
+          "topic": "流形学习技术",
+          "topic_context": "非线性降维方法。涵盖：MDS、ISOMAP、局部线性嵌入（LLE）、t-SNE、UMAP、流形假设、邻域保持。",
+          "learner_preset": "grad_cs",
+          "keywords": ["manifold learning", "t-SNE", "UMAP", "ISOMAP", "LLE"]
+        }
+      ]
+    },
+    {
+      "category": "Milestone AI - Autoencoders",
+      "topics": [
+        {
+          "topic": "自编码器家族",
+          "topic_context": "生成模型的重要分支。涵盖：VAE（重参数化技巧）、HVAE（层次化）、NVAE、VQ-VAE（向量量化）、MAE（掩码自编码）。",
+          "learner_preset": "grad_cs",
+          "keywords": ["autoencoder", "VAE", "VQ-VAE", "masked autoencoder"]
+        }
+      ]
+    },
+    {
+      "category": "Milestone AI - Diffusion Models",
+      "topics": [
+        {
+          "topic": "扩散模型",
+          "topic_context": "当前最强的生成模型。涵盖：DDPM（前向/逆向过程）、DDIM（加速采样）、Score-based models、Stable Diffusion、Rectified Flow。",
+          "learner_preset": "grad_cs",
+          "keywords": ["diffusion model", "DDPM", "DDIM", "Stable Diffusion", "score matching"]
+        }
+      ]
+    },
+    {
+      "category": "Milestone AI - GANs",
+      "topics": [
+        {
+          "topic": "生成对抗网络",
+          "topic_context": "对抗训练的生成模型。涵盖：GAN原理、WGAN（Wasserstein距离）、StyleGAN（风格控制）、训练稳定性、模式崩溃。",
+          "learner_preset": "grad_cs",
+          "keywords": ["GAN", "WGAN", "StyleGAN", "adversarial training"]
+        }
+      ]
+    },
+    {
+      "category": "Milestone AI - Graph Neural Networks",
+      "topics": [
+        {
+          "topic": "图神经网络",
+          "topic_context": "图结构数据的深度学习。涵盖：随机游走（DeepWalk/node2vec）、消息传递（GCN/GraphSage）、注意力机制（GAT）、图表示学习。",
+          "learner_preset": "grad_cs",
+          "keywords": ["GNN", "GCN", "GraphSage", "GAT", "node2vec"]
+        }
+      ]
+    },
+    {
+      "category": "Milestone AI - NLP",
+      "topics": [
+        {
+          "topic": "词嵌入技术",
+          "topic_context": "词的分布式表示。涵盖：TF-IDF、Word2vec（CBOW/Skip-gram）、负采样、词向量运算（king - man + woman ≈ queen）。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["word embedding", "Word2vec", "CBOW", "Skip-gram"]
+        },
+        {
+          "topic": "Transformer与预训练模型",
+          "topic_context": "NLP的革命性架构。涵盖：自注意力机制、位置编码、BERT（双向）、GPT（自回归）、ELMo、预训练-微调范式。",
+          "learner_preset": "grad_cs",
+          "keywords": ["Transformer", "attention", "BERT", "GPT", "pre-training"]
+        },
+        {
+          "topic": "循环神经网络与序列建模",
+          "topic_context": "RNN家族。涵盖：vanilla RNN、LSTM、GRU、Seq2Seq、编码器-解码器、注意力机制起源。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["RNN", "LSTM", "Seq2Seq", "encoder-decoder"]
+        }
+      ]
+    },
+    {
+      "category": "Milestone AI - Reinforcement Learning",
+      "topics": [
+        {
+          "topic": "深度强化学习",
+          "topic_context": "RL与深度学习结合。涵盖：DQN（值函数逼近）、DDPG/TD3（actor-critic）、SAC（熵正则化）、策略梯度、探索-利用。",
+          "learner_preset": "grad_cs",
+          "keywords": ["reinforcement learning", "DQN", "DDPG", "SAC", "policy gradient"]
+        }
+      ]
+    },
+    {
+      "category": "Python - System",
+      "topics": [
+        {
+          "topic": "Python系统级编程",
+          "topic_context": "sys和os模块。涵盖：命令行参数、环境变量、路径操作、进程管理、异常处理、with语句。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["sys", "os", "argparse", "pathlib"]
+        }
+      ]
+    },
+    {
+      "category": "Python - Data Science",
+      "topics": [
+        {
+          "topic": "NumPy数组计算",
+          "topic_context": "科学计算的基础库。涵盖：ndarray、广播、向量化、索引切片、线性代数、随机数生成。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["NumPy", "ndarray", "broadcasting", "vectorization"]
+        },
+        {
+          "topic": "Pandas数据处理",
+          "topic_context": "结构化数据分析。涵盖：DataFrame、Series、数据清洗、分组聚合、时间序列、merge/join。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["Pandas", "DataFrame", "data cleaning", "groupby"]
+        },
+        {
+          "topic": "PyTorch深度学习",
+          "topic_context": "动态计算图框架。涵盖：Tensor、autograd、nn.Module、优化器、数据加载、GPU加速。",
+          "learner_preset": "grad_cs",
+          "keywords": ["PyTorch", "autograd", "neural network", "GPU"]
+        }
+      ]
+    },
+    {
+      "category": "Python - Visualization",
+      "topics": [
+        {
+          "topic": "Matplotlib与Seaborn可视化",
+          "topic_context": "静态图表绘制。涵盖：matplotlib基础、seaborn统计图、子图布局、样式定制、保存导出。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["matplotlib", "seaborn", "visualization", "plotting"]
+        },
+        {
+          "topic": "Plotly交互式可视化",
+          "topic_context": "动态交互图表。涵盖：plotly.express、plotly.graph_objects、cufflinks、Dash应用、3D可视化。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["Plotly", "interactive visualization", "Dash"]
+        },
+        {
+          "topic": "Streamlit应用开发",
+          "topic_context": "快速构建数据应用。涵盖：st组件、缓存机制、session_state、部署、widgets。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["Streamlit", "web app", "deployment"]
+        }
+      ]
+    },
+    {
+      "category": "Python - Advanced",
+      "topics": [
+        {
+          "topic": "Python高级数据结构",
+          "topic_context": "collections与itertools。涵盖：Counter、defaultdict、deque、namedtuple、itertools组合、functools装饰器。",
+          "learner_preset": "grad_cs",
+          "keywords": ["collections", "itertools", "functools", "decorator"]
+        },
+        {
+          "topic": "Python调试与日志",
+          "topic_context": "调试工具链。涵盖：PySnooper、snoop、TorchSnooper、loguru、异常追踪、性能分析。",
+          "learner_preset": "undergrad_cs",
+          "keywords": ["debugging", "logging", "PySnooper", "loguru"]
+        }
+      ]
+    }
+  ]
+}

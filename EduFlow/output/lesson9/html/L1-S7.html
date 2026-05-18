@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L1-S7</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .edu-node {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .node-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .node-title {
+            font-size: 2em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .node-meta span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-main-content {
+            padding: 40px;
+        }
+
+        /* 概念图样式 */
+        .concept-map-container {
+            position: relative;
+            min-height: 400px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .concept-node {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .concept-node:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .concept-node.central {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.2em;
+            text-align: center;
+            margin: 20px auto;
+            max-width: 400px;
+        }
+
+        .concept-node h3, .concept-node h4 {
+            margin-bottom: 10px;
+            color: inherit;
+        }
+
+        .related-concepts, .sub-nodes {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .related-concepts .concept-node, .sub-nodes .concept-node {
+            animation-delay: calc(var(--index, 0) * 0.1s);
+        }
+
+        .sub-nodes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 评估部分样式 */
+        .assessment-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .assessment-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .inline-question {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-options, .inline-options {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .question-options li, .inline-options li {
+            margin: 12px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .question-options li:hover, .inline-options li:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .question-options label, .inline-options label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .question-options input[type="radio"], .inline-options input[type="radio"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .inline-options li label {
+            width: 100%;
+        }
+
+        .inline-options li label span {
+            flex: 1;
+        }
+
+        .submit-check-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .submit-check-btn:active {
+            transform: translateY(0);
+        }
+
+        .feedback-placeholder {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-placeholder.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback-placeholder.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* 导航样式 */
+        .node-navigation {
+            padding: 30px;
+            background: #f8f9fa;
+            text-align: center;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .next-node-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .next-node-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        /* SVG连接线样式 */
+        .connection-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-lines line {
+            stroke: #667eea;
+            stroke-width: 2;
+            stroke-dasharray: 5,5;
+            animation: dash 2s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .node-main-content {
+                padding: 20px;
+            }
+
+            .concept-map-container {
+                padding: 15px;
+            }
+
+            .related-concepts {
+                grid-template-columns: 1fr;
+            }
+
+            .node-title {
+                font-size: 1.5em;
+            }
+        }
+
+        /* 其他节点类型的样式 */
+        section[data-node-id] {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .scenario-intro {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .scenario-intro h2 {
+            margin-bottom: 15px;
+        }
+
+        .interactive-placeholder {
+            margin-top: 20px;
+            min-height: 200px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .meta-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .meta-info p {
+            margin: 0;
+        }
+
+        .duration {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <section class="edu-node" data-node-id="L1-S7" data-knowledge-type="procedure">
+  <div class="node-header">
+    <h1 class="node-title">动手练习：构建回归模型</h1>
+    <div class="node-meta">
+      <span>时长: 20分钟</span>
+      <span>step_flow</span>
+      <div class="theory-tags">
+        <span class="tag">Active Learning</span>
+        <span class="tag">Mastery Learning</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="node-main-content wizard-layout-with-sidebar">
+    <!-- 进度条和步骤概览 -->
+    <div class="progress-stepper" data-section-type="progress">
+      <div class="step-indicator active" data-step="1">
+        <span class="step-number">1</span>
+        <span class="step-label">数据准备</span>
+      </div>
+      <div class="step-indicator" data-step="2">
+        <span class="step-number">2</span>
+        <span class="step-label">特征工程</span>
+      </div>
+      <div class="step-indicator" data-step="3">
+        <span class="step-number">3</span>
+        <span class="step-label">模型训练</span>
+      </div>
+      <div class="step-indicator" data-step="4">
+        <span class="step-number">4</span>
+        <span class="step-label">模型评估</span>
+      </div>
+      <div class="step-indicator" data-step="5">
+        <span class="step-number">5</span>
+        <span class="step-label">结果解释</span>
+      </div>
+    </div>
+
+    <!-- 分步演示区 -->
+    <div class="step-demonstration" data-section-type="demonstration">
+      <div class="current-step-card" id="step1">
+        <h3>步骤 1：数据准备与探索</h3>
+        <p>首先加载并检查数据质量，处理缺失值和异常值。多元回归模型假设数据满足线性关系、独立性、同方差性和正态性。</p>
+        
+        <div class="code-block">
+          <pre><code># 加载数据
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import StandardScaler
+
+# 检查缺失值
+df.isnull().sum()
+# 处理缺失值：均值填充
+df.fillna(df.mean(), inplace=True)</code></pre>
+        </div>
+
+        <div class="formula-box">
+          <h4>多元回归模型公式：</h4>
+          <div class="formula">
+            Y = β₀ + β₁X₁ + β₂X₂ + ... + βₚXₚ + ε
+          </div>
+          <p>其中 Y 是因变量，X₁...Xₚ 是自变量，β₀ 是截距，β₁...βₚ 是回归系数，ε 是误差项</p>
+        </div>
+
+        <div class="action-buttons">
+          <button class="btn-secondary" onclick="previousStep()">上一步</button>
+          <button class="btn-primary" onclick="nextStep()">下一步</button>
+        </div>
+      </div>
+
+      <!-- 常见错误提示侧边栏 -->
+      <div class="error-tips-sidebar" data-section-type="tips">
+        <h4>常见错误提示</h4>
+        <div class="error-tip">
+          <strong>错误1：忽略数据分布检查</strong>
+          <p>未检查自变量的分布，可能导致模型违反正态性假设。解决方案：使用直方图或Q-Q图检查分布。</p>
+        </div>
+        <div class="error-tip">
+          <strong>错误2：直接删除缺失值</strong>
+          <p>盲目删除缺失值可能损失重要信息。建议：根据缺失比例选择填充或删除策略。</p>
+        </div>
+        <div class="error-tip">
+          <strong>错误3：未处理异常值</strong>
+          <p>异常值会严重影响回归系数。建议：使用箱线图识别并处理异常值。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 我做/我们做/你做 三栏布局 -->
+    <div class="practice-section" data-section-type="practice">
+      <div class="practice-column i-do">
+        <h4>我做：教师演示</h4>
+        <div class="demo-content">
+          <p>教师完整演示房价预测模型的构建过程，使用波士顿房价数据集。</p>
+          <div class="demo-result">
+            <strong>模型性能：</strong>
+            <p>R² = 0.741</p>
+            <p>调整R² = 0.734</p>
+            <p>F统计量 = 108.6 (p < 0.001)</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-column we-do">
+        <h4>我们做：协作练习</h4>
+        <p>请将以下步骤按正确顺序排列（拖拽排序）：</p>
+        <div class="sortable-list" id="sortableSteps">
+          <div class="sortable-item" draggable="true" data-id="1">标准化特征数据</div>
+          <div class="sortable-item" draggable="true" data-id="2">划分训练集和测试集</div>
+          <div class="sortable-item" draggable="true" data-id="3">计算VIF检测多重共线性</div>
+          <div class="sortable-item" draggable="true" data-id="4">拟合线性回归模型</div>
+          <div class="sortable-item" draggable="true" data-id="5">评估模型性能指标</div>
+        </div>
+        <button class="btn-secondary" onclick="resetSort()">重置顺序</button>
+        <button class="btn-primary" onclick="checkSort()">检查答案</button>
+        <div class="feedback-placeholder" aria-live="polite"></div>
+      </div>
+
+      <div class="practice-column you-do">
+        <h4>你做：独立任务</h4>
+        <p>使用学生成绩数据集，构建预测期末成绩的多元回归模型。</p>
+        <div class="task-hints">
+          <h5>任务提示：</h5>
+          <ul>
+            <li>选择至少3个相关特征（如学习时长、作业完成率、期中成绩）</li>
+            <li>检查特征间的相关性</li>
+            <li>记录R²值并判断模型质量</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快速测验 -->
+    <section class="assessment-section quick-quiz" data-section-type="assessment">
+      <h3>快速测验</h3>
+      <div class="quiz-questions">
+        <div class="quiz-item">
+          <p><strong>问题1：</strong>在多元回归中，如果VIF值大于10，说明什么？</p>
+          <ul class="question-options">
+            <li><label><input type="radio" name="q1" value="a"><span>特征之间存在严重多重共线性</span></label></li>
+            <li><label><input type="radio" name="q1" value="b"><span>模型拟合效果很好</span></label></li>
+            <li><label><input type="radio" name="q1" value="c"><span>需要增加更多特征</span></label></li>
+          </ul>
+        </div>
+        <div class="quiz-item">
+          <p><strong>问题2：</strong>调整R²值相比普通R²值的优势是什么？</p>
+          <ul class="question-options">
+            <li><label><input type="radio" name="q2" value="a"><span>数值总是更大</span></label></li>
+            <li><label><input type="radio" name="q2" value="b"><span>考虑了特征数量，避免过拟合惩罚</span></label></li>
+            <li><label><input type="radio" name="q2" value="c"><span>计算更简单</span></label></li>
+          </ul>
+        </div>
+        <div class="quiz-item">
+          <p><strong>问题3：</strong>模型R²值为0.65，说明什么？</p>
+          <ul class="question-options">
+            <li><label><input type="radio" name="q3" value="a"><span>模型解释了65%的因变量变异</span></label></li>
+            <li><label><input type="radio" name="q3" value="b"><span>模型预测准确率65%</span></label></li>
+            <li><label><input type="radio" name="q3" value="c"><span>模型误差为35%</span></label></li>
+          </ul>
+        </div>
+      </div>
+      <button class="submit-check-btn" onclick="submitQuiz()">提交答案</button>
+      <div class="feedback-placeholder" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script>
+    // 步骤导航
+    let currentStep = 1;
+    const totalSteps = 5;
+    
+    function nextStep() {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateStepDisplay();
+      }
+    }
+    
+    function previousStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        updateStepDisplay();
+      }
+    }
+    
+    function updateStepDisplay() {
+      // 更新进度指示器
+      document.querySelectorAll('.step-indicator').forEach((indicator, index) => {
+        if (index + 1 <= currentStep) {
+          indicator.classList.add('active');
+        } else {
+          indicator.classList.remove('active');
+        }
+      });
+      
+      // 更新步骤内容（这里简化处理，实际应加载对应步骤内容）
+      const stepCard = document.querySelector('.current-step-card');
+      stepCard.innerHTML = getStepContent(currentStep);
+    }
+    
+    function getStepContent(step) {
+      const steps = {
+        1: `
+          <h3>步骤 1：数据准备与探索</h3>
+          <p>首先加载并检查数据质量，处理缺失值和异常值。多元回归模型假设数据满足线性关系、独立性、同方差性和正态性。</p>
+          <div class="code-block">
+            <pre><code># 加载数据
+import pandas as pd
+import numpy as np
+from sklearn.preprocessing import StandardScaler
+
+# 检查缺失值
+df.isnull().sum()
+# 处理缺失值：均值填充
+df.fillna(df.mean(), inplace=True)</code></pre>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-secondary" onclick="previousStep()">上一步</button>
+            <button class="btn-primary" onclick="nextStep()">下一步</button>
+          </div>
+        `,
+        2: `
+          <h3>步骤 2：特征选择与工程</h3>
+          <p>选择相关特征并进行标准化处理。使用相关性分析和VIF检测多重共线性。</p>
+          <div class="code-block">
+            <pre><code># 计算相关系数矩阵
+corr_matrix = df.corr()
+# VIF检测
+from statsmodels.stats.outliers_influence import variance_inflation_factor
+vif = pd.DataFrame()
+vif["VIF"] = [variance_inflation_factor(X.values, i) for i in range(X.shape[1])]</code></pre>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-secondary" onclick="previousStep()">上一步</button>
+            <button class="btn-primary" onclick="nextStep()">下一步</button>
+          </div>
+        `,
+        3: `
+          <h3>步骤 3：模型训练</h3>
+          <p>使用训练数据拟合多元回归模型。公式：β = (X'X)⁻¹X'Y</p>
+          <div class="code-block">
+            <pre><code># 划分数据集
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2)
+
+# 训练模型
+from sklearn.linear_model import LinearRegression
+model = LinearRegression()
+model.fit(X_train, y_train)</code></pre>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-secondary" onclick="previousStep()">上一步</button>
+            <button class="btn-primary" onclick="nextStep()">下一步</button>
+          </div>
+        `,
+        4: `
+          <h3>步骤 4：模型评估</h3>
+          <p>使用R²、调整R²、RMSE等指标评估模型性能。</p>
+          <div class="code-block">
+            <pre><code># 预测和评估
+y_pred = model.predict(X_test)
+from sklearn.metrics import r2_score, mean_squared_error
+r2 = r2_score(y_test, y_pred)
+rmse = np.sqrt(mean_squared_error(y_test, y_pred))
+
+# 调整R²计算
+n, p = X_test.shape
+adj_r2 = 1 - (1-r2)*(n-1)/(n-p-1)</code></pre>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-secondary" onclick="previousStep()">上一步</button>
+            <button class="btn-primary" onclick="nextStep()">下一步</button>
+          </div>
+        `,
+        5: `
+          <h3>步骤 5：结果解释</h3>
+          <p>解释回归系数的含义，分析特征重要性。</p>
+          <div class="code-block">
+            <pre><code># 查看系数
+coefficients = pd.DataFrame({
+    'Feature': X.columns,
+    'Coefficient': model.coef_
+})
+# 标准化系数比较重要性
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+model_scaled = LinearRegression()
+model_scaled.fit(X_scaled, y)</code></pre>
+          </div>
+          <div class="action-buttons">
+            <button class="btn-secondary" onclick="previousStep()">上一步</button>
+            <button class="btn-primary" onclick="nextStep()">完成</button>
+          </div>
+        `
+      };
+      return steps[step] || steps[1];
+    }
+    
+    // 拖拽排序功能
+    (function() {
+      let draggedElement = null;
+      const sortableList = document.getElementById('sortableSteps');
+      if (!sortableList) return;
+      
+      const items = sortableList.querySelectorAll('.sortable-item');
+      
+      items.forEach(item => {
+        item.addEventListener('dragstart', function(e) {
+          draggedElement = this;
+          this.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/html', this.innerHTML);
+        });
+        
+        item.addEventListener('dragend', function() {
+          this.classList.remove('dragging');
+        });
+        
+        item.addEventListener('dragover', function(e) {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          if (this !== draggedElement) {
+            this.classList.add('drag-over');
+          }
+        });
+        
+        item.addEventListener('dragleave', function() {
+          this.classList.remove('drag-over');
+        });
+        
+        item.addEventListener('drop', function(e) {
+          e.preventDefault();
+          this.classList.remove('drag-over');
+          if (this !== draggedElement && draggedElement) {
+            const allItems = Array.from(items);
+            const draggedIndex = allItems.indexOf(draggedElement);
+            const targetIndex = allItems.indexOf(this);
+            
+            if (draggedIndex < targetIndex) {
+              this.parentNode.insertBefore(draggedElement, this.nextSibling);
+            } else {
+              this.parentNode.insertBefore(draggedElement, this);
+            }
+          }
+        });
+      });
+    })();
+    
+    // 检查排序答案
+    function checkSort() {
+      const items = document.querySelectorAll('#sortableSteps .sortable-item');
+      const order = Array.from(items).map(item => item.textContent.trim());
+      const correctOrder = [
+        "划分训练集和测试集",
+        "标准化特征数据", 
+        "计算VIF检测多重共线性",
+        "拟合线性回归模型",
+        "评估模型性能指标"
+      ];
+      
+      const feedback = document.querySelector('#sortableSteps').nextElementSibling.nextElementSibling;
+      
+      if (JSON.stringify(order) === JSON.stringify(correctOrder)) {
+        feedback.innerHTML = '<div class="feedback-success">✓ 顺序正确！这是构建多元回归模型的标准流程。</div>';
+        feedback.className = 'feedback-placeholder feedback-success';
+      } else {
+        feedback.innerHTML = '<div class="feedback-error">✗ 顺序有误。正确流程应该是：数据划分→标准化→共线性检测→模型拟合→性能评估。</div>';
+        feedback.className = 'feedback-placeholder feedback-error';
+      }
+    }
+    
+    // 重置排序
+    function resetSort() {
+      const container = document.getElementById('sortableSteps');
+      const items = [
+        { id: 1, text: "标准化特征数据" },
+        { id: 2, text: "划分训练集和测试集" },
+        { id: 3, text: "计算VIF检测多重共线性" },
+        { id: 4, text: "拟合线性回归模型" },
+        { id: 5, text: "评估模型性能指标" }
+      ];
+      
+      container.innerHTML = items.map(item => 
+        `<div class="sortable-item" draggable="true" data-id="${item.id}">${item.text}</div>`
+      ).join('');
+      
+      // 重新绑定拖拽事件
+      (function() {
+        let draggedElement = null;
+        const items = container.querySelectorAll('.sortable-item');
+        
+        items.forEach(item => {
+          item.addEventListener('dragstart', function(e) {
+            draggedElement = this;
+            this.classList.add('dragging');
+            e.dataTransfer.effectAllowed = 'move';
+          });
+          
+          item.addEventListener('dragend', function() {
+            this.classList.remove('dragging');
+          });
+          
+          item.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            if (this !== draggedElement) {
+              this.classList.add('drag-over');
+            }
+          });
+          
+          item.addEventListener('dragleave', function() {
+            this.classList.remove('drag-over');
+          });
+          
+          item.addEventListener('drop', function(e) {
+            e.preventDefault();
+            this.classList.remove('drag-over');
+            if (this !== draggedElement && draggedElement) {
+              const allItems = Array.from(items);
+              const draggedIndex = allItems.indexOf(draggedElement);
+              const targetIndex = allItems.indexOf(this);
+              
+              if (draggedIndex < targetIndex) {
+                this.parentNode.insertBefore(draggedElement, this.nextSibling);
+              } else {
+                this.parentNode.insertBefore(draggedElement, this);
+              }
+            }
+          });
+        });
+      })();
+      
+      const feedback = document.querySelector('#sortableSteps').nextElementSibling.nextElementSibling;
+      feedback.innerHTML = '';
+      feedback.className = 'feedback-placeholder';
+    }
+    
+    // 提交测验
+    function submitQuiz() {
+      const answers = {
+        q1: 'a',
+        q2: 'b', 
+        q3: 'a'
+      };
+      
+      let score = 0;
+      let feedback = '<div class="quiz-feedback">';
+      
+      for (let question in answers) {
+        const selected = document.querySelector(`input[name="${question}"]:checked`);
+        if (selected && selected.value === answers[question]) {
+          score++;
+        }
+      }
+      
+      feedback += `<h4>测验结果：${score}/3 题正确</h4>`;
+      
+      if (score === 3) {
+        feedback += '<p class="feedback-success">恭喜！你已经掌握了多元回归的核心概念。</p>';
+      } else {
+        feedback += '<p class="feedback-error">需要继续学习。记住：VIF>10表示多重共线性，调整R²考虑了特征数量，R²表示解释的变异比例。</p>';
+      }
+      
+      feedback += '</div>';
+      
+      const feedbackArea = document.querySelector('.assessment-section .feedback-placeholder');
+      if (feedbackArea) {
+        feedbackArea.innerHTML = feedback;
+        feedbackArea.className = 'feedback-placeholder ' + (score === 3 ? 'feedback-success' : 'feedback-error');
+      }
+    }
+  </script>
+</section>
+    
+    <script>
+        // 概念节点交互
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为概念节点添加点击动画
+            const conceptNodes = document.querySelectorAll('.concept-node');
+            conceptNodes.forEach((node, index) => {
+                node.style.setProperty('--index', index);
+                node.addEventListener('click', function() {
+                    this.style.animation = 'none';
+                    setTimeout(() => {
+                        this.style.animation = 'scaleIn 0.3s ease-out';
+                    }, 10);
+                });
+            });
+
+            // 绘制概念图连接线
+            drawConceptConnections();
+
+            // 处理内联评估
+            setupInlineAssessment();
+        });
+
+        function drawConceptConnections() {
+            const container = document.querySelector('.concept-map-container');
+            if (!container) return;
+
+            // 查找或创建SVG容器
+            let svg = container.querySelector('.connection-lines, .connections-placeholder');
+            if (!svg) {
+                svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('class', 'connection-lines');
+                svg.setAttribute('style', 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;');
+                container.style.position = 'relative';
+                container.insertBefore(svg, container.firstChild);
+            }
+
+            // 清空现有连接线
+            svg.innerHTML = '';
+
+            const centralNode = container.querySelector('.concept-node.central');
+            const subNodes = container.querySelectorAll('.concept-node:not(.central), .sub-nodes .concept-node, .related-concepts .concept-node');
+
+            if (!centralNode || subNodes.length === 0) return;
+
+            // 等待布局稳定后再绘制
+            setTimeout(() => {
+                const containerRect = container.getBoundingClientRect();
+                const centralRect = centralNode.getBoundingClientRect();
+                const centralX = centralRect.left + centralRect.width / 2 - containerRect.left;
+                const centralY = centralRect.top + centralRect.height / 2 - containerRect.top;
+
+                subNodes.forEach(subNode => {
+                    const subRect = subNode.getBoundingClientRect();
+                    const subX = subRect.left + subRect.width / 2 - containerRect.left;
+                    const subY = subRect.top + subRect.height / 2 - containerRect.top;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', centralX);
+                    line.setAttribute('y1', centralY);
+                    line.setAttribute('x2', subX);
+                    line.setAttribute('y2', subY);
+                    line.setAttribute('stroke', '#667eea');
+                    line.setAttribute('stroke-width', '2');
+                    line.setAttribute('stroke-dasharray', '5,5');
+                    line.setAttribute('opacity', '0.6');
+                    svg.appendChild(line);
+                });
+            }, 100);
+
+            // 窗口大小改变时重新绘制
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(drawConceptConnections, 250);
+            });
+        }
+
+        function setupInlineAssessment() {
+            // 处理有提交按钮的评估
+            const submitBtn = document.querySelector('.submit-check-btn');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function() {
+                    const question = this.closest('.inline-question, .assessment-section');
+                    if (!question) return;
+
+                    const selected = question.querySelector('input[type="radio"]:checked');
+                    const feedbackDiv = question.querySelector('.feedback-placeholder, .assessment-feedback-placeholder');
+
+                    if (!selected) {
+                        if (feedbackDiv) {
+                            feedbackDiv.textContent = '请先选择一个答案';
+                            feedbackDiv.className = 'feedback-placeholder incorrect';
+                        }
+                        return;
+                    }
+
+                    // 根据问题内容判断正确答案
+                    const questionText = question.textContent || '';
+                    let correctAnswers = [];
+                    
+                    // 根据问题内容推断正确答案
+                    if (questionText.includes('顶点') || questionText.includes('人') || questionText.includes('城市')) {
+                        correctAnswers = ['b', 'vertex', '顶点'];
+                    } else if (questionText.includes('边') || questionText.includes('航线') || questionText.includes('连接')) {
+                        correctAnswers = ['a', 'edge', '边'];
+                    }
+
+                    const isCorrect = correctAnswers.includes(selected.value);
+
+                    if (feedbackDiv) {
+                        feedbackDiv.textContent = isCorrect 
+                            ? '✓ 回答正确！很好，你理解了核心概念。' 
+                            : '✗ 回答不正确。请再思考一下。';
+                        feedbackDiv.className = `feedback-placeholder ${isCorrect ? 'correct' : 'incorrect'}`;
+                        feedbackDiv.style.animation = 'fadeInUp 0.5s ease-out';
+                    }
+
+                    // 禁用已选择的选项
+                    question.querySelectorAll('input[type="radio"]').forEach(radio => {
+                        radio.disabled = true;
+                    });
+                    this.disabled = true;
+                    this.textContent = '已提交';
+                });
+            }
+
+            // 处理点击选项即反馈的评估（无提交按钮）
+            const assessmentSections = document.querySelectorAll('.assessment-section[data-assessment-mode="inline_check"]');
+            assessmentSections.forEach(section => {
+                const radios = section.querySelectorAll('input[type="radio"]');
+                const feedbackDiv = section.querySelector('.assessment-feedback-placeholder, .feedback-placeholder');
+                
+                if (radios.length > 0 && feedbackDiv && !section.querySelector('.submit-check-btn')) {
+                    radios.forEach(radio => {
+                        radio.addEventListener('change', function() {
+                            // 根据问题内容判断正确答案
+                            const questionText = section.textContent || '';
+                            let correctAnswers = [];
+                            
+                            if (questionText.includes('顶点') || questionText.includes('人')) {
+                                correctAnswers = ['vertex', '顶点'];
+                            } else if (questionText.includes('边') || questionText.includes('连接')) {
+                                correctAnswers = ['edge', '边'];
+                            }
+
+                            const isCorrect = correctAnswers.includes(this.value);
+                            
+                            feedbackDiv.textContent = isCorrect 
+                                ? '✓ 回答正确！很好，你理解了核心概念。' 
+                                : '✗ 回答不正确。请再思考一下。';
+                            feedbackDiv.className = `feedback-placeholder ${isCorrect ? 'correct' : 'incorrect'}`;
+                            feedbackDiv.style.animation = 'fadeInUp 0.5s ease-out';
+                            
+                            // 禁用所有选项
+                            radios.forEach(r => r.disabled = true);
+                        });
+                    });
+                }
+            });
+        }
+
+        // 添加滚动时的视差效果
+        window.addEventListener('scroll', function() {
+            const nodes = document.querySelectorAll('.concept-node');
+            const scrollY = window.scrollY;
+            
+            nodes.forEach((node, index) => {
+                const rect = node.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                
+                if (isVisible) {
+                    const offset = (rect.top - window.innerHeight / 2) * 0.1;
+                    node.style.transform = `translateY(${offset}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

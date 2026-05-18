@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L9-N10</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .edu-node {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .node-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .node-title {
+            font-size: 2em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .node-meta span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-main-content {
+            padding: 40px;
+        }
+
+        /* 概念图样式 */
+        .concept-map-container {
+            position: relative;
+            min-height: 400px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .concept-node {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .concept-node:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .concept-node.central {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.2em;
+            text-align: center;
+            margin: 20px auto;
+            max-width: 400px;
+        }
+
+        .concept-node h3, .concept-node h4 {
+            margin-bottom: 10px;
+            color: inherit;
+        }
+
+        .related-concepts, .sub-nodes {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .related-concepts .concept-node, .sub-nodes .concept-node {
+            animation-delay: calc(var(--index, 0) * 0.1s);
+        }
+
+        .sub-nodes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 评估部分样式 */
+        .assessment-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .assessment-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .inline-question {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-options, .inline-options {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .question-options li, .inline-options li {
+            margin: 12px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .question-options li:hover, .inline-options li:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .question-options label, .inline-options label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .question-options input[type="radio"], .inline-options input[type="radio"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .inline-options li label {
+            width: 100%;
+        }
+
+        .inline-options li label span {
+            flex: 1;
+        }
+
+        .submit-check-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .submit-check-btn:active {
+            transform: translateY(0);
+        }
+
+        .feedback-placeholder {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-placeholder.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback-placeholder.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* 导航样式 */
+        .node-navigation {
+            padding: 30px;
+            background: #f8f9fa;
+            text-align: center;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .next-node-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .next-node-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        /* SVG连接线样式 */
+        .connection-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-lines line {
+            stroke: #667eea;
+            stroke-width: 2;
+            stroke-dasharray: 5,5;
+            animation: dash 2s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .node-main-content {
+                padding: 20px;
+            }
+
+            .concept-map-container {
+                padding: 15px;
+            }
+
+            .related-concepts {
+                grid-template-columns: 1fr;
+            }
+
+            .node-title {
+                font-size: 1.5em;
+            }
+        }
+
+        /* 其他节点类型的样式 */
+        section[data-node-id] {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .scenario-intro {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .scenario-intro h2 {
+            margin-bottom: 15px;
+        }
+
+        .interactive-placeholder {
+            margin-top: 20px;
+            min-height: 200px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .meta-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .meta-info p {
+            margin: 0;
+        }
+
+        .duration {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <section class="edu-node" data-node-id="L9-N10" data-knowledge-type="concept">
+  <div class="node-header">
+    <h1 class="node-title">总结：从模型到决策的闭环</h1>
+    <div class="node-meta">
+      <span>时长: 5分钟</span>
+      <span>reflection_prompts</span>
+      <div class="theory-tags">
+        <span class="tag">Reflective Practice</span>
+        <span class="tag">Metacognition</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="node-main-content">
+    <!-- 概念定义与视觉快照 -->
+    <section class="concept-intro" data-section-type="concept-definition">
+      <div class="concept-snapshot">
+        <div class="text-definition">
+          <h2>[KP05] 案例实战分析</h2>
+          <p>案例实战分析是将理论知识应用于真实情境的系统性方法，通过结构化分析框架，将抽象模型转化为可操作的决策方案。它强调从数据洞察到行动落地的完整闭环。</p>
+        </div>
+        <div class="visual-snapshot">
+          <svg viewBox="0 0 400 200" class="cycle-diagram">
+            <!-- 模型到决策的循环图 -->
+            <defs>
+              <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#4A90E2"/>
+              </marker>
+            </defs>
+            
+            <!-- 循环路径 -->
+            <path d="M 100 100 Q 200 50, 300 100 T 300 150 Q 200 200, 100 150 T 100 100" 
+                  stroke="#4A90E2" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+            
+            <!-- 关键节点 -->
+            <circle cx="100" cy="100" r="25" fill="#E8F4FD" stroke="#4A90E2" stroke-width="2"/>
+            <text x="100" y="105" text-anchor="middle" font-size="12" fill="#2C3E50">模型构建</text>
+            
+            <circle cx="300" cy="100" r="25" fill="#E8F4FD" stroke="#4A90E2" stroke-width="2"/>
+            <text x="300" y="105" text-anchor="middle" font-size="12" fill="#2C3E50">案例验证</text>
+            
+            <circle cx="200" cy="175" r="25" fill="#E8F4FD" stroke="#4A90E2" stroke-width="2"/>
+            <text x="200" y="180" text-anchor="middle" font-size="12" fill="#2C3E50">决策执行</text>
+            
+            <circle cx="200" cy="50" r="25" fill="#E8F4FD" stroke="#4A90E2" stroke-width="2"/>
+            <text x="200" y="55" text-anchor="middle" font-size="12" fill="#2C3E50">反馈优化</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 反思提示列表 -->
+    <section class="reflection-prompts-list" data-section-type="reflection">
+      <h3>深度反思问题</h3>
+      <div class="prompt-cards">
+        <div class="prompt-card" data-prompt-id="1">
+          <div class="prompt-header">
+            <span class="prompt-number">01</span>
+            <h4>模型局限性认知</h4>
+          </div>
+          <p>在你分析的案例中，模型遇到了哪些现实世界的限制？这些限制如何影响了最终的决策质量？请具体描述至少两个局限性及其影响。</p>
+          <div class="prompt-hint">
+            <small>💡 提示：考虑数据质量、假设条件、外部环境变化等因素</small>
+          </div>
+        </div>
+
+        <div class="prompt-card" data-prompt-id="2">
+          <div class="prompt-header">
+            <span class="prompt-number">02</span>
+            <h4>应用策略优化</h4>
+          </div>
+          <p>如果让你重新设计这个案例的分析流程，你会如何调整策略来提高模型的实用性和决策的准确性？请提出具体的改进方案。</p>
+          <div class="prompt-hint">
+            <small>💡 提示：思考数据预处理、特征工程、模型选择、验证方法等环节</small>
+          </div>
+        </div>
+
+        <div class="prompt-card" data-prompt-id="3">
+          <div class="prompt-header">
+            <span class="prompt-number">03</span>
+            <h4>跨场景迁移能力</h4>
+          </div>
+          <p>你从这个案例中学到的分析方法，如何应用到其他类似的业务场景中？请识别出可迁移的核心要素和需要调整的特定因素。</p>
+          <div class="prompt-hint">
+            <small>💡 提示：区分通用分析框架和场景特定要素</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 开放式反思区域 -->
+    <section class="assessment-section open-reflection" data-section-type="assessment">
+      <h3>学习成果反思</h3>
+      <div class="reflection-area">
+        <p>请选择至少两个反思问题进行深入回答，分享你对案例实战分析的理解和感悟。你的回答将作为本节课的学习成果检验。</p>
+        
+        <div class="reflection-input-container">
+          <textarea 
+            class="reflection-input" 
+            id="reflection-text"
+            placeholder="在此写下你的思考...
+
+建议从以下角度展开：
+• 具体描述案例背景和你遇到的问题
+• 详细说明你的分析过程和决策依据
+• 反思模型的优势和局限性
+• 提出改进建议和未来应用方向"
+            rows="8"
+          ></textarea>
+          
+          <div class="reflection-tools">
+            <button class="btn-secondary" id="clear-btn">清空</button>
+            <button class="btn-primary" id="submit-reflection-btn">提交反思</button>
+          </div>
+        </div>
+        
+        <div class="feedback-placeholder" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- 最终行动号召 -->
+    <section class="final-call-to-action" data-section-type="cta">
+      <div class="cta-content">
+        <h3>🎯 下一步行动</h3>
+        <p>恭喜你完成了本周的学习！现在你已经掌握了从模型构建到决策执行的完整流程。建议你：</p>
+        <ul class="action-list">
+          <li>✅ 将今天学到的案例分析方法应用到你的实际项目中</li>
+          <li>✅ 建立个人案例分析模板，记录每次的反思和改进</li>
+          <li>✅ 与同学分享你的案例经验，互相学习最佳实践</li>
+        </ul>
+        <div class="cta-button">
+          <button class="btn-primary" id="download-template-btn">下载案例分析模板</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+
+<script>
+(function() {
+  // 反思提交功能
+  const submitBtn = document.getElementById('submit-reflection-btn');
+  const clearBtn = document.getElementById('clear-btn');
+  const reflectionInput = document.getElementById('reflection-text');
+  const feedbackPlaceholder = document.querySelector('.feedback-placeholder');
+  const downloadBtn = document.getElementById('download-template-btn');
+  
+  if (submitBtn && feedbackPlaceholder && reflectionInput) {
+    submitBtn.addEventListener('click', function() {
+      const reflectionText = reflectionInput.value.trim();
+      
+      if (reflectionText.length < 50) {
+        feedbackPlaceholder.innerHTML = `
+          <div class="feedback-warning">
+            ⚠️ 请提供更详细的反思内容（至少50字），分享你的具体思考和感悟。
+          </div>
+        `;
+        feedbackPlaceholder.className = 'feedback-placeholder feedback-warning';
+        return;
+      }
+      
+      // 检查是否回答了至少两个问题
+      const hasModelLimitation = reflectionText.includes('局限') || reflectionText.includes('限制') || reflectionText.includes('问题');
+      const hasApplicationStrategy = reflectionText.includes('改进') || reflectionText.includes('优化') || reflectionText.includes('策略');
+      const hasCrossScenario = reflectionText.includes('迁移') || reflectionText.includes('应用') || reflectionText.includes('场景');
+      
+      const answeredQuestions = [hasModelLimitation, hasApplicationStrategy, hasCrossScenario].filter(Boolean).length;
+      
+      if (answeredQuestions >= 2) {
+        feedbackPlaceholder.innerHTML = `
+          <div class="feedback-success">
+            ✓ 优秀！你的反思深入且全面，回答了${answeredQuestions}个核心问题。
+            你对案例实战分析的理解达到了评价层次，展现了良好的元认知能力。
+            <br><br>
+            <strong>关键亮点：</strong>
+            ${hasModelLimitation ? '• 正确识别了模型局限性' : ''}
+            ${hasApplicationStrategy ? '• 提出了具体的改进策略' : ''}
+            ${hasCrossScenario ? '• 思考了跨场景应用' : ''}
+          </div>
+        `;
+        feedbackPlaceholder.className = 'feedback-placeholder feedback-success';
+        submitBtn.disabled = true;
+        submitBtn.textContent = '已提交';
+      } else {
+        feedbackPlaceholder.innerHTML = `
+          <div class="feedback-error">
+            ⚠️ 请确保回答至少两个反思问题。你的回答似乎只涉及了${answeredQuestions}个方面。
+            <br><br>
+            <strong>建议补充：</strong>
+            ${!hasModelLimitation ? '• 模型的局限性和现实约束' : ''}
+            ${!hasApplicationStrategy ? '• 具体的改进策略和优化方案' : ''}
+            ${!hasCrossScenario ? '• 跨场景应用的思考' : ''}
+          </div>
+        `;
+        feedbackPlaceholder.className = 'feedback-placeholder feedback-error';
+      }
+    });
+  }
+  
+  if (clearBtn && reflectionInput) {
+    clearBtn.addEventListener('click', function() {
+      reflectionInput.value = '';
+      feedbackPlaceholder.innerHTML = '';
+      feedbackPlaceholder.className = 'feedback-placeholder';
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = '提交反思';
+      }
+    });
+  }
+  
+  // 下载模板功能
+  if (downloadBtn) {
+    downloadBtn.addEventListener('click', function() {
+      const templateContent = `# 案例实战分析模板
+
+## 1. 案例背景
+- 业务场景：
+- 核心问题：
+- 数据概况：
+
+## 2. 模型构建
+- 选择模型：
+- 关键假设：
+- 验证方法：
+
+## 3. 实施过程
+- 执行步骤：
+- 遇到挑战：
+- 解决方案：
+
+## 4. 结果评估
+- 模型性能：
+- 业务影响：
+- 成功因素：
+
+## 5. 反思总结
+- 模型局限性：
+- 改进建议：
+- 迁移应用：
+
+## 6. 行动计划
+- 下一步：
+- 时间节点：
+- 负责人：`;
+      
+      const blob = new Blob([templateContent], { type: 'text/markdown' });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = '案例实战分析模板.md';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      window.URL.revokeObjectURL(url);
+      
+      // 显示下载成功反馈
+      if (feedbackPlaceholder) {
+        feedbackPlaceholder.innerHTML = `
+          <div class="feedback-success">
+            ✓ 模板已下载！请查看你的下载文件夹。
+          </div>
+        `;
+        feedbackPlaceholder.className = 'feedback-placeholder feedback-success';
+        
+        setTimeout(() => {
+          feedbackPlaceholder.innerHTML = '';
+          feedbackPlaceholder.className = 'feedback-placeholder';
+        }, 3000);
+      }
+    });
+  }
+  
+  // 反思提示卡片交互
+  const promptCards = document.querySelectorAll('.prompt-card');
+  promptCards.forEach(card => {
+    card.addEventListener('click', function() {
+      // 移除其他卡片的激活状态
+      promptCards.forEach(c => c.classList.remove('active'));
+      // 激活当前卡片
+      this.classList.add('active');
+      
+      // 将提示问题插入到反思输入框
+      const promptText = this.querySelector('p').textContent;
+      if (reflectionInput && !reflectionInput.value.includes(promptText)) {
+        reflectionInput.value += (reflectionInput.value ? '\n\n' : '') + `【反思问题】${promptText}\n\n`;
+        reflectionInput.focus();
+      }
+    });
+  });
+})();
+</script>
+    
+    <script>
+        // 概念节点交互
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为概念节点添加点击动画
+            const conceptNodes = document.querySelectorAll('.concept-node');
+            conceptNodes.forEach((node, index) => {
+                node.style.setProperty('--index', index);
+                node.addEventListener('click', function() {
+                    this.style.animation = 'none';
+                    setTimeout(() => {
+                        this.style.animation = 'scaleIn 0.3s ease-out';
+                    }, 10);
+                });
+            });
+
+            // 绘制概念图连接线
+            drawConceptConnections();
+
+            // 处理内联评估
+            setupInlineAssessment();
+        });
+
+        function drawConceptConnections() {
+            const container = document.querySelector('.concept-map-container');
+            if (!container) return;
+
+            // 查找或创建SVG容器
+            let svg = container.querySelector('.connection-lines, .connections-placeholder');
+            if (!svg) {
+                svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('class', 'connection-lines');
+                svg.setAttribute('style', 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;');
+                container.style.position = 'relative';
+                container.insertBefore(svg, container.firstChild);
+            }
+
+            // 清空现有连接线
+            svg.innerHTML = '';
+
+            const centralNode = container.querySelector('.concept-node.central');
+            const subNodes = container.querySelectorAll('.concept-node:not(.central), .sub-nodes .concept-node, .related-concepts .concept-node');
+
+            if (!centralNode || subNodes.length === 0) return;
+
+            // 等待布局稳定后再绘制
+            setTimeout(() => {
+                const containerRect = container.getBoundingClientRect();
+                const centralRect = centralNode.getBoundingClientRect();
+                const centralX = centralRect.left + centralRect.width / 2 - containerRect.left;
+                const centralY = centralRect.top + centralRect.height / 2 - containerRect.top;
+
+                subNodes.forEach(subNode => {
+                    const subRect = subNode.getBoundingClientRect();
+                    const subX = subRect.left + subRect.width / 2 - containerRect.left;
+                    const subY = subRect.top + subRect.height / 2 - containerRect.top;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', centralX);
+                    line.setAttribute('y1', centralY);
+                    line.setAttribute('x2', subX);
+                    line.setAttribute('y2', subY);
+                    line.setAttribute('stroke', '#667eea');
+                    line.setAttribute('stroke-width', '2');
+                    line.setAttribute('stroke-dasharray', '5,5');
+                    line.setAttribute('opacity', '0.6');
+                    svg.appendChild(line);
+                });
+            }, 100);
+
+            // 窗口大小改变时重新绘制
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(drawConceptConnections, 250);
+            });
+        }
+
+        function setupInlineAssessment() {
+            // 处理有提交按钮的评估
+            const submitBtn = document.querySelector('.submit-check-btn');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function() {
+                    const question = this.closest('.inline-question, .assessment-section');
+                    if (!question) return;
+
+                    const selected = question.querySelector('input[type="radio"]:checked');
+                    const feedbackDiv = question.querySelector('.feedback-placeholder, .assessment-feedback-placeholder');
+
+                    if (!selected) {
+                        if (feedbackDiv) {
+                            feedbackDiv.textContent = '请先选择一个答案';
+                            feedbackDiv.className = 'feedback-placeholder incorrect';
+                        }
+                        return;
+                    }
+
+                    // 根据问题内容判断正确答案
+                    const questionText = question.textContent || '';
+                    let correctAnswers = [];
+                    
+                    // 根据问题内容推断正确答案
+                    if (questionText.includes('顶点') || questionText.includes('人') || questionText.includes('城市')) {
+                        correctAnswers = ['b', 'vertex', '顶点'];
+                    } else if (questionText.includes('边') || questionText.includes('航线') || questionText.includes('连接')) {
+                        correctAnswers = ['a', 'edge', '边'];
+                    }
+
+                    const isCorrect = correctAnswers.includes(selected.value);
+
+                    if (feedbackDiv) {
+                        feedbackDiv.textContent = isCorrect 
+                            ? '✓ 回答正确！很好，你理解了核心概念。' 
+                            : '✗ 回答不正确。请再思考一下。';
+                        feedbackDiv.className = `feedback-placeholder ${isCorrect ? 'correct' : 'incorrect'}`;
+                        feedbackDiv.style.animation = 'fadeInUp 0.5s ease-out';
+                    }
+
+                    // 禁用已选择的选项
+                    question.querySelectorAll('input[type="radio"]').forEach(radio => {
+                        radio.disabled = true;
+                    });
+                    this.disabled = true;
+                    this.textContent = '已提交';
+                });
+            }
+
+            // 处理点击选项即反馈的评估（无提交按钮）
+            const assessmentSections = document.querySelectorAll('.assessment-section[data-assessment-mode="inline_check"]');
+            assessmentSections.forEach(section => {
+                const radios = section.querySelectorAll('input[type="radio"]');
+                const feedbackDiv = section.querySelector('.assessment-feedback-placeholder, .feedback-placeholder');
+                
+                if (radios.length > 0 && feedbackDiv && !section.querySelector('.submit-check-btn')) {
+                    radios.forEach(radio => {
+                        radio.addEventListener('change', function() {
+                            // 根据问题内容判断正确答案
+                            const questionText = section.textContent || '';
+                            let correctAnswers = [];
+                            
+                            if (questionText.includes('顶点') || questionText.includes('人')) {
+                                correctAnswers = ['vertex', '顶点'];
+                            } else if (questionText.includes('边') || questionText.includes('连接')) {
+                                correctAnswers = ['edge', '边'];
+                            }
+
+                            const isCorrect = correctAnswers.includes(this.value);
+                            
+                            feedbackDiv.textContent = isCorrect 
+                                ? '✓ 回答正确！很好，你理解了核心概念。' 
+                                : '✗ 回答不正确。请再思考一下。';
+                            feedbackDiv.className = `feedback-placeholder ${isCorrect ? 'correct' : 'incorrect'}`;
+                            feedbackDiv.style.animation = 'fadeInUp 0.5s ease-out';
+                            
+                            // 禁用所有选项
+                            radios.forEach(r => r.disabled = true);
+                        });
+                    });
+                }
+            });
+        }
+
+        // 添加滚动时的视差效果
+        window.addEventListener('scroll', function() {
+            const nodes = document.querySelectorAll('.concept-node');
+            const scrollY = window.scrollY;
+            
+            nodes.forEach((node, index) => {
+                const rect = node.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                
+                if (isVisible) {
+                    const offset = (rect.top - window.innerHeight / 2) * 0.1;
+                    node.style.transform = `translateY(${offset}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

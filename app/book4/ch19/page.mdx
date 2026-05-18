@@ -1,0 +1,92 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import HyperplaneExplorer from '@/components/viz/HyperplaneExplorer';
+import PlaneEquationsPlay from '@/components/viz/PlaneEquationsPlay';
+import HalfSpacePlay from '@/components/viz/HalfSpacePlay';
+import PointToPlaneDistance from '@/components/viz/PointToPlaneDistance';
+import LinearSeparabilityPlay from '@/components/viz/LinearSeparabilityPlay';
+import WhyHyperplanePlay from '@/components/viz/WhyHyperplanePlay';
+
+<Hero 
+  title="Ch19 超平面" 
+  subtitle="Hyperplane · 线性分类的决策边界" 
+/>
+
+<WhyHyperplanePlay />
+
+<Section title="开篇" lead="超平面是线性模型的几何基础">
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+  <div className="bg-teal-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">✂️</div>
+    <div className="font-bold text-teal-700">决策边界</div>
+    <div className="text-sm text-slate-600">wᵀx + b = 0</div>
+  </div>
+  <div className="bg-amber-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">📏</div>
+    <div className="font-bold text-amber-700">点到面距离</div>
+    <div className="text-sm text-slate-600">|wᵀx + b| / ‖w‖</div>
+  </div>
+  <div className="bg-emerald-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">🎯</div>
+    <div className="font-bold text-emerald-700">SVM 间隔</div>
+    <div className="text-sm text-slate-600">最大化 2/‖w‖</div>
+  </div>
+</div>
+
+</Section>
+
+<Section title="19.1 超平面方程" lead="🎯 目标：理解 wᵀx + b = 0 定义 n-1 维超平面，w 是法向量">
+
+<HyperplaneExplorer />
+
+</Section>
+
+<Section title="19.2 超平面的形式" lead="🎯 目标：理解一般式、点法式、截距式的相互转换">
+
+<PlaneEquationsPlay />
+
+</Section>
+
+<Section title="19.3 半空间" lead="🎯 目标：理解 wᵀx + b > 0 和 < 0 定义两个半空间">
+
+<HalfSpacePlay />
+
+</Section>
+
+<Section title="19.4 点到超平面距离" lead="🎯 目标：掌握 d = |wᵀx + b| / ‖w‖，这是 SVM 间隔的基础">
+
+<PointToPlaneDistance />
+
+</Section>
+
+<Section title="19.5 线性可分性" lead="🎯 目标：判断数据是否存在超平面能完全分开两类">
+
+<LinearSeparabilityPlay />
+
+</Section>
+
+<Section title="本章小结" lead="超平面是线性分类和 SVM 的几何核心">
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-slate-50 rounded-xl p-4">
+    <div className="font-bold text-slate-700 mb-2">核心公式</div>
+    <div className="text-sm text-slate-600 space-y-1 font-mono">
+      <div>超平面: wᵀx + b = 0</div>
+      <div>距离: d = |wᵀx + b| / ‖w‖</div>
+      <div>分类: ŷ = sign(wᵀx + b)</div>
+    </div>
+  </div>
+  <div className="bg-teal-50 rounded-xl p-4">
+    <div className="font-bold text-teal-700 mb-2">SVM 连接</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• **间隔** = 2 / ‖w‖</div>
+      <div>• **最大间隔** = min ‖w‖²/2</div>
+      <div>• **支持向量** = 边界上的点</div>
+    </div>
+  </div>
+</div>
+
+**📚 下一章**：Ch20 二次曲线
+
+</Section>

@@ -1,0 +1,783 @@
+<section class="edu-node" data-node-id="regression_vs_classification" data-knowledge-type="concept_explain">
+  <div class="node-header">
+    <h1 class="node-title">回归预测连续数值，分类预测离散类别</h1>
+    <div class="node-meta">
+      <span>时长: 10分钟</span>
+      <span>正反例对比</span>
+    </div>
+  </div>
+  
+  <div class="node-main-content">
+    <div class="concept-intro" data-section-type="intro">
+      <p>在机器学习中，回归和分类是两种基本的监督学习任务。关键区别在于预测目标的类型：回归预测连续的数值，分类预测离散的类别标签。</p>
+    </div>
+
+    <div class="comparison-container" data-section-type="comparison">
+      <div class="comparison-header">
+        <button class="toggle-btn active" data-type="positive">查看正例</button>
+        <button class="toggle-btn" data-type="negative">查看反例</button>
+        <button class="practice-btn" data-type="practice">练习判断</button>
+      </div>
+
+      <div class="comparison-content">
+        <!-- 回归列 -->
+        <div class="comparison-column regression-column">
+          <div class="column-header">
+            <h3>回归任务</h3>
+            <span class="target-type">目标：连续数值</span>
+          </div>
+          
+          <div class="examples-container" id="regression-examples">
+            <!-- 正例 -->
+            <div class="positive-examples" data-example-type="positive">
+              <div class="example-card" data-id="reg-pos-1">
+                <div class="example-title">房价预测</div>
+                <div class="example-detail">根据房屋面积、位置、房龄等特征，预测房屋的具体价格（如：125.8万元）</div>
+                <button class="detail-btn" data-target="reg-pos-1">查看原理</button>
+              </div>
+              
+              <div class="example-card" data-id="reg-pos-2">
+                <div class="example-title">气温预测</div>
+                <div class="example-detail">基于历史天气数据，预测明天的最高温度（如：28.5°C）</div>
+                <button class="detail-btn" data-target="reg-pos-2">查看原理</button>
+              </div>
+              
+              <div class="example-card" data-id="reg-pos-3">
+                <div class="example-title">股票价格预测</div>
+                <div class="example-detail">根据交易量、技术指标等，预测股票的收盘价（如：45.67元）</div>
+                <button class="detail-btn" data-target="reg-pos-3">查看原理</button>
+              </div>
+            </div>
+            
+            <!-- 反例 -->
+            <div class="negative-examples" data-example-type="negative" style="display: none;">
+              <div class="example-card wrong" data-id="reg-neg-1">
+                <div class="example-title">邮件分类</div>
+                <div class="example-detail">将邮件分为"垃圾邮件"或"正常邮件"（错误：这是分类问题）</div>
+                <button class="detail-btn" data-target="reg-neg-1">为什么错误</button>
+              </div>
+              
+              <div class="example-card wrong" data-id="reg-neg-2">
+                <div class="example-title">疾病诊断</div>
+                <div class="example-detail">判断患者是否患有某种疾病（是/否）（错误：这是二分类问题）</div>
+                <button class="detail-btn" data-target="reg-neg-2">为什么错误</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分类列 -->
+        <div class="comparison-column classification-column">
+          <div class="column-header">
+            <h3>分类任务</h3>
+            <span class="target-type">目标：离散类别</span>
+          </div>
+          
+          <div class="examples-container" id="classification-examples">
+            <!-- 正例 -->
+            <div class="positive-examples" data-example-type="positive">
+              <div class="example-card" data-id="cls-pos-1">
+                <div class="example-title">手写数字识别</div>
+                <div class="example-detail">识别手写数字属于0-9中的哪一个（10个离散类别）</div>
+                <button class="detail-btn" data-target="cls-pos-1">查看原理</button>
+              </div>
+              
+              <div class="example-card" data-id="cls-pos-2">
+                <div class="example-title">情感分析</div>
+                <div class="example-detail">判断文本评论的情感倾向（正面/负面/中性）</div>
+                <button class="detail-btn" data-target="cls-pos-2">查看原理</button>
+              </div>
+              
+              <div class="example-card" data-id="cls-pos-3">
+                <div class="example-title">客户流失预测</div>
+                <div class="example-detail">预测客户是否会流失（流失/不流失）</div>
+                <button class="detail-btn" data-target="cls-pos-3">查看原理</button>
+              </div>
+            </div>
+            
+            <!-- 反例 -->
+            <div class="negative-examples" data-example-type="negative" style="display: none;">
+              <div class="example-card wrong" data-id="cls-neg-1">
+                <div class="example-title">销售额预测</div>
+                <div class="example-detail">预测下季度的具体销售额（错误：这是回归问题）</div>
+                <button class="detail-btn" data-target="cls-neg-1">为什么错误</button>
+              </div>
+              
+              <div class="example-card wrong" data-id="cls-neg-2">
+                <div class="example-title">年龄估计</div>
+                <div class="example-detail">根据照片估计人的具体年龄（错误：这是回归问题）</div>
+                <button class="detail-btn" data-target="cls-neg-2">为什么错误</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 练习区域 -->
+    <div class="practice-section" data-section-type="practice" style="display: none;">
+      <h3>拖拽练习：判断问题类型</h3>
+      <p class="practice-instruction">将下方的问题拖拽到正确的类别框中</p>
+      
+      <div class="drag-container">
+        <div class="questions-pool">
+          <div class="draggable-question" draggable="true" data-answer="regression">
+            预测明天的降雨量（毫米）
+          </div>
+          <div class="draggable-question" draggable="true" data-answer="classification">
+            判断图片中是否有猫
+          </div>
+          <div class="draggable-question" draggable="true" data-answer="regression">
+            预测学生的考试分数
+          </div>
+          <div class="draggable-question" draggable="true" data-answer="classification">
+            识别邮件的发送人
+          </div>
+          <div class="draggable-question" draggable="true" data-answer="regression">
+            预测产品的使用寿命（小时）
+          </div>
+        </div>
+        
+        <div class="drop-zones">
+          <div class="drop-zone" data-accept="regression">
+            <h4>回归问题</h4>
+            <div class="dropped-items"></div>
+          </div>
+          <div class="drop-zone" data-accept="classification">
+            <h4>分类问题</h4>
+            <div class="dropped-items"></div>
+          </div>
+        </div>
+      </div>
+      
+      <div class="practice-controls">
+        <button class="check-answers-btn">检查答案</button>
+        <button class="reset-practice-btn">重置练习</button>
+      </div>
+    </div>
+
+    <!-- 内联检查题 -->
+    <div class="inline-check-section" data-section-type="assessment">
+      <h3>快速自测</h3>
+      
+      <div class="question-item">
+        <p>1. 预测"用户购买商品的具体金额"属于什么类型的问题？</p>
+        <div class="answer-options">
+          <label class="option-label">
+            <input type="radio" name="q1" value="regression">
+            <span>回归问题</span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="q1" value="classification">
+            <span>分类问题</span>
+          </label>
+        </div>
+        <button class="submit-answer-btn" data-question="q1">提交答案</button>
+        <div class="feedback-placeholder" id="feedback-q1" aria-live="polite"></div>
+      </div>
+      
+      <div class="question-item">
+        <p>2. 以下哪个是分类问题的典型特征？</p>
+        <div class="answer-options">
+          <label class="option-label">
+            <input type="radio" name="q2" value="continuous">
+            <span>输出是连续的数值</span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="q2" value="discrete">
+            <span>输出是离散的类别</span>
+          </label>
+        </div>
+        <button class="submit-answer-btn" data-question="q2">提交答案</button>
+        <div class="feedback-placeholder" id="feedback-q2" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <!-- 详细解释模态框 -->
+    <div class="modal-overlay" id="detail-modal" style="display: none;">
+      <div class="modal-content">
+        <button class="modal-close">&times;</button>
+        <h3 id="modal-title"></h3>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // 切换正例/反例显示
+      const toggleBtns = document.querySelectorAll('.toggle-btn');
+      const practiceBtn = document.querySelector('.practice-btn');
+      const comparisonContent = document.querySelector('.comparison-content');
+      const practiceSection = document.querySelector('.practice-section');
+      
+      toggleBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const type = this.dataset.type;
+          
+          // 更新按钮状态
+          toggleBtns.forEach(b => b.classList.remove('active'));
+          this.classList.add('active');
+          
+          // 显示/隐藏练习区域
+          if (type === 'practice') {
+            comparisonContent.style.display = 'none';
+            practiceSection.style.display = 'block';
+          } else {
+            comparisonContent.style.display = 'flex';
+            practiceSection.style.display = 'none';
+            
+            // 切换正例/反例
+            const positiveExamples = document.querySelectorAll('.positive-examples');
+            const negativeExamples = document.querySelectorAll('.negative-examples');
+            
+            if (type === 'positive') {
+              positiveExamples.forEach(el => el.style.display = 'block');
+              negativeExamples.forEach(el => el.style.display = 'none');
+            } else {
+              positiveExamples.forEach(el => el.style.display = 'none');
+              negativeExamples.forEach(el => el.style.display = 'block');
+            }
+          }
+        });
+      });
+      
+      // 详细解释功能
+      const detailBtns = document.querySelectorAll('.detail-btn');
+      const modal = document.getElementById('detail-modal');
+      const modalTitle = document.getElementById('modal-title');
+      const modalBody = document.getElementById('modal-body');
+      const modalClose = document.querySelector('.modal-close');
+      
+      const explanations = {
+        'reg-pos-1': {
+          title: '房价预测 - 回归原理',
+          content: '房价是一个连续的数值，可以在任意范围内取值。回归模型学习房屋特征与价格之间的数学关系，输出具体的预测值。例如：125.8万元、98.3万元等。'
+        },
+        'reg-pos-2': {
+          title: '气温预测 - 回归原理',
+          content: '温度是连续变化的物理量，可以是任意实数值。回归模型通过分析历史数据中的模式，预测未来的具体温度值，如28.5°C、-3.2°C等。'
+        },
+        'reg-pos-3': {
+          title: '股票价格预测 - 回归原理',
+          content: '股票价格在交易时间内连续变化，回归模型预测的是具体的数值价格，而不是涨跌方向。输出如45.67元、102.35元等精确数值。'
+        },
+        'cls-pos-1': {
+          title: '手写数字识别 - 分类原理',
+          content: '数字识别的输出是0-9这10个离散的类别之一，不存在中间值。分类模型学习图像特征与数字类别之间的映射关系。'
+        },
+        'cls-pos-2': {
+          title: '情感分析 - 分类原理',
+          content: '情感通常分为有限的几个类别（正面/负面/中性），是离散的标签。分类模型判断文本属于哪个情感类别。'
+        },
+        'cls-pos-3': {
+          title: '客户流失预测 - 分类原理',
+          content: '客户是否流失只有两种可能：流失或不流失。这是典型的二分类问题，输出是离散的类别标签。'
+        },
+        'reg-neg-1': {
+          title: '邮件分类 - 为什么不是回归',
+          content: '邮件只能属于"垃圾邮件"或"正常邮件"这两个类别之一，不存在中间状态。这是典型的二分类问题，不是回归。'
+        },
+        'reg-neg-2': {
+          title: '疾病诊断 - 为什么不是回归',
+          content: '疾病诊断的结果是"患病"或"未患病"的离散判断，不是连续的数值。虽然可以预测患病概率，但最终决策是分类。'
+        },
+        'cls-neg-1': {
+          title: '销售额预测 - 为什么不是分类',
+          content: '销售额可以是任意数值（如125.6万元、98.3万元），是连续的。将其强行分为几个区间会丢失信息，应该用回归。'
+        },
+        'cls-neg-2': {
+          title: '年龄估计 - 为什么不是分类',
+          content: '年龄是连续变化的数值，可以是任意实数。用分类（如青年/中年/老年）会损失精度，回归能给出更准确的年龄估计。'
+        }
+      };
+      
+      detailBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const targetId = this.dataset.target;
+          const explanation = explanations[targetId];
+          
+          if (explanation) {
+            modalTitle.textContent = explanation.title;
+            modalBody.textContent = explanation.content;
+            modal.style.display = 'flex';
+          }
+        });
+      });
+      
+      modalClose.addEventListener('click', () => {
+        modal.style.display = 'none';
+      });
+      
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          modal.style.display = 'none';
+        }
+      });
+      
+      // 拖拽功能
+      let draggedElement = null;
+      
+      document.querySelectorAll('.draggable-question').forEach(item => {
+        item.addEventListener('dragstart', function(e) {
+          draggedElement = this;
+          this.style.opacity = '0.5';
+          e.dataTransfer.effectAllowed = 'move';
+        });
+        
+        item.addEventListener('dragend', function() {
+          this.style.opacity = '';
+        });
+      });
+      
+      document.querySelectorAll('.drop-zone').forEach(zone => {
+        zone.addEventListener('dragover', function(e) {
+          e.preventDefault();
+          this.style.backgroundColor = '#f0f8ff';
+        });
+        
+        zone.addEventListener('dragleave', function() {
+          this.style.backgroundColor = '';
+        });
+        
+        zone.addEventListener('drop', function(e) {
+          e.preventDefault();
+          this.style.backgroundColor = '';
+          
+          if (draggedElement) {
+            const droppedItems = this.querySelector('.dropped-items');
+            const clone = draggedElement.cloneNode(true);
+            clone.classList.add('dropped');
+            clone.draggable = false;
+            droppedItems.appendChild(clone);
+            draggedElement.style.display = 'none';
+            draggedElement = null;
+          }
+        });
+      });
+      
+      // 检查答案
+      document.querySelector('.check-answers-btn').addEventListener('click', function() {
+        const zones = document.querySelectorAll('.drop-zone');
+        let allCorrect = true;
+        
+        zones.forEach(zone => {
+          const acceptType = zone.dataset.accept;
+          const droppedItems = zone.querySelectorAll('.dropped');
+          
+          droppedItems.forEach(item => {
+            const answer = item.dataset.answer;
+            if (answer !== acceptType) {
+              item.style.backgroundColor = '#ffebee';
+              allCorrect = false;
+            } else {
+              item.style.backgroundColor = '#e8f5e9';
+            }
+          });
+        });
+        
+        const feedback = document.createElement('div');
+        feedback.className = 'practice-feedback';
+        feedback.textContent = allCorrect ? '全部正确！你已经掌握了回归和分类的区别。' : '有些答案不正确，请检查红色标记的项目。';
+        
+        const existingFeedback = document.querySelector('.practice-feedback');
+        if (existingFeedback) {
+          existingFeedback.remove();
+        }
+        
+        this.parentNode.insertBefore(feedback, this.nextSibling);
+      });
+      
+      // 重置练习
+      document.querySelector('.reset-practice-btn').addEventListener('click', function() {
+        document.querySelectorAll('.dropped').forEach(item => item.remove());
+        document.querySelectorAll('.draggable-question').forEach(item => {
+          item.style.display = 'block';
+        });
+        document.querySelectorAll('.dropped-item').forEach(item => {
+          item.style.backgroundColor = '';
+        });
+        
+        const feedback = document.querySelector('.practice-feedback');
+        if (feedback) {
+          feedback.remove();
+        }
+      });
+      
+      // 内联检查题
+      document.querySelectorAll('.submit-answer-btn').forEach(btn => {
+        btn.addEventListener('click', function() {
+          const questionName = this.dataset.question;
+          const selectedOption = document.querySelector(`input[name="${questionName}"]:checked`);
+          const feedbackDiv = document.getElementById(`feedback-${questionName}`);
+          
+          if (!selectedOption) {
+            feedbackDiv.textContent = '请选择一个答案';
+            feedbackDiv.className = 'feedback-placeholder warning';
+            return;
+          }
+          
+          let isCorrect = false;
+          let explanation = '';
+          
+          if (questionName === 'q1') {
+            isCorrect = selectedOption.value === 'regression';
+            explanation = isCorrect ? 
+              '正确！购买金额是连续的数值，属于回归问题。' : 
+              '错误。购买金额可以是任意数值（如99.99元），是连续的，应该用回归。';
+          } else if (questionName === 'q2') {
+            isCorrect = selectedOption.value === 'discrete';
+            explanation = isCorrect ? 
+              '正确！分类问题的核心特征是输出离散的类别。' : 
+              '错误。连续数值是回归问题的特征，分类问题输出离散类别。';
+          }
+          
+          feedbackDiv.textContent = explanation;
+          feedbackDiv.className = `feedback-placeholder ${isCorrect ? 'success' : 'error'}`;
+          
+          // 禁用已回答的题目
+          document.querySelectorAll(`input[name="${questionName}"]`).forEach(input => {
+            input.disabled = true;
+          });
+          this.disabled = true;
+        });
+      });
+    })();
+  </script>
+
+  <style>
+    .edu-node {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    .node-header {
+      margin-bottom: 30px;
+    }
+    
+    .node-title {
+      font-size: 28px;
+      color: #2c3e50;
+      margin-bottom: 10px;
+    }
+    
+    .node-meta {
+      display: flex;
+      gap: 20px;
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+    
+    .concept-intro {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+      font-size: 16px;
+      line-height: 1.6;
+    }
+    
+    .comparison-header {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .toggle-btn, .practice-btn {
+      padding: 10px 20px;
+      border: 2px solid #3498db;
+      background: white;
+      color: #3498db;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .toggle-btn.active, .practice-btn.active {
+      background: #3498db;
+      color: white;
+    }
+    
+    .comparison-content {
+      display: flex;
+      gap: 30px;
+    }
+    
+    .comparison-column {
+      flex: 1;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      padding: 20px;
+    }
+    
+    .column-header {
+      text-align: center;
+      margin-bottom: 20px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid #e0e0e0;
+    }
+    
+    .column-header h3 {
+      margin: 0 0 5px 0;
+      color: #2c3e50;
+    }
+    
+    .target-type {
+      display: inline-block;
+      padding: 4px 12px;
+      background: #ecf0f1;
+      border-radius: 15px;
+      font-size: 12px;
+      color: #7f8c8d;
+    }
+    
+    .example-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 15px;
+      transition: all 0.3s;
+    }
+    
+    .example-card:hover {
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+    
+    .example-card.wrong {
+      border-left: 4px solid #e74c3c;
+    }
+    
+    .example-title {
+      font-weight: bold;
+      color: #2c3e50;
+      margin-bottom: 8px;
+    }
+    
+    .example-detail {
+      color: #555;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+    
+    .detail-btn {
+      padding: 5px 12px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+    
+    .detail-btn:hover {
+      background: #2980b9;
+    }
+    
+    .practice-section {
+      background: #f8f9fa;
+      padding: 30px;
+      border-radius: 8px;
+      margin-top: 30px;
+    }
+    
+    .practice-instruction {
+      color: #555;
+      margin-bottom: 20px;
+    }
+    
+    .drag-container {
+      display: flex;
+      gap: 30px;
+      margin-bottom: 20px;
+    }
+    
+    .questions-pool {
+      flex: 1;
+    }
+    
+    .draggable-question {
+      background: white;
+      border: 2px solid #3498db;
+      border-radius: 6px;
+      padding: 12px;
+      margin-bottom: 10px;
+      cursor: move;
+      transition: all 0.3s;
+    }
+    
+    .draggable-question:hover {
+      background: #e3f2fd;
+    }
+    
+    .drop-zones {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    
+    .drop-zone {
+      background: white;
+      border: 2px dashed #bdc3c7;
+      border-radius: 8px;
+      padding: 20px;
+      min-height: 120px;
+      transition: all 0.3s;
+    }
+    
+    .drop-zone h4 {
+      margin: 0 0 15px 0;
+      color: #2c3e50;
+    }
+    
+    .dropped {
+      background: #e8f5e9;
+      border: 1px solid #4caf50;
+      margin-bottom: 8px;
+      padding: 8px;
+      border-radius: 4px;
+    }
+    
+    .practice-controls {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .check-answers-btn, .reset-practice-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    
+    .check-answers-btn {
+      background: #27ae60;
+      color: white;
+    }
+    
+    .reset-practice-btn {
+      background: #95a5a6;
+      color: white;
+    }
+    
+    .inline-check-section {
+      margin-top: 30px;
+      padding: 20px;
+      background: #fff;
+      border: 1px solid #e0e0e0;
+      border-radius: 8px;
+    }
+    
+    .question-item {
+      margin-bottom: 25px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    
+    .question-item:last-child {
+      border-bottom: none;
+    }
+    
+    .answer-options {
+      margin: 15px 0;
+    }
+    
+    .option-label {
+      display: block;
+      margin-bottom: 10px;
+      cursor: pointer;
+    }
+    
+    .option-label input {
+      margin-right: 8px;
+    }
+    
+    .submit-answer-btn {
+      padding: 8px 16px;
+      background: #3498db;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    
+    .submit-answer-btn:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
+    }
+    
+    .feedback-placeholder {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    
+    .feedback-placeholder.success {
+      background: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+    }
+    
+    .feedback-placeholder.error {
+      background: #f8d7da;
+      color: #721c24;
+      border: 1px solid #f5c6cb;
+    }
+    
+    .feedback-placeholder.warning {
+      background: #fff3cd;
+      color: #856404;
+      border: 1px solid #ffeaa7;
+    }
+    
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+    }
+    
+    .modal-content {
+      background: white;
+      border-radius: 8px;
+      padding: 30px;
+      max-width: 500px;
+      width: 90%;
+      position: relative;
+    }
+    
+    .modal-close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      color: #7f8c8d;
+    }
+    
+    .modal-content h3 {
+      margin: 0 0 15px 0;
+      color: #2c3e50;
+    }
+    
+    .practice-feedback {
+      padding: 15px;
+      border-radius: 6px;
+      margin: 15px 0;
+      font-weight: bold;
+    }
+  </style>
+</section>

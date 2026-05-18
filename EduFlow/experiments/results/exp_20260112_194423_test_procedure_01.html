@@ -1,0 +1,725 @@
+<section class="edu-node" data-node-id="gradient-descent-demo" data-knowledge-type="procedure_demo">
+  <div class="node-header">
+    <h1 class="node-title">梯度下降：学习率的影响</h1>
+    <div class="node-meta">
+      <span>时长: 15分钟</span>
+      <span>步骤演示</span>
+    </div>
+  </div>
+  
+  <div class="node-main-content">
+    <!-- 概念介绍 -->
+    <article data-section-type="introduction" class="intro-section">
+      <h2>理解梯度下降</h2>
+      <p>梯度下降是一种优化算法，通过沿着损失函数的负梯度方向逐步更新参数，找到损失最小的点。学习率决定了每次更新的步长，它直接影响算法的收敛速度和稳定性。</p>
+      <div class="key-points">
+        <ul>
+          <li><strong>学习率过小</strong>：收敛速度慢，需要更多迭代</li>
+          <li><strong>学习率适中</strong>：快速稳定收敛</li>
+          <li><strong>学习率过大</strong>：可能震荡或发散</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- 可视化区域 -->
+    <div data-section-type="visualization" class="viz-section">
+      <h3>损失曲面可视化</h3>
+      <div class="visualization-container">
+        <svg id="loss-surface" width="600" height="400" viewBox="0 0 600 400">
+          <!-- 等高线背景 -->
+          <defs>
+            <linearGradient id="contour-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" style="stop-color:#ff6b6b;stop-opacity:0.3" />
+              <stop offset="50%" style="stop-color:#ffd93d;stop-opacity:0.3" />
+              <stop offset="100%" style="stop-color:#6bcf7f;stop-opacity:0.3" />
+            </linearGradient>
+          </defs>
+          
+          <!-- 等高线 -->
+          <ellipse cx="300" cy="200" rx="250" ry="150" fill="url(#contour-gradient)" />
+          <ellipse cx="300" cy="200" rx="200" ry="120" fill="none" stroke="#ff6b6b" stroke-width="1" opacity="0.5" />
+          <ellipse cx="300" cy="200" rx="150" ry="90" fill="none" stroke="#ffd93d" stroke-width="1" opacity="0.5" />
+          <ellipse cx="300" cy="200" rx="100" ry="60" fill="none" stroke="#6bcf7f" stroke-width="1" opacity="0.5" />
+          <ellipse cx="300" cy="200" rx="50" ry="30" fill="none" stroke="#4ecdc4" stroke-width="1" opacity="0.5" />
+          
+          <!-- 最优点标记 -->
+          <circle cx="300" cy="200" r="5" fill="#2ecc71" />
+          <text x="310" y="205" font-size="12" fill="#2ecc71">最优点</text>
+          
+          <!-- 轨迹路径 -->
+          <path id="trajectory" d="" fill="none" stroke="#3498db" stroke-width="2" stroke-dasharray="5,5" />
+          
+          <!-- 当前点 -->
+          <circle id="current-point" cx="100" cy="100" r="8" fill="#e74c3c" stroke="#c0392b" stroke-width="2">
+            <animate attributeName="r" values="8;10;8" dur="1s" repeatCount="indefinite" />
+          </circle>
+          
+          <!-- 梯度箭头 -->
+          <line id="gradient-arrow" x1="100" y1="100" x2="100" y2="100" stroke="#9b59b6" stroke-width="3" marker-end="url(#arrowhead)" />
+          <defs>
+            <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+              <polygon points="0 0, 10 3.5, 0 7" fill="#9b59b6" />
+            </marker>
+          </defs>
+        </svg>
+        
+        <!-- 信息面板 -->
+        <div class="info-panel">
+          <div class="info-item">
+            <span class="label">当前损失值:</span>
+            <span id="current-loss" class="value">2.45</span>
+          </div>
+          <div class="info-item">
+            <span class="label">迭代次数:</span>
+            <span id="iteration-count" class="value">0</span>
+          </div>
+          <div class="info-item">
+            <span class="label">收敛状态:</span>
+            <span id="convergence-status" class="value">进行中</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 控制面板 -->
+    <div data-section-type="controls" class="control-panel">
+      <h3>参数控制</h3>
+      
+      <div class="control-group">
+        <label for="learning-rate">学习率 (α):</label>
+        <input type="range" id="learning-rate" min="0.001" max="0.5" step="0.001" value="0.01" />
+        <span id="learning-rate-value" class="value-display">0.01</span>
+      </div>
+      
+      <div class="control-group">
+        <label for="animation-speed">动画速度:</label>
+        <select id="animation-speed">
+          <option value="slow">慢速</option>
+          <option value="normal" selected>正常</option>
+          <option value="fast">快速</option>
+        </select>
+      </div>
+      
+      <div class="button-group">
+        <button id="play-pause-btn" class="btn-primary">▶ 开始</button>
+        <button id="reset-btn" class="btn-secondary">↺ 重置</button>
+        <button id="step-btn" class="btn-tertiary">→ 单步</button>
+      </div>
+    </div>
+
+    <!-- 步骤说明 -->
+    <div data-section-type="steps" class="steps-section">
+      <h3>算法步骤</h3>
+      <div class="steps-container">
+        <div class="step-item active" data-step="1">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>初始化参数</h4>
+            <p>随机选择起始点，计算初始损失值</p>
+          </div>
+        </div>
+        <div class="step-item" data-step="2">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>计算梯度</h4>
+            <p>在当前点计算损失函数的梯度方向</p>
+          </div>
+        </div>
+        <div class="step-item" data-step="3">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>更新参数</h4>
+            <p>沿负梯度方向移动：θ = θ - α∇L(θ)</p>
+          </div>
+        </div>
+        <div class="step-item" data-step="4">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>检查收敛</h4>
+            <p>判断是否达到收敛条件或最大迭代次数</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快速测验 -->
+    <div data-section-type="quiz" class="quiz-section">
+      <h3>快速测验</h3>
+      <div class="quiz-container">
+        <div class="question">
+          <p>当学习率设置过大时，梯度下降可能会出现什么情况？</p>
+        </div>
+        <div class="options">
+          <label class="option-label">
+            <input type="radio" name="quiz-answer" value="a" />
+            <span>A. 收敛速度更快</span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="quiz-answer" value="b" />
+            <span>B. 在最优点附近震荡</span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="quiz-answer" value="c" />
+            <span>C. 完全不移动</span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="quiz-answer" value="d" />
+            <span>D. 损失值增加，可能发散</span>
+          </label>
+        </div>
+        <div class="quiz-controls">
+          <button id="submit-quiz" class="btn-primary">提交答案</button>
+          <button id="reset-quiz" class="btn-secondary">重置</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 反馈区域 -->
+    <div class="feedback-placeholder" aria-live="polite"></div>
+  </div>
+
+  <style>
+    .edu-node {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      background: #f8f9fa;
+    }
+    
+    .node-header {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .node-title {
+      color: #2c3e50;
+      margin: 0 0 10px 0;
+      font-size: 24px;
+    }
+    
+    .node-meta span {
+      background: #ecf0f1;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-right: 10px;
+      font-size: 14px;
+      color: #7f8c8d;
+    }
+    
+    .intro-section {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .key-points ul {
+      list-style: none;
+      padding: 0;
+      margin-top: 15px;
+    }
+    
+    .key-points li {
+      padding: 8px 0;
+      border-left: 3px solid #3498db;
+      padding-left: 15px;
+      margin: 5px 0;
+    }
+    
+    .viz-section {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .visualization-container {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+    
+    #loss-surface {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      background: white;
+    }
+    
+    .info-panel {
+      background: #f8f9fa;
+      padding: 15px;
+      border-radius: 8px;
+      min-width: 200px;
+    }
+    
+    .info-item {
+      display: flex;
+      justify-content: space-between;
+      margin: 10px 0;
+      padding: 8px;
+      background: white;
+      border-radius: 4px;
+    }
+    
+    .label {
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+    
+    .value {
+      font-weight: bold;
+      color: #2c3e50;
+    }
+    
+    .control-panel {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .control-group {
+      margin: 15px 0;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    
+    .control-group label {
+      min-width: 120px;
+      font-weight: 500;
+    }
+    
+    #learning-rate {
+      flex: 1;
+      max-width: 300px;
+    }
+    
+    .value-display {
+      min-width: 60px;
+      text-align: center;
+      font-weight: bold;
+      color: #3498db;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .btn-primary, .btn-secondary, .btn-tertiary {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background: #3498db;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #2980b9;
+    }
+    
+    .btn-secondary {
+      background: #95a5a6;
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background: #7f8c8d;
+    }
+    
+    .btn-tertiary {
+      background: #ecf0f1;
+      color: #2c3e50;
+    }
+    
+    .btn-tertiary:hover {
+      background: #bdc3c7;
+    }
+    
+    .steps-section {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .steps-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 15px;
+      margin-top: 15px;
+    }
+    
+    .step-item {
+      display: flex;
+      gap: 15px;
+      padding: 15px;
+      border: 2px solid #ecf0f1;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+    
+    .step-item.active {
+      border-color: #3498db;
+      background: #e8f4f8;
+    }
+    
+    .step-number {
+      width: 30px;
+      height: 30px;
+      background: #3498db;
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+    
+    .step-item.active .step-number {
+      background: #2ecc71;
+    }
+    
+    .quiz-section {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    
+    .quiz-container {
+      margin-top: 15px;
+    }
+    
+    .question {
+      font-size: 16px;
+      font-weight: 500;
+      margin-bottom: 20px;
+      padding: 15px;
+      background: #f8f9fa;
+      border-radius: 8px;
+    }
+    
+    .options {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    
+    .option-label {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      background: #f8f9fa;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .option-label:hover {
+      background: #e8f4f8;
+    }
+    
+    .option-label input {
+      margin-right: 10px;
+    }
+    
+    .feedback-placeholder {
+      background: #fff3cd;
+      border: 1px solid #ffc107;
+      border-radius: 8px;
+      padding: 15px;
+      margin-top: 20px;
+      display: none;
+    }
+    
+    .feedback-placeholder.show {
+      display: block;
+    }
+    
+    .feedback-placeholder.success {
+      background: #d4edda;
+      border-color: #28a745;
+    }
+    
+    .feedback-placeholder.error {
+      background: #f8d7da;
+      border-color: #dc3545;
+    }
+  </style>
+
+  <script>
+    (function() {
+      // 状态管理
+      let state = {
+        isPlaying: false,
+        currentIteration: 0,
+        learningRate: 0.01,
+        currentX: 100,
+        currentY: 100,
+        trajectory: [],
+        animationSpeed: 1000,
+        currentStep: 1
+      };
+
+      // DOM元素
+      const elements = {
+        learningRateSlider: document.getElementById('learning-rate'),
+        learningRateValue: document.getElementById('learning-rate-value'),
+        playPauseBtn: document.getElementById('play-pause-btn'),
+        resetBtn: document.getElementById('reset-btn'),
+        stepBtn: document.getElementById('step-btn'),
+        animationSpeed: document.getElementById('animation-speed'),
+        currentPoint: document.getElementById('current-point'),
+        trajectory: document.getElementById('trajectory'),
+        gradientArrow: document.getElementById('gradient-arrow'),
+        currentLoss: document.getElementById('current-loss'),
+        iterationCount: document.getElementById('iteration-count'),
+        convergenceStatus: document.getElementById('convergence-status'),
+        submitQuiz: document.getElementById('submit-quiz'),
+        resetQuiz: document.getElementById('reset-quiz'),
+        feedback: document.querySelector('.feedback-placeholder'),
+        stepItems: document.querySelectorAll('.step-item')
+      };
+
+      // 计算损失函数（简化的二次函数）
+      function calculateLoss(x, y) {
+        const centerX = 300;
+        const centerY = 200;
+        const dx = (x - centerX) / 100;
+        const dy = (y - centerY) / 100;
+        return dx * dx + dy * dy;
+      }
+
+      // 计算梯度
+      function calculateGradient(x, y) {
+        const centerX = 300;
+        const centerY = 200;
+        const gradX = 2 * (x - centerX) / 10000;
+        const gradY = 2 * (y - centerY) / 10000;
+        return { x: gradX, y: gradY };
+      }
+
+      // 更新可视化
+      function updateVisualization() {
+        const loss = calculateLoss(state.currentX, state.currentY);
+        const gradient = calculateGradient(state.currentX, state.currentY);
+        
+        // 更新点的位置
+        elements.currentPoint.setAttribute('cx', state.currentX);
+        elements.currentPoint.setAttribute('cy', state.currentY);
+        
+        // 更新梯度箭头
+        const arrowEndX = state.currentX - gradient.x * state.learningRate * 5000;
+        const arrowEndY = state.currentY - gradient.y * state.learningRate * 5000;
+        elements.gradientArrow.setAttribute('x1', state.currentX);
+        elements.gradientArrow.setAttribute('y1', state.currentY);
+        elements.gradientArrow.setAttribute('x2', arrowEndX);
+        elements.gradientArrow.setAttribute('y2', arrowEndY);
+        
+        // 更新轨迹
+        if (state.trajectory.length > 0) {
+          const pathData = `M ${state.trajectory[0].x} ${state.trajectory[0].y} ` +
+            state.trajectory.map(p => `L ${p.x} ${p.y}`).join(' ');
+          elements.trajectory.setAttribute('d', pathData);
+        }
+        
+        // 更新信息面板
+        elements.currentLoss.textContent = loss.toFixed(4);
+        elements.iterationCount.textContent = state.currentIteration;
+        
+        // 检查收敛
+        if (loss < 0.01) {
+          elements.convergenceStatus.textContent = '已收敛';
+          elements.convergenceStatus.style.color = '#2ecc71';
+        } else if (state.currentIteration > 100) {
+          elements.convergenceStatus.textContent = '未收敛';
+          elements.convergenceStatus.style.color = '#e74c3c';
+        } else {
+          elements.convergenceStatus.textContent = '进行中';
+          elements.convergenceStatus.style.color = '#f39c12';
+        }
+      }
+
+      // 执行一步梯度下降
+      function performGradientStep() {
+        const gradient = calculateGradient(state.currentX, state.currentY);
+        
+        // 更新位置
+        state.currentX = state.currentX - state.learningRate * gradient.x * 5000;
+        state.currentY = state.currentY - state.learningRate * gradient.y * 5000;
+        
+        // 记录轨迹
+        state.trajectory.push({ x: state.currentX, y: state.currentY });
+        state.currentIteration++;
+        
+        // 更新步骤指示
+        updateStepIndicator();
+        
+        updateVisualization();
+      }
+
+      // 更新步骤指示器
+      function updateStepIndicator() {
+        const stepIndex = (state.currentIteration % 4) + 1;
+        elements.stepItems.forEach(item => {
+          item.classList.remove('active');
+          if (parseInt(item.dataset.step) === stepIndex) {
+            item.classList.add('active');
+          }
+        });
+      }
+
+      // 显示反馈
+      function showFeedback(message, type = 'info') {
+        elements.feedback.textContent = message;
+        elements.feedback.className = 'feedback-placeholder show ' + type;
+        setTimeout(() => {
+          elements.feedback.classList.remove('show');
+        }, 3000);
+      }
+
+      // 动画循环
+      let animationInterval;
+      function startAnimation() {
+        if (state.isPlaying) return;
+        
+        state.isPlaying = true;
+        elements.playPauseBtn.textContent = '⏸ 暂停';
+        
+        animationInterval = setInterval(() => {
+          const loss = calculateLoss(state.currentX, state.currentY);
+          
+          if (loss < 0.01 || state.currentIteration > 100) {
+            stopAnimation();
+            showFeedback(loss < 0.01 ? '成功收敛到最优点！' : '达到最大迭代次数，可能需要调整学习率', 
+                        loss < 0.01 ? 'success' : 'error');
+            return;
+          }
+          
+          performGradientStep();
+        }, state.animationSpeed);
+      }
+
+      function stopAnimation() {
+        state.isPlaying = false;
+        elements.playPauseBtn.textContent = '▶ 开始';
+        clearInterval(animationInterval);
+      }
+
+      // 重置
+      function reset() {
+        stopAnimation();
+        state = {
+          isPlaying: false,
+          currentIteration: 0,
+          learningRate: parseFloat(elements.learningRateSlider.value),
+          currentX: 100,
+          currentY: 100,
+          trajectory: [],
+          animationSpeed: elements.animationSpeed.value === 'slow' ? 2000 : 
+                        elements.animationSpeed.value === 'fast' ? 500 : 1000,
+          currentStep: 1
+        };
+        
+        elements.trajectory.setAttribute('d', '');
+        elements.stepItems.forEach(item => {
+          item.classList.remove('active');
+          if (parseInt(item.dataset.step) === 1) {
+            item.classList.add('active');
+          }
+        });
+        
+        updateVisualization();
+        showFeedback('已重置到初始状态', 'info');
+      }
+
+      // 事件监听器
+      elements.learningRateSlider.addEventListener('input', (e) => {
+        state.learningRate = parseFloat(e.target.value);
+        elements.learningRateValue.textContent = state.learningRate.toFixed(3);
+        
+        // 根据学习率给出提示
+        if (state.learningRate < 0.01) {
+          showFeedback('学习率较小，收敛速度会较慢', 'info');
+        } else if (state.learningRate > 0.1) {
+          showFeedback('学习率较大，可能导致震荡或发散', 'error');
+        }
+      });
+
+      elements.playPauseBtn.addEventListener('click', () => {
+        if (state.isPlaying) {
+          stopAnimation();
+        } else {
+          startAnimation();
+        }
+      });
+
+      elements.resetBtn.addEventListener('click', reset);
+
+      elements.stepBtn.addEventListener('click', () => {
+        if (!state.isPlaying) {
+          const loss = calculateLoss(state.currentX, state.currentY);
+          if (loss < 0.01 || state.currentIteration > 100) {
+            showFeedback('已达到收敛条件或最大迭代次数', 'info');
+            return;
+          }
+          performGradientStep();
+        }
+      });
+
+      elements.animationSpeed.addEventListener('change', (e) => {
+        state.animationSpeed = e.target.value === 'slow' ? 2000 : 
+                             e.target.value === 'fast' ? 500 : 1000;
+        if (state.isPlaying) {
+          stopAnimation();
+          startAnimation();
+        }
+      });
+
+      // 测验功能
+      elements.submitQuiz.addEventListener('click', () => {
+        const selected = document.querySelector('input[name="quiz-answer"]:checked');
+        if (!selected) {
+          showFeedback('请选择一个答案', 'error');
+          return;
+        }
+        
+        // 正确答案是D（损失值增加，可能发散）
+        if (selected.value === 'd') {
+          showFeedback('正确！学习率过大会导致参数更新步长过大，可能越过最优点甚至发散。', 'success');
+        } else {
+          showFeedback('不完全正确。学习率过大时，参数更新步长过大，可能导致在最优点附近震荡或直接发散，损失值反而增加。', 'error');
+        }
+      });
+
+      elements.resetQuiz.addEventListener('click', () => {
+        document.querySelectorAll('input[name="quiz-answer"]').forEach(input => {
+          input.checked = false;
+        });
+        showFeedback('测验已重置', 'info');
+      });
+
+      // 初始化
+      updateVisualization();
+    })();
+  </script>
+</section>

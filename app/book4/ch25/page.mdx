@@ -1,0 +1,84 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import LinearRegressionPlay from '@/components/viz/LinearRegressionPlay';
+import MultipleRegressionPlay from '@/components/viz/MultipleRegressionPlay';
+import WhyMLApplicationPlay from '@/components/viz/WhyMLApplicationPlay';
+
+<Hero 
+  title="Ch25 数据应用" 
+  subtitle="ML Applications · 线性代数在机器学习中的应用" 
+/>
+
+<WhyMLApplicationPlay />
+
+<Section title="开篇" lead="线性代数是机器学习的数学语言">
+
+<div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
+  <div className="bg-blue-50 rounded-xl p-3 text-center">
+    <div className="text-xl mb-1">📈</div>
+    <div className="font-bold text-blue-700 text-sm">回归</div>
+    <div className="text-xs text-slate-500">最小二乘</div>
+  </div>
+  <div className="bg-emerald-50 rounded-xl p-3 text-center">
+    <div className="text-xl mb-1">✂️</div>
+    <div className="font-bold text-emerald-700 text-sm">分类</div>
+    <div className="text-xs text-slate-500">超平面</div>
+  </div>
+  <div className="bg-purple-50 rounded-xl p-3 text-center">
+    <div className="text-xl mb-1">📉</div>
+    <div className="font-bold text-purple-700 text-sm">降维</div>
+    <div className="text-xs text-slate-500">PCA/SVD</div>
+  </div>
+  <div className="bg-rose-50 rounded-xl p-3 text-center">
+    <div className="text-xl mb-1">🧠</div>
+    <div className="font-bold text-rose-700 text-sm">神经网络</div>
+    <div className="text-xs text-slate-500">矩阵乘法</div>
+  </div>
+</div>
+
+</Section>
+
+<Section title="25.1 线性回归" lead="🎯 目标：理解 w = (XᵀX)⁻¹Xᵀy 的推导和几何意义">
+
+<LinearRegressionPlay />
+
+</Section>
+
+<Section title="25.2 多元回归" lead="🎯 目标：理解多特征回归中的矩阵形式和正规方程">
+
+<MultipleRegressionPlay />
+
+</Section>
+
+<Section title="本章小结" lead="线性代数贯穿机器学习全流程">
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-slate-50 rounded-xl p-4">
+    <div className="font-bold text-slate-700 mb-2">核心应用</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• **回归**：w = (XᵀX)⁻¹Xᵀy</div>
+      <div>• **分类**：wᵀx + b = 0 超平面</div>
+      <div>• **降维**：SVD 低秩近似</div>
+      <div>• **聚类**：距离和内积</div>
+    </div>
+  </div>
+  <div className="bg-amber-50 rounded-xl p-4">
+    <div className="font-bold text-amber-700 mb-2">关键矩阵</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• **XᵀX**：Gram 矩阵（特征相关）</div>
+      <div>• **XXᵀ**：样本相似度矩阵</div>
+      <div>• **Σ**：协方差矩阵</div>
+      <div>• **H**：Hessian（优化曲率）</div>
+    </div>
+  </div>
+</div>
+
+<div className="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-6 text-center">
+  <div className="text-2xl mb-2">🎉</div>
+  <div className="font-bold text-slate-700 text-lg mb-2">恭喜完成全部 25 章！</div>
+  <div className="text-sm text-slate-600">
+    从向量到矩阵，从分解到应用，线性代数是理解数据和机器学习的基石。
+  </div>
+</div>
+
+</Section>

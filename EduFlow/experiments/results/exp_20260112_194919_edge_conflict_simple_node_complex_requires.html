@@ -1,0 +1,568 @@
+<section class="edu-node" data-node-id="intro_neural_network" data-knowledge-type="intro">
+  <div class="node-header">
+    <h1 class="node-title">神经网络：模仿大脑的智慧</h1>
+    <div class="node-meta">
+      <span>时长: 5分钟</span>
+      <span>类比面板</span>
+    </div>
+  </div>
+  
+  <div class="node-main-content">
+    <div class="analogy-panel" data-section-type="analogy_comparison">
+      <div class="analogy-intro">
+        <p>想象一下，当你看到一只猫时，你的大脑是如何识别它的？数以亿计的神经元协同工作，通过电信号传递信息。人工神经网络正是模仿了这种精妙的机制。</p>
+      </div>
+      
+      <div class="analogy-container">
+        <div class="analogy-side brain-side">
+          <h3>人脑神经元</h3>
+          <div class="neuron-diagram" id="brainDiagram">
+            <div class="neuron-cell" data-neuron-type="input">
+              <div class="neuron-body">感觉神经元</div>
+              <div class="neuron-connections"></div>
+            </div>
+            <div class="neuron-cell" data-neuron-type="hidden">
+              <div class="neuron-body">中间神经元</div>
+              <div class="neuron-connections"></div>
+            </div>
+            <div class="neuron-cell" data-neuron-type="output">
+              <div class="neuron-body">运动神经元</div>
+              <div class="neuron-connections"></div>
+            </div>
+          </div>
+          <div class="brain-description">
+            <p>接收刺激 → 处理信息 → 产生反应</p>
+          </div>
+        </div>
+        
+        <div class="analogy-bridge">
+          <svg class="connection-lines" id="connectionSvg">
+            <line class="connection-line" x1="0" y1="50" x2="100%" y2="50" stroke="#4CAF50" stroke-width="2" stroke-dasharray="5,5"/>
+            <line class="connection-line" x1="0" y1="150" x2="100%" y2="150" stroke="#4CAF50" stroke-width="2" stroke-dasharray="5,5"/>
+            <line class="connection-line" x1="0" y1="250" x2="100%" y2="250" stroke="#4CAF50" stroke-width="2" stroke-dasharray="5,5"/>
+          </svg>
+        </div>
+        
+        <div class="analogy-side network-side">
+          <h3>人工神经网络</h3>
+          <div class="network-diagram" id="networkDiagram">
+            <div class="network-layer" data-layer-type="input">
+              <div class="network-node">输入层</div>
+              <div class="layer-nodes">
+                <span class="mini-node">x₁</span>
+                <span class="mini-node">x₂</span>
+                <span class="mini-node">x₃</span>
+              </div>
+            </div>
+            <div class="network-layer" data-layer-type="hidden">
+              <div class="network-node">隐藏层</div>
+              <div class="layer-nodes">
+                <span class="mini-node">h₁</span>
+                <span class="mini-node">h₂</span>
+              </div>
+            </div>
+            <div class="network-layer" data-layer-type="output">
+              <div class="network-node">输出层</div>
+              <div class="layer-nodes">
+                <span class="mini-node">y₁</span>
+              </div>
+            </div>
+          </div>
+          <div class="network-description">
+            <p>输入数据 → 特征提取 → 输出结果</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="interaction-controls">
+        <div class="control-group">
+          <h4>探索不同层级</h4>
+          <div class="layer-buttons">
+            <button class="layer-btn active" data-layer="input">输入层</button>
+            <button class="layer-btn" data-layer="hidden">隐藏层</button>
+            <button class="layer-btn" data-layer="output">输出层</button>
+          </div>
+        </div>
+        
+        <div class="control-group">
+          <h4>信号传递动画</h4>
+          <div class="animation-controls">
+            <button id="playAnimation" class="control-btn">▶ 播放</button>
+            <button id="pauseAnimation" class="control-btn">⏸ 暂停</button>
+            <button id="resetAnimation" class="control-btn">⟲ 重置</button>
+          </div>
+        </div>
+        
+        <div class="control-group">
+          <h4>快速测试</h4>
+          <div class="prediction-quiz">
+            <p>当人工神经网络的隐藏层处理信息时，对应人脑的哪个部分？</p>
+            <div class="quiz-options">
+              <label class="quiz-option">
+                <input type="radio" name="quiz" value="input">
+                <span>感觉神经元</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="quiz" value="hidden">
+                <span>中间神经元</span>
+              </label>
+              <label class="quiz-option">
+                <input type="radio" name="quiz" value="output">
+                <span>运动神经元</span>
+              </label>
+            </div>
+            <button id="submitQuiz" class="submit-btn">提交答案</button>
+          </div>
+        </div>
+      </div>
+      
+      <div class="feedback-placeholder" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // 层级切换交互
+  const layerButtons = document.querySelectorAll('.layer-btn');
+  const brainCells = document.querySelectorAll('.neuron-cell');
+  const networkLayers = document.querySelectorAll('.network-layer');
+  
+  layerButtons.forEach(button => {
+    button.addEventListener('click', function() {
+      // 更新按钮状态
+      layerButtons.forEach(btn => btn.classList.remove('active'));
+      this.classList.add('active');
+      
+      const selectedLayer = this.dataset.layer;
+      
+      // 高亮对应的神经元和网络层
+      brainCells.forEach(cell => {
+        if (cell.dataset.neuronType === selectedLayer) {
+          cell.classList.add('highlighted');
+        } else {
+          cell.classList.remove('highlighted');
+        }
+      });
+      
+      networkLayers.forEach(layer => {
+        if (layer.dataset.layerType === selectedLayer) {
+          layer.classList.add('highlighted');
+        } else {
+          layer.classList.remove('highlighted');
+        }
+      });
+      
+      // 显示对应层级的说明
+      updateLayerDescription(selectedLayer);
+    });
+  });
+  
+  function updateLayerDescription(layer) {
+    const descriptions = {
+      input: '输入层/感觉神经元：负责接收原始信息，如图像像素、声音波形或触觉刺激',
+      hidden: '隐藏层/中间神经元：进行信息处理和特征提取，识别模式和关联',
+      output: '输出层/运动神经元：产生最终结果，如分类决策或动作指令'
+    };
+    
+    const feedback = document.querySelector('.feedback-placeholder');
+    feedback.innerHTML = `<div class="info-message">${descriptions[layer]}</div>`;
+  }
+  
+  // 动画控制
+  let animationInterval;
+  let animationStep = 0;
+  const playBtn = document.getElementById('playAnimation');
+  const pauseBtn = document.getElementById('pauseAnimation');
+  const resetBtn = document.getElementById('resetAnimation');
+  
+  playBtn.addEventListener('click', function() {
+    if (animationInterval) return;
+    
+    this.disabled = true;
+    pauseBtn.disabled = false;
+    
+    animationInterval = setInterval(() => {
+      animateSignal();
+      animationStep++;
+      if (animationStep > 6) {
+        clearInterval(animationInterval);
+        animationInterval = null;
+        playBtn.disabled = false;
+        pauseBtn.disabled = true;
+        animationStep = 0;
+      }
+    }, 500);
+  });
+  
+  pauseBtn.addEventListener('click', function() {
+    if (animationInterval) {
+      clearInterval(animationInterval);
+      animationInterval = null;
+      playBtn.disabled = false;
+      this.disabled = true;
+    }
+  });
+  
+  resetBtn.addEventListener('click', function() {
+    if (animationInterval) {
+      clearInterval(animationInterval);
+      animationInterval = null;
+    }
+    animationStep = 0;
+    playBtn.disabled = false;
+    pauseBtn.disabled = true;
+    
+    // 清除所有动画效果
+    document.querySelectorAll('.signal-active').forEach(el => {
+      el.classList.remove('signal-active');
+    });
+    
+    const feedback = document.querySelector('.feedback-placeholder');
+    feedback.innerHTML = '<div class="info-message">动画已重置</div>';
+  });
+  
+  function animateSignal() {
+    const steps = [
+      { brain: '[data-neuron-type="input"]', network: '[data-layer-type="input"]' },
+      { brain: '[data-neuron-type="hidden"]', network: '[data-layer-type="hidden"]' },
+      { brain: '[data-neuron-type="output"]', network: '[data-layer-type="output"]' }
+    ];
+    
+    const stepIndex = Math.floor(animationStep / 2);
+    if (stepIndex < steps.length) {
+      const step = steps[stepIndex];
+      
+      // 清除之前的高亮
+      document.querySelectorAll('.signal-active').forEach(el => {
+        el.classList.remove('signal-active');
+      });
+      
+      // 添加新的高亮
+      const brainEl = document.querySelector(step.brain);
+      const networkEl = document.querySelector(step.network);
+      
+      if (brainEl) brainEl.classList.add('signal-active');
+      if (networkEl) networkEl.classList.add('signal-active');
+    }
+  }
+  
+  // 测验提交
+  const submitQuiz = document.getElementById('submitQuiz');
+  submitQuiz.addEventListener('click', function() {
+    const selectedOption = document.querySelector('input[name="quiz"]:checked');
+    const feedback = document.querySelector('.feedback-placeholder');
+    
+    if (!selectedOption) {
+      feedback.innerHTML = '<div class="error-message">请选择一个答案</div>';
+      return;
+    }
+    
+    if (selectedOption.value === 'hidden') {
+      feedback.innerHTML = `
+        <div class="success-message">
+          <strong>正确！</strong> 隐藏层确实对应人脑的中间神经元。
+          它们都负责处理和转换信息，是整个系统的核心处理单元。
+        </div>
+      `;
+      // 禁用所有选项
+      document.querySelectorAll('input[name="quiz"]').forEach(input => {
+        input.disabled = true;
+      });
+      this.disabled = true;
+    } else {
+      const wrongAnswers = {
+        input: '感觉神经元是输入层，负责接收原始信息',
+        output: '运动神经元是输出层，负责产生最终反应'
+      };
+      feedback.innerHTML = `
+        <div class="error-message">
+          <strong>不太对哦。</strong> ${wrongAnswers[selectedOption.value]}。
+          再想想隐藏层应该对应哪个部分？
+        </div>
+      `;
+    }
+  });
+  
+  // 初始化
+  pauseBtn.disabled = true;
+  updateLayerDescription('input');
+});
+</script>
+
+<style>
+.edu-node {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.node-header {
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 15px;
+  margin-bottom: 30px;
+}
+
+.node-title {
+  color: #2c3e50;
+  font-size: 28px;
+  margin: 0;
+}
+
+.node-meta {
+  margin-top: 10px;
+  color: #666;
+}
+
+.node-meta span {
+  margin-right: 20px;
+}
+
+.analogy-panel {
+  background: #f8f9fa;
+  border-radius: 12px;
+  padding: 30px;
+}
+
+.analogy-intro {
+  text-align: center;
+  margin-bottom: 30px;
+  font-size: 18px;
+  color: #34495e;
+}
+
+.analogy-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 40px;
+  gap: 30px;
+}
+
+.analogy-side {
+  flex: 1;
+  background: white;
+  border-radius: 8px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.analogy-side h3 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+.neuron-diagram, .network-diagram {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.neuron-cell, .network-layer {
+  padding: 15px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.neuron-cell.highlighted, .network-layer.highlighted {
+  border-color: #4CAF50;
+  background: #e8f5e9;
+  transform: scale(1.05);
+}
+
+.neuron-cell.signal-active, .network-layer.signal-active {
+  background: #ffeb3b;
+  border-color: #fbc02d;
+  animation: pulse 0.5s ease;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+
+.neuron-body, .network-node {
+  font-weight: bold;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.layer-nodes {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.mini-node {
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  line-height: 30px;
+  text-align: center;
+  background: #e3f2fd;
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+.analogy-bridge {
+  width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.connection-lines {
+  width: 100%;
+  height: 300px;
+}
+
+.connection-line {
+  animation: dash 20s linear infinite;
+}
+
+@keyframes dash {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+
+.brain-description, .network-description {
+  text-align: center;
+  margin-top: 15px;
+  font-style: italic;
+  color: #666;
+}
+
+.interaction-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  margin-top: 30px;
+}
+
+.control-group {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.control-group h4 {
+  margin-top: 0;
+  color: #2c3e50;
+}
+
+.layer-buttons {
+  display: flex;
+  gap: 10px;
+}
+
+.layer-btn {
+  flex: 1;
+  padding: 10px;
+  border: 2px solid #ddd;
+  background: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.layer-btn:hover {
+  background: #f5f5f5;
+}
+
+.layer-btn.active {
+  background: #4CAF50;
+  color: white;
+  border-color: #4CAF50;
+}
+
+.animation-controls {
+  display: flex;
+  gap: 10px;
+}
+
+.control-btn {
+  flex: 1;
+  padding: 10px;
+  border: none;
+  background: #2196F3;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.control-btn:hover:not(:disabled) {
+  background: #1976D2;
+}
+
+.control-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.quiz-options {
+  margin: 15px 0;
+}
+
+.quiz-option {
+  display: block;
+  margin: 10px 0;
+  cursor: pointer;
+}
+
+.quiz-option input {
+  margin-right: 8px;
+}
+
+.submit-btn {
+  padding: 10px 20px;
+  border: none;
+  background: #FF9800;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #F57C00;
+}
+
+.submit-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.feedback-placeholder {
+  margin-top: 20px;
+  padding: 15px;
+  border-radius: 6px;
+}
+
+.info-message {
+  background: #e3f2fd;
+  color: #1565C0;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.success-message {
+  background: #e8f5e9;
+  color: #2E7D32;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.error-message {
+  background: #ffebee;
+  color: #c62828;
+  padding: 10px;
+  border-radius: 4px;
+}
+</style>

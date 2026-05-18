@@ -1,0 +1,37 @@
+{
+  "topic": "SVD与PCA：矩阵分解的几何直觉",
+  "topic_context": "奇异值分解（SVD）是线性代数中最重要的矩阵分解之一，PCA是其在数据降维中的直接应用。核心概念：\n- SVD分解：A = UΣVᵀ，三个矩阵的几何意义（旋转、缩放、旋转）\n- 奇异值：矩阵的'拉伸强度'，奇异向量：拉伸方向\n- PCA与SVD的关系：PCA是对协方差矩阵做特征分解，等价于对中心化数据矩阵做SVD\n- 低秩近似：用前k个奇异值重建矩阵，Eckart-Young定理\n- 应用：图像压缩、推荐系统、NLP中的LSA\n挑战点：理解为什么SVD总存在、几何直觉vs代数推导的统一、低秩近似的最优性证明",
+  "learner_profile": {
+    "difficulty": "undergraduate",
+    "major": "计算机科学",
+    "math_background": "线性代数（特征值/特征向量）+概率论+微积分",
+    "prior_knowledge": ["矩阵乘法", "特征值分解", "Python/NumPy"],
+    "learning_style": "visual",
+    "grade": "",
+    "score_band": "",
+    "strong_subjects": [],
+    "weak_subjects": [],
+    "interests": [],
+    "research_area": ""
+  },
+  "operator_contexts": {
+    "pattern_extraction": {"data_type": "numerical", "n_instances": 4, "is_comparison": true},
+    "level_elevation": {"learner_level": "intermediate", "has_formula": true},
+    "selective_suppression": {"data_type": "numerical"},
+    "instantiation": {"data_type": "numerical"},
+    "encoding_shift": {"data_type": "numerical"},
+    "coordinate_reframing": {"data_type": "structural"},
+    "perspective_shift": {"data_type": "numerical"},
+    "decomposition": {"data_type": "structural"},
+    "composition": {"data_type": "structural"},
+    "reordering": {"data_type": "numerical"},
+    "parameter_variation": {"data_type": "numerical", "is_comparison": true, "n_instances": 4},
+    "boundary_stressing": {"data_type": "numerical"},
+    "assumption_replacement": {"data_type": "structural"},
+    "constraint_relaxation": {"data_type": "numerical"},
+    "isomorphic_mapping": {"data_type": "textual"},
+    "analogical_transfer": {"data_type": "textual", "is_comparison": false, "learner_level": "intermediate"},
+    "structural_embedding": {"data_type": "structural"}
+  },
+  "output_subdir": "svd_pca"
+}

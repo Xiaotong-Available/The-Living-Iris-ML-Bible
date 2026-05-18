@@ -1,0 +1,87 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import PCAToy2D from '@/components/viz/PCAToy2D';
+import PCAStepsPlay from '@/components/viz/PCAStepsPlay';
+import NMFApprox from '@/components/viz/NMFApprox';
+import PCAvsRegressionPlay from '@/components/viz/PCAvsRegressionPlay';
+import WhyDecompositionPlay from '@/components/viz/WhyDecompositionPlay';
+
+<Hero 
+  title="Ch24 数据分解" 
+  subtitle="Data Decomposition · PCA 与 NMF 的分解哲学" 
+/>
+
+<WhyDecompositionPlay />
+
+<Section title="开篇" lead="矩阵分解揭示数据的隐藏结构">
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+  <div className="bg-blue-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">🎯</div>
+    <div className="font-bold text-blue-700">PCA</div>
+    <div className="text-sm text-slate-600">正交基，最大方差</div>
+  </div>
+  <div className="bg-emerald-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">🧩</div>
+    <div className="font-bold text-emerald-700">NMF</div>
+    <div className="text-sm text-slate-600">非负基，部件组合</div>
+  </div>
+  <div className="bg-purple-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">📉</div>
+    <div className="font-bold text-purple-700">降维</div>
+    <div className="text-sm text-slate-600">低维近似，去噪</div>
+  </div>
+</div>
+
+</Section>
+
+<Section title="24.1 PCA 原理" lead="🎯 目标：理解 PCA 找到数据方差最大的正交方向">
+
+<PCAToy2D />
+
+</Section>
+
+<Section title="24.2 PCA 步骤" lead="🎯 目标：掌握 PCA 流程：中心化 → 协方差 → 特征分解 → 投影">
+
+<PCAStepsPlay />
+
+</Section>
+
+<Section title="24.3 NMF 分解" lead="🎯 目标：理解 NMF 将数据分解为非负基的非负组合 X ≈ WH">
+
+<NMFApprox />
+
+</Section>
+
+<Section title="24.4 PCA vs 回归" lead="🎯 目标：区分 PCA（垂直距离最小）和回归（预测误差最小）">
+
+<PCAvsRegressionPlay />
+
+</Section>
+
+<Section title="本章小结" lead="分解方法揭示数据的不同侧面">
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-slate-50 rounded-xl p-4">
+    <div className="font-bold text-slate-700 mb-2">PCA 核心</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• **目标**：最大化投影方差</div>
+      <div>• **分解**：X = UΣVᵀ（SVD）</div>
+      <div>• **主成分**：V 的列向量</div>
+      <div>• **降维**：取前 k 个成分</div>
+    </div>
+  </div>
+  <div className="bg-emerald-50 rounded-xl p-4">
+    <div className="font-bold text-emerald-700 mb-2">NMF 核心</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• **目标**：非负因子分解</div>
+      <div>• **分解**：X ≈ WH（W,H ≥ 0）</div>
+      <div>• **W 列**：基向量（部件）</div>
+      <div>• **H 行**：组合系数</div>
+    </div>
+  </div>
+</div>
+
+**📚 下一章**：Ch25 数据应用
+
+</Section>

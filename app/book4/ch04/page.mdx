@@ -1,0 +1,84 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import MatrixBuilderPlay from '@/components/viz/MatrixBuilderPlay';
+import SpecialMatrixExplorer from '@/components/viz/SpecialMatrixExplorer';
+import MatrixOperationsPlay from '@/components/viz/MatrixOperationsPlay';
+import TransposePlayground from '@/components/viz/TransposePlayground';
+import TracePlayground from '@/components/viz/TracePlayground';
+import MatrixTransform2D from '@/components/viz/MatrixTransform2D';
+import MatrixDetArea from '@/components/viz/MatrixDetArea';
+import WhyMatrixPlay from '@/components/viz/WhyMatrixPlay';
+
+<Hero 
+  title="Ch04 矩阵" 
+  subtitle="Matrix · 数据容器 + 线性变换 + 神经网络权重" 
+/>
+
+<WhyMatrixPlay />
+
+<Section title="开篇" lead="矩阵是线性代数的核心对象">
+
+矩阵有三重身份：**数据容器**（存储表格数据）、**线性变换**（旋转/缩放空间）、**神经网络权重**（深度学习的基础）。
+
+</Section>
+
+<Section title="4.1 矩阵的定义" lead="🎯 目标：理解矩阵的行列结构和元素记号">
+
+<MatrixBuilderPlay />
+
+</Section>
+
+<Section title="4.2 特殊矩阵" lead="🎯 目标：认识对角矩阵、单位矩阵、对称矩阵、三角矩阵">
+
+<SpecialMatrixExplorer />
+
+</Section>
+
+<Section title="4.3 矩阵加法与标量乘" lead="🎯 目标：理解对应位置相加、每个元素乘 k">
+
+<MatrixOperationsPlay />
+
+</Section>
+
+<Section title="4.4 矩阵作为线性变换" lead="🎯 目标：理解 y = Ax 如何变换空间">
+
+<MatrixTransform2D />
+
+</Section>
+
+<Section title="🔬 实验：行列式与面积" lead="🎯 目标：理解 det(A) = 面积缩放因子">
+
+<MatrixDetArea />
+
+</Section>
+
+<Section title="4.5 转置" lead="🎯 目标：理解行列互换 (Aᵀ)ᵢⱼ = Aⱼᵢ">
+
+<TransposePlayground />
+
+</Section>
+
+<Section title="4.6 迹" lead="🎯 目标：理解对角线元素之和 tr(A) = ΣAᵢᵢ">
+
+<TracePlayground />
+
+</Section>
+
+<Section title="本章小结" lead="矩阵速查">
+
+**矩阵类型**：
+- 行/列向量：1×D 或 n×1
+- 方阵：n×n
+- 对角/单位/对称/三角矩阵
+
+**基本运算**：
+- 加法：对应位置相加
+- 标量乘：每个元素×k
+- 转置：行列互换
+- 迹：对角线之和
+
+**几何意义**：矩阵 = 线性变换，det = 面积缩放
+
+**📚 下一章**：Ch05 特殊矩阵
+
+</Section>

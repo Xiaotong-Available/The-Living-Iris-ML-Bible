@@ -1,0 +1,37 @@
+{
+  "topic": "贝叶斯推断：从先验到后验",
+  "topic_context": "贝叶斯推断是统计学和机器学习的核心范式，核心概念：\n- 贝叶斯定理：P(θ|X) ∝ P(X|θ)·P(θ)，后验 ∝ 似然 × 先验\n- 先验分布：编码对参数的初始信念（如Beta分布作为概率参数的先验）\n- 似然函数：数据在给定参数下的概率 P(X|θ)\n- 后验分布：综合数据和先验后的更新信念\n- 共轭先验：先验和后验属于同一分布族（如Beta-Binomial共轭）\n- 最大后验估计（MAP）vs 最大似然估计（MLE）的关系\n- 贝叶斯更新：顺序观测时后验成为新先验\n挑战点：频率派vs贝叶斯派的哲学差异、先验选择对结论的影响、从积分归一化到近似推断的必要性",
+  "learner_profile": {
+    "difficulty": "undergraduate",
+    "major": "统计学",
+    "math_background": "概率论+数理统计+微积分+线性代数",
+    "prior_knowledge": ["概率分布", "最大似然估计", "假设检验", "R/Python"],
+    "learning_style": "formula",
+    "grade": "",
+    "score_band": "",
+    "strong_subjects": [],
+    "weak_subjects": [],
+    "interests": [],
+    "research_area": ""
+  },
+  "operator_contexts": {
+    "pattern_extraction": {"data_type": "numerical", "n_instances": 4, "is_comparison": true},
+    "level_elevation": {"learner_level": "intermediate", "has_formula": true},
+    "selective_suppression": {"data_type": "numerical"},
+    "instantiation": {"data_type": "numerical"},
+    "encoding_shift": {"data_type": "numerical"},
+    "coordinate_reframing": {"data_type": "structural"},
+    "perspective_shift": {"data_type": "numerical"},
+    "decomposition": {"data_type": "structural"},
+    "composition": {"data_type": "structural"},
+    "reordering": {"data_type": "numerical"},
+    "parameter_variation": {"data_type": "numerical", "is_comparison": true, "n_instances": 4},
+    "boundary_stressing": {"data_type": "numerical"},
+    "assumption_replacement": {"data_type": "structural"},
+    "constraint_relaxation": {"data_type": "numerical"},
+    "isomorphic_mapping": {"data_type": "textual"},
+    "analogical_transfer": {"data_type": "textual", "is_comparison": false, "learner_level": "intermediate"},
+    "structural_embedding": {"data_type": "structural"}
+  },
+  "output_subdir": "bayesian_inference"
+}

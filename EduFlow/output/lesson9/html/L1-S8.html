@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L1-S8</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .edu-node {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .node-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .node-title {
+            font-size: 2em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .node-meta span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-main-content {
+            padding: 40px;
+        }
+
+        /* 概念图样式 */
+        .concept-map-container {
+            position: relative;
+            min-height: 400px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .concept-node {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .concept-node:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .concept-node.central {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.2em;
+            text-align: center;
+            margin: 20px auto;
+            max-width: 400px;
+        }
+
+        .concept-node h3, .concept-node h4 {
+            margin-bottom: 10px;
+            color: inherit;
+        }
+
+        .related-concepts, .sub-nodes {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .related-concepts .concept-node, .sub-nodes .concept-node {
+            animation-delay: calc(var(--index, 0) * 0.1s);
+        }
+
+        .sub-nodes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 评估部分样式 */
+        .assessment-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .assessment-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .inline-question {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-options, .inline-options {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .question-options li, .inline-options li {
+            margin: 12px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .question-options li:hover, .inline-options li:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .question-options label, .inline-options label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .question-options input[type="radio"], .inline-options input[type="radio"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .inline-options li label {
+            width: 100%;
+        }
+
+        .inline-options li label span {
+            flex: 1;
+        }
+
+        .submit-check-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .submit-check-btn:active {
+            transform: translateY(0);
+        }
+
+        .feedback-placeholder {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-placeholder.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback-placeholder.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* 导航样式 */
+        .node-navigation {
+            padding: 30px;
+            background: #f8f9fa;
+            text-align: center;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .next-node-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .next-node-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        /* SVG连接线样式 */
+        .connection-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-lines line {
+            stroke: #667eea;
+            stroke-width: 2;
+            stroke-dasharray: 5,5;
+            animation: dash 2s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .node-main-content {
+                padding: 20px;
+            }
+
+            .concept-map-container {
+                padding: 15px;
+            }
+
+            .related-concepts {
+                grid-template-columns: 1fr;
+            }
+
+            .node-title {
+                font-size: 1.5em;
+            }
+        }
+
+        /* 其他节点类型的样式 */
+        section[data-node-id] {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .scenario-intro {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .scenario-intro h2 {
+            margin-bottom: 15px;
+        }
+
+        .interactive-placeholder {
+            margin-top: 20px;
+            min-height: 200px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .meta-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .meta-info p {
+            margin: 0;
+        }
+
+        .duration {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <section class="edu-node" data-node-id="L1-S8" data-knowledge-type="procedure">
+  <div class="node-header">
+    <h1 class="node-title">进阶练习：特征选择与模型优化</h1>
+    <div class="node-meta">
+      <span>时长: 15分钟</span>
+      <span>step_flow</span>
+      <div class="theory-tags">
+        <span class="tag">Inquiry Learning</span>
+        <span class="tag">Metacognition</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="node-main-content">
+    <!-- 进度条和步骤概览 -->
+    <div class="progress-stepper">
+      <div class="step-indicator active" data-step="1">
+        <span class="step-number">1</span>
+        <span class="step-label">数据准备</span>
+      </div>
+      <div class="step-indicator" data-step="2">
+        <span class="step-number">2</span>
+        <span class="step-label">模型训练</span>
+      </div>
+      <div class="step-indicator" data-step="3">
+        <span class="step-number">3</span>
+        <span class="step-label">重要性计算</span>
+      </div>
+      <div class="step-indicator" data-step="4">
+        <span class="step-number">4</span>
+        <span class="step-label">结果分析</span>
+      </div>
+    </div>
+
+    <!-- 分步演示区 - 我做 -->
+    <div class="step-demonstration">
+      <h3>步骤演示：特征重要性分析</h3>
+      
+      <div class="step-card active" data-step="1">
+        <h4>步骤 1：数据准备</h4>
+        <p>加载房价预测数据集，包含5个特征：房间数、面积、房龄、位置评分、学区评分。目标变量是房价。</p>
+        <div class="code-snippet">
+          <pre><code># 数据标准化
+X = (X - X.mean()) / X.std()
+# 特征矩阵形状：(1000, 5)
+print(f"特征数量: {X.shape[1]}")</code></pre>
+        </div>
+        <div class="error-tips">
+          <h5>常见错误</h5>
+          <ul>
+            <li>忘记标准化会导致特征重要性偏向数值范围大的特征</li>
+            <li>数据泄露：使用测试集信息进行预处理</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-card" data-step="2">
+        <h4>步骤 2：模型训练</h4>
+        <p>使用随机森林回归模型，设置100棵决策树，通过交叉验证评估性能。</p>
+        <div class="code-snippet">
+          <pre><code># 训练随机森林
+rf = RandomForestRegressor(n_estimators=100, random_state=42)
+rf.fit(X_train, y_train)
+# R²得分: 0.87</code></pre>
+        </div>
+        <div class="error-tips">
+          <h5>常见错误</h5>
+          <ul>
+            <li>过拟合：树的数量过多或深度过大</li>
+            <li>欠拟合：特征不足或模型复杂度过低</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-card" data-step="3">
+        <h4>步骤 3：特征重要性计算</h4>
+        <p>使用feature_importances_属性获取每个特征的重要性分数。</p>
+        <div class="code-snippet">
+          <pre><code># 计算特征重要性
+importances = rf.feature_importances_
+# 标准化到0-1范围
+importances = importances / importances.sum()
+# 公式：Importance(i) = Σ(ΔGini) / Σ(所有特征ΔGini)</code></pre>
+        </div>
+        <div class="error-tips">
+          <h5>常见错误</h5>
+          <ul>
+            <li>混淆特征重要性与系数大小</li>
+            <li>忽略特征间的相关性影响</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-card" data-step="4">
+        <h4>步骤 4：结果分析</h4>
+        <p>可视化特征重要性，识别关键特征，制定特征选择策略。</p>
+        <div class="code-snippet">
+          <pre><code># 结果排序
+indices = np.argsort(importances)[::-1]
+# 重要性排序：面积(0.35) > 房间数(0.28) > 学区评分(0.20) > 位置评分(0.12) > 房龄(0.05)</code></pre>
+        </div>
+        <div class="error-tips">
+          <h5>常见错误</h5>
+          <ul>
+            <li>盲目删除低重要性特征</li>
+            <li>忽略业务背景解释</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="step-navigation">
+        <button class="btn-secondary" id="prevStep" disabled>上一步</button>
+        <button class="btn-primary" id="nextStep">下一步</button>
+      </div>
+    </div>
+
+    <!-- 我做 / 我们做 / 你做 分栏 -->
+    <div class="practice-section">
+      <div class="practice-column">
+        <h4>我做（教师演示）</h4>
+        <div class="demo-content">
+          <p>使用完整的房价数据集，展示从数据加载到特征重要性可视化的全过程。</p>
+          <div class="visualization-placeholder">
+            <img src="https://picsum.photos/seed/feature-importance-demo/400/250.jpg" alt="特征重要性可视化演示">
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-column">
+        <h4>我们做（引导练习）</h4>
+        <div class="guided-practice">
+          <p>请将以下步骤拖拽排序，完成特征重要性分析流程：</p>
+          <div class="sortable-list" id="sortableSteps">
+            <div class="sortable-item" draggable="true" data-id="1" data-correct="1">1. 数据标准化处理</div>
+            <div class="sortable-item" draggable="true" data-id="2" data-correct="3">2. 计算特征重要性分数</div>
+            <div class="sortable-item" draggable="true" data-id="3" data-correct="2">3. 训练随机森林模型</div>
+            <div class="sortable-item" draggable="true" data-id="4" data-correct="4">4. 可视化并解释结果</div>
+          </div>
+          <button class="btn-primary" id="checkOrder">检查顺序</button>
+          <div class="feedback-placeholder" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="practice-column">
+        <h4>你做（独立练习）</h4>
+        <div class="independent-practice">
+          <p>使用新的客户流失预测数据集，独立完成特征重要性分析。</p>
+          <div class="task-hints">
+            <h5>提示：</h5>
+            <ul>
+              <li>数据包含：月费用、使用时长、客户服务次数、合同类型、支付方式</li>
+              <li>目标：预测客户是否流失</li>
+              <li>思考：哪些特征可能最重要？为什么？</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 快速测验 -->
+    <section class="assessment-section quick-quiz">
+      <h3>快速测验</h3>
+      <div class="quiz-questions">
+        <div class="quiz-item">
+          <p><strong>问题1：</strong>在随机森林中，特征重要性是如何计算的？</p>
+          <ul class="question-options">
+            <li><label><input type="radio" name="q1" value="a"><span>基于特征在所有决策树中的平均信息增益</span></label></li>
+            <li><label><input type="radio" name="q1" value="b"><span>基于特征与目标变量的相关系数</span></label></li>
+            <li><label><input type="radio" name="q1" value="c"><span>基于特征的方差大小</span></label></li>
+          </ul>
+        </div>
+        <div class="quiz-item">
+          <p><strong>问题2：</strong>如果两个特征高度相关，它们的特征重要性会如何？</p>
+          <ul class="question-options">
+            <li><label><input type="radio" name="q2" value="a"><span>两个特征的重要性都会很高</span></label></li>
+            <li><label><input type="radio" name="q2" value="b"><span>重要性会被分散，单个特征的重要性降低</span></label></li>
+            <li><label><input type="radio" name="q2" value="c"><span>相关性不影响特征重要性</span></label></li>
+          </ul>
+        </div>
+        <div class="quiz-item">
+          <p><strong>问题3：</strong>优化后，哪个特征被保留下来？它的系数是多少？这说明了什么？</p>
+          <ul class="question-options">
+            <li><label><input type="radio" name="q3" value="a"><span>面积特征，系数0.35，说明面积是房价的最主要影响因素</span></label></li>
+            <li><label><input type="radio" name="q3" value="b"><span>房龄特征，系数0.05，说明房龄对房价影响很小</span></label></li>
+            <li><label><input type="radio" name="q3" value="c"><span>学区评分，系数0.20，说明教育资源对房价有重要影响</span></label></li>
+          </ul>
+        </div>
+      </div>
+      <button class="submit-check-btn" id="submitQuiz">提交答案</button>
+      <div class="feedback-placeholder" aria-live="polite"></div>
+    </section>
+  </div>
+
+  <script>
+    (function() {
+      // 步骤导航功能
+      let currentStep = 1;
+      const totalSteps = 4;
+      const stepCards = document.querySelectorAll('.step-card');
+      const stepIndicators = document.querySelectorAll('.step-indicator');
+      const prevBtn = document.getElementById('prevStep');
+      const nextBtn = document.getElementById('nextStep');
+
+      function showStep(step) {
+        stepCards.forEach(card => {
+          card.classList.remove('active');
+          if (parseInt(card.dataset.step) === step) {
+            card.classList.add('active');
+          }
+        });
+        
+        stepIndicators.forEach(indicator => {
+          indicator.classList.remove('active');
+          if (parseInt(indicator.dataset.step) === step) {
+            indicator.classList.add('active');
+          }
+        });
+
+        prevBtn.disabled = step === 1;
+        nextBtn.disabled = step === totalSteps;
+        nextBtn.textContent = step === totalSteps ? '完成' : '下一步';
+      }
+
+      if (prevBtn && nextBtn) {
+        prevBtn.addEventListener('click', () => {
+          if (currentStep > 1) {
+            currentStep--;
+            showStep(currentStep);
+          }
+        });
+
+        nextBtn.addEventListener('click', () => {
+          if (currentStep < totalSteps) {
+            currentStep++;
+            showStep(currentStep);
+          }
+        });
+      }
+
+      // 拖拽排序功能
+      const sortableList = document.getElementById('sortableSteps');
+      const sortableItems = sortableList ? sortableList.querySelectorAll('.sortable-item') : [];
+      let draggedElement = null;
+
+      sortableItems.forEach(item => {
+        item.addEventListener('dragstart', function(e) {
+          draggedElement = this;
+          this.classList.add('dragging');
+          e.dataTransfer.effectAllowed = 'move';
+          e.dataTransfer.setData('text/html', this.innerHTML);
+        });
+
+        item.addEventListener('dragend', function() {
+          this.classList.remove('dragging');
+        });
+
+        item.addEventListener('dragover', function(e) {
+          e.preventDefault();
+          e.dataTransfer.dropEffect = 'move';
+          if (this !== draggedElement) {
+            this.classList.add('drag-over');
+          }
+        });
+
+        item.addEventListener('dragleave', function() {
+          this.classList.remove('drag-over');
+        });
+
+        item.addEventListener('drop', function(e) {
+          e.preventDefault();
+          this.classList.remove('drag-over');
+          if (this !== draggedElement && draggedElement) {
+            const allItems = Array.from(sortableItems);
+            const draggedIndex = allItems.indexOf(draggedElement);
+            const targetIndex = allItems.indexOf(this);
+            
+            if (draggedIndex < targetIndex) {
+              this.parentNode.insertBefore(draggedElement, this.nextSibling);
+            } else {
+              this.parentNode.insertBefore(draggedElement, this);
+            }
+          }
+        });
+      });
+
+      // 检查顺序功能
+      const checkOrderBtn = document.getElementById('checkOrder');
+      if (checkOrderBtn) {
+        checkOrderBtn.addEventListener('click', function() {
+          const currentItems = sortableList.querySelectorAll('.sortable-item');
+          const currentOrder = Array.from(currentItems).map(item => parseInt(item.dataset.correct));
+          const correctOrder = [1, 2, 3, 4];
+          const feedback = this.nextElementSibling;
+          
+          if (JSON.stringify(currentOrder) === JSON.stringify(correctOrder)) {
+            feedback.innerHTML = '<div class="feedback-success">✓ 顺序正确！你已经掌握了特征重要性分析的流程。</div>';
+            feedback.className = 'feedback-placeholder feedback-success';
+          } else {
+            feedback.innerHTML = '<div class="feedback-error">✗ 顺序不正确。正确的流程是：数据标准化 → 模型训练 → 重要性计算 → 结果分析</div>';
+            feedback.className = 'feedback-placeholder feedback-error';
+          }
+        });
+      }
+
+      // 测验提交功能
+      const submitQuizBtn = document.getElementById('submitQuiz');
+      if (submitQuizBtn) {
+        submitQuizBtn.addEventListener('click', function() {
+          const q1Answer = document.querySelector('input[name="q1"]:checked');
+          const q2Answer = document.querySelector('input[name="q2"]:checked');
+          const q3Answer = document.querySelector('input[name="q3"]:checked');
+          const feedback = this.nextElementSibling;
+          
+          let score = 0;
+          let feedbackText = '';
+          
+          if (q1Answer && q1Answer.value === 'a') score++;
+          if (q2Answer && q2Answer.value === 'b') score++;
+          if (q3Answer && q3Answer.value === 'a') score++;
+          
+          if (score === 3) {
+            feedbackText = '<div class="feedback-success">🎉 全部正确！你已经掌握了特征重要性分析的核心概念。</div>';
+          } else {
+            feedbackText = `<div class="feedback-error">得分：${score}/3。<br>
+            正确答案：<br>
+            1. 基于特征在所有决策树中的平均信息增益<br>
+            2. 重要性会被分散，单个特征的重要性降低<br>
+            3. 面积特征，系数0.35，说明面积是房价的最主要影响因素</div>`;
+          }
+          
+          feedback.innerHTML = feedbackText;
+          feedback.className = score === 3 ? 'feedback-placeholder feedback-success' : 'feedback-placeholder feedback-error';
+        });
+      }
+    })();
+  </script>
+</section>
+    
+    <script>
+        // 概念节点交互
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为概念节点添加点击动画
+            const conceptNodes = document.querySelectorAll('.concept-node');
+            conceptNodes.forEach((node, index) => {
+                node.style.setProperty('--index', index);
+                node.addEventListener('click', function() {
+                    this.style.animation = 'none';
+                    setTimeout(() => {
+                        this.style.animation = 'scaleIn 0.3s ease-out';
+                    }, 10);
+                });
+            });
+
+            // 绘制概念图连接线
+            drawConceptConnections();
+
+            // 处理内联评估
+            setupInlineAssessment();
+        });
+
+        function drawConceptConnections() {
+            const container = document.querySelector('.concept-map-container');
+            if (!container) return;
+
+            // 查找或创建SVG容器
+            let svg = container.querySelector('.connection-lines, .connections-placeholder');
+            if (!svg) {
+                svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('class', 'connection-lines');
+                svg.setAttribute('style', 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;');
+                container.style.position = 'relative';
+                container.insertBefore(svg, container.firstChild);
+            }
+
+            // 清空现有连接线
+            svg.innerHTML = '';
+
+            const centralNode = container.querySelector('.concept-node.central');
+            const subNodes = container.querySelectorAll('.concept-node:not(.central), .sub-nodes .concept-node, .related-concepts .concept-node');
+
+            if (!centralNode || subNodes.length === 0) return;
+
+            // 等待布局稳定后再绘制
+            setTimeout(() => {
+                const containerRect = container.getBoundingClientRect();
+                const centralRect = centralNode.getBoundingClientRect();
+                const centralX = centralRect.left + centralRect.width / 2 - containerRect.left;
+                const centralY = centralRect.top + centralRect.height / 2 - containerRect.top;
+
+                subNodes.forEach(subNode => {
+                    const subRect = subNode.getBoundingClientRect();
+                    const subX = subRect.left + subRect.width / 2 - containerRect.left;
+                    const subY = subRect.top + subRect.height / 2 - containerRect.top;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', centralX);
+                    line.setAttribute('y1', centralY);
+                    line.setAttribute('x2', subX);
+                    line.setAttribute('y2', subY);
+                    line.setAttribute('stroke', '#667eea');
+                    line.setAttribute('stroke-width', '2');
+                    line.setAttribute('stroke-dasharray', '5,5');
+                    line.setAttribute('opacity', '0.6');
+                    svg.appendChild(line);
+                });
+            }, 100);
+
+            // 窗口大小改变时重新绘制
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(drawConceptConnections, 250);
+            });
+        }
+
+        function setupInlineAssessment() {
+            // 处理有提交按钮的评估
+            const submitBtn = document.querySelector('.submit-check-btn');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function() {
+                    const question = this.closest('.inline-question, .assessment-section');
+                    if (!question) return;
+
+                    const selected = question.querySelector('input[type="radio"]:checked');
+                    const feedbackDiv = question.querySelector('.feedback-placeholder, .assessment-feedback-placeholder');
+
+                    if (!selected) {
+                        if (feedbackDiv) {
+                            feedbackDiv.textContent = '请先选择一个答案';
+                            feedbackDiv.className = 'feedback-placeholder incorrect';
+                        }
+                        return;
+                    }
+
+                    // 根据问题内容判断正确答案
+                    const questionText = question.textContent || '';
+                    let correctAnswers = [];
+                    
+                    // 根据问题内容推断正确答案
+                    if (questionText.includes('顶点') || questionText.includes('人') || questionText.includes('城市')) {
+                        correctAnswers = ['b', 'vertex', '顶点'];
+                    } else if (questionText.includes('边') || questionText.includes('航线') || questionText.includes('连接')) {
+                        correctAnswers = ['a', 'edge', '边'];
+                    }
+
+                    const isCorrect = correctAnswers.includes(selected.value);
+
+                    if (feedbackDiv) {
+                        feedbackDiv.textContent = isCorrect 
+                            ? '✓ 回答正确！很好，你理解了核心概念。' 
+                            : '✗ 回答不正确。请再思考一下。';
+                        feedbackDiv.className = `feedback-placeholder ${isCorrect ? 'correct' : 'incorrect'}`;
+                        feedbackDiv.style.animation = 'fadeInUp 0.5s ease-out';
+                    }
+
+                    // 禁用已选择的选项
+                    question.querySelectorAll('input[type="radio"]').forEach(radio => {
+                        radio.disabled = true;
+                    });
+                    this.disabled = true;
+                    this.textContent = '已提交';
+                });
+            }
+
+            // 处理点击选项即反馈的评估（无提交按钮）
+            const assessmentSections = document.querySelectorAll('.assessment-section[data-assessment-mode="inline_check"]');
+            assessmentSections.forEach(section => {
+                const radios = section.querySelectorAll('input[type="radio"]');
+                const feedbackDiv = section.querySelector('.assessment-feedback-placeholder, .feedback-placeholder');
+                
+                if (radios.length > 0 && feedbackDiv && !section.querySelector('.submit-check-btn')) {
+                    radios.forEach(radio => {
+                        radio.addEventListener('change', function() {
+                            // 根据问题内容判断正确答案
+                            const questionText = section.textContent || '';
+                            let correctAnswers = [];
+                            
+                            if (questionText.includes('顶点') || questionText.includes('人')) {
+                                correctAnswers = ['vertex', '顶点'];
+                            } else if (questionText.includes('边') || questionText.includes('连接')) {
+                                correctAnswers = ['edge', '边'];
+                            }
+
+                            const isCorrect = correctAnswers.includes(this.value);
+                            
+                            feedbackDiv.textContent = isCorrect 
+                                ? '✓ 回答正确！很好，你理解了核心概念。' 
+                                : '✗ 回答不正确。请再思考一下。';
+                            feedbackDiv.className = `feedback-placeholder ${isCorrect ? 'correct' : 'incorrect'}`;
+                            feedbackDiv.style.animation = 'fadeInUp 0.5s ease-out';
+                            
+                            // 禁用所有选项
+                            radios.forEach(r => r.disabled = true);
+                        });
+                    });
+                }
+            });
+        }
+
+        // 添加滚动时的视差效果
+        window.addEventListener('scroll', function() {
+            const nodes = document.querySelectorAll('.concept-node');
+            const scrollY = window.scrollY;
+            
+            nodes.forEach((node, index) => {
+                const rect = node.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                
+                if (isVisible) {
+                    const offset = (rect.top - window.innerHeight / 2) * 0.1;
+                    node.style.transform = `translateY(${offset}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

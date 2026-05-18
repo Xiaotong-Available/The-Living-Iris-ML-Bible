@@ -1,0 +1,82 @@
+{
+  "experiment_id": "exp_20260112_193845_test_practice_01",
+  "timestamp": "2026-01-12T19:38:45.725626",
+  "dsl_version": "v2",
+  "agent_version": "v4",
+  "test_node_id": "test_practice_01",
+  "test_node": {
+    "node_id": "test_practice_01",
+    "lesson_id": "test_lesson_001",
+    "node_type": "guided_practice",
+    "title": "手算均方误差损失函数",
+    "knowledge_point": "MSE = (1/n) * Σ(y_pred - y_true)²",
+    "knowledge_type": "procedure",
+    "learning_goal": "能够正确计算给定预测值和真实值的均方误差",
+    "bloom_level": "apply",
+    "presentation_mode": "pseudo_interactive_steps",
+    "interaction_level": "high",
+    "duration_min": 10,
+    "difficulty_level": "core",
+    "visual_intent": "展示计算步骤，提供练习题让学生填入中间结果",
+    "theory_tags": [
+      "worked_example",
+      "scaffolded_practice"
+    ],
+    "assessment_mode": "inline_check",
+    "assessment_brief": "给定数据，计算MSE的值",
+    "agent_hooks": {
+      "html_agent": true,
+      "markdown_agent": false
+    },
+    "reveal_rule": "MSE通过平方放大误差差异，惩罚大误差",
+    "manipulated_vars": [
+      "step_input_1",
+      "step_input_2",
+      "final_answer"
+    ],
+    "observed_vars": [
+      "step_feedback",
+      "is_correct",
+      "hint_message"
+    ],
+    "interaction_type": "fill_in_blank",
+    "layout_schema": "step_by_step_layout",
+    "requires": [
+      "numeric-worked-example",
+      "inline-check"
+    ],
+    "expected_interactions": 5,
+    "description": "测试练习节点的数值例题和即时检查"
+  },
+  "metrics": {
+    "has_edu_node_container": true,
+    "has_node_header": true,
+    "has_main_content": true,
+    "has_script": true,
+    "has_style": true,
+    "has_feedback": true,
+    "button_count": 10,
+    "input_count": 11,
+    "select_count": 0,
+    "textarea_count": 0,
+    "interaction_count": 21,
+    "has_event_listener": true,
+    "has_state_management": false,
+    "has_placeholder": false,
+    "has_forbidden_words": false,
+    "html_length": 19177,
+    "requires_satisfied": 1.0,
+    "requires_details": {
+      "numeric-worked-example": true,
+      "inline-check": true
+    },
+    "js_syntax_valid": true,
+    "generation_time_sec": 82.85246253013611,
+    "structure_score": 25,
+    "interaction_score": 25,
+    "content_score": 20,
+    "contract_score": 20,
+    "overall_score": 90
+  },
+  "html_file": "exp_20260112_193845_test_practice_01.html"
+}

@@ -1,0 +1,73 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import BlockMatrixBuilderPlay from '@/components/viz/BlockMatrixBuilderPlay';
+import BlockMulPlayground from '@/components/viz/BlockMulPlayground';
+import OuterProductViewPlay from '@/components/viz/OuterProductViewPlay';
+import KroneckerProductPlay from '@/components/viz/KroneckerProductPlay';
+import WhyBlockMatrixPlay from '@/components/viz/WhyBlockMatrixPlay';
+
+<Hero 
+  title="Ch06 分块矩阵" 
+  subtitle="Block Matrix · 大矩阵的处理艺术" 
+/>
+
+<WhyBlockMatrixPlay />
+
+<Section title="开篇" lead="刚才的游戏告诉我们：分块是处理大矩阵的利器">
+
+**三大应用场景**：
+- **内存优化**：大矩阵切块，逐块加载处理
+- **并行计算**：子块分配给不同 GPU/节点
+- **稀疏存储**：块对角矩阵只存非零子块
+
+</Section>
+
+<Section title="6.1 分块矩阵入门" lead="🎯 目标：理解如何将矩阵横平竖直「切豆腐」，得到子矩阵网格">
+
+<BlockMatrixBuilderPlay />
+
+</Section>
+
+<Section title="6.2 分块矩阵乘法" lead="🎯 目标：理解块级乘法规则 Cᵢⱼ = Σₖ Aᵢₖ·Bₖⱼ，子块当作「元素」来运算">
+
+<BlockMulPlayground />
+
+</Section>
+
+<Section title="6.3 外积展开视角" lead="🎯 目标：理解矩阵乘法的另一种视角 AB = Σ (A的列) ⊗ (B的行)">
+
+<OuterProductViewPlay />
+
+</Section>
+
+<Section title="6.4 克罗内克积" lead="🎯 目标：理解 A⊗B 将每个元素 aᵢⱼ 替换为 aᵢⱼ·B，得到更大的矩阵">
+
+<KroneckerProductPlay />
+
+</Section>
+
+<Section title="本章小结" lead="分块思想是高性能计算的基础">
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-blue-50 rounded-xl p-4">
+    <div className="font-bold text-blue-700 mb-2">分块运算规则</div>
+    <div className="text-sm text-slate-600">
+      • **加法**：逐块加<br/>
+      • **乘法**：Cᵢⱼ = Σₖ Aᵢₖ·Bₖⱼ<br/>
+      • **转置**：整体转置 + 子块转置
+    </div>
+  </div>
+  <div className="bg-amber-50 rounded-xl p-4">
+    <div className="font-bold text-amber-700 mb-2">两种乘法视角</div>
+    <div className="text-sm text-slate-600">
+      • **标量积**：cᵢⱼ = 行·列（内积）<br/>
+      • **外积展开**：AB = Σ 列⊗行
+    </div>
+  </div>
+</div>
+
+**克罗内克积**：(A⊗B)(C⊗D) = (AC)⊗(BD)，尺寸 (m×n)⊗(p×q) = (mp)×(nq)
+
+**📚 下一章**：Ch07 向量空间
+
+</Section>

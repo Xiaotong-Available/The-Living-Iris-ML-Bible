@@ -1,0 +1,404 @@
+<section class="edu-node" data-node-id="gradient_descent_demo" data-knowledge-type="procedure_demo">
+  <div class="node-header">
+    <h1 class="node-title">梯度下降：学习率的影响</h1>
+    <div class="node-meta">
+      <span>时长: 15分钟</span>
+      <span>步骤流程演示</span>
+    </div>
+  </div>
+  
+  <div class="node-main-content">
+    <!-- 概念说明区域 -->
+    <div data-section-type="concept-intro" class="concept-intro">
+      <p>梯度下降是优化算法的核心，通过计算损失函数的梯度来确定参数更新的方向。学习率（learning rate）决定了每次更新的步长，直接影响算法的收敛速度和稳定性。</p>
+      <div class="key-points">
+        <ul>
+          <li>学习率过小：收敛缓慢，需要更多迭代</li>
+          <li>学习率适中：快速稳定收敛</li>
+          <li>学习率过大：可能震荡或发散</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 可视化演示区域 -->
+    <div data-section-type="visualization" class="visualization-container">
+      <div class="controls-panel">
+        <div class="control-group">
+          <label for="learning-rate">学习率 (α): <span id="lr-value">0.1</span></label>
+          <input type="range" id="learning-rate" min="0.01" max="0.5" step="0.01" value="0.1">
+        </div>
+        
+        <div class="control-buttons">
+          <button id="play-pause-btn" class="btn-primary">▶️ 开始</button>
+          <button id="reset-btn" class="btn-secondary">🔄 重置</button>
+          <button id="step-btn" class="btn-secondary">⏭️ 单步</button>
+        </div>
+        
+        <div class="step-indicator">
+          <span>迭代次数: <strong id="iteration-count">0</strong></span>
+          <span>当前损失: <strong id="current-loss">10.00</strong></span>
+        </div>
+      </div>
+
+      <div class="canvas-container">
+        <canvas id="gradient-canvas" width="600" height="400"></canvas>
+        <div class="legend">
+          <div class="legend-item">
+            <span class="legend-color" style="background: #ff6b6b;"></span>
+            <span>当前位置</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background: #4ecdc4;"></span>
+            <span>历史轨迹</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background: #45b7d1;"></span>
+            <span>梯度方向</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="parameters-display">
+        <h3>参数状态</h3>
+        <div class="param-grid">
+          <div class="param-item">
+            <label>参数 θ₁:</label>
+            <span id="param1">5.00</span>
+          </div>
+          <div class="param-item">
+            <label>参数 θ₂:</label>
+            <span id="param2">5.00</span>
+          </div>
+          <div class="param-item">
+            <label>梯度 ∇θ₁:</label>
+            <span id="grad1">0.00</span>
+          </div>
+          <div class="param-item">
+            <label>梯度 ∇θ₂:</label>
+            <span id="grad2">0.00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 反馈区域 -->
+    <div class="feedback-placeholder" aria-live="polite"></div>
+
+    <!-- 快速测验 -->
+    <div data-section-type="assessment" class="quick-quiz">
+      <h3>快速测验</h3>
+      <div class="quiz-question">
+        <p>当学习率设置为0.4时，你观察到什么现象？</p>
+        <div class="quiz-options">
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="a">
+            <span>快速稳定收敛到最小值</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="b">
+            <span>在最小值附近震荡</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="c">
+            <span>完全发散，损失值增大</span>
+          </label>
+          <label class="quiz-option">
+            <input type="radio" name="q1" value="d">
+            <span>收敛速度非常慢</span>
+          </label>
+        </div>
+        <button id="submit-quiz" class="btn-primary">提交答案</button>
+        <div id="quiz-feedback" class="quiz-feedback"></div>
+      </div>
+    </div>
+
+    <!-- 场景选择 -->
+    <div data-section-type="scenario-selector" class="scenario-selector">
+      <h3>不同损失函数场景</h3>
+      <div class="scenario-buttons">
+        <button class="scenario-btn active" data-scenario="quadratic">二次函数</button>
+        <button class="scenario-btn" data-scenario="rosenbrock">Rosenbrock函数</button>
+        <button class="scenario-btn" data-scenario="rastrigin">Rastrigin函数</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // 获取DOM元素
+  const canvas = document.getElementById('gradient-canvas');
+  const ctx = canvas.getContext('2d');
+  const learningRateSlider = document.getElementById('learning-rate');
+  const lrValueDisplay = document.getElementById('lr-value');
+  const playPauseBtn = document.getElementById('play-pause-btn');
+  const resetBtn = document.getElementById('reset-btn');
+  const stepBtn = document.getElementById('step-btn');
+  const iterationCount = document.getElementById('iteration-count');
+  const currentLoss = document.getElementById('current-loss');
+  const param1Display = document.getElementById('param1');
+  const param2Display = document.getElementById('param2');
+  const grad1Display = document.getElementById('grad1');
+  const grad2Display = document.getElementById('grad2');
+  const feedbackPlaceholder = document.querySelector('.feedback-placeholder');
+  const submitQuizBtn = document.getElementById('submit-quiz');
+  const quizFeedback = document.getElementById('quiz-feedback');
+  const scenarioBtns = document.querySelectorAll('.scenario-btn');
+
+  // 状态变量
+  let isPlaying = false;
+  let animationId = null;
+  let currentIteration = 0;
+  let theta1 = 5.0;
+  let theta2 = 5.0;
+  let trajectory = [];
+  let currentScenario = 'quadratic';
+
+  // 损失函数定义
+  const lossFunctions = {
+    quadratic: (x, y) => (x - 2) ** 2 + (y - 2) ** 2,
+    rosenbrock: (x, y) => 100 * (y - x ** 2) ** 2 + (1 - x) ** 2,
+    rastrigin: (x, y) => 20 + (x ** 2 - 10 * Math.cos(2 * Math.PI * x)) + (y ** 2 - 10 * Math.cos(2 * Math.PI * y))
+  };
+
+  // 梯度计算
+  const gradients = {
+    quadratic: (x, y) => ({
+      dx: 2 * (x - 2),
+      dy: 2 * (y - 2)
+    }),
+    rosenbrock: (x, y) => ({
+      dx: -400 * x * (y - x ** 2) - 2 * (1 - x),
+      dy: 200 * (y - x ** 2)
+    }),
+    rastrigin: (x, y) => ({
+      dx: 2 * x + 20 * Math.PI * Math.sin(2 * Math.PI * x),
+      dy: 2 * y + 20 * Math.PI * Math.sin(2 * Math.PI * y)
+    })
+  };
+
+  // 绘制函数
+  function drawVisualization() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    // 绘制等高线背景
+    drawContourLines();
+    
+    // 绘制轨迹
+    if (trajectory.length > 1) {
+      ctx.strokeStyle = '#4ecdc4';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(trajectory[0].x, trajectory[0].y);
+      for (let i = 1; i < trajectory.length; i++) {
+        ctx.lineTo(trajectory[i].x, trajectory[i].y);
+      }
+      ctx.stroke();
+    }
+    
+    // 绘制当前位置
+    const currentX = mapToCanvas(theta1);
+    const currentY = mapToCanvas(theta2);
+    ctx.fillStyle = '#ff6b6b';
+    ctx.beginPath();
+    ctx.arc(currentX, currentY, 8, 0, 2 * Math.PI);
+    ctx.fill();
+    
+    // 绘制梯度方向
+    const grad = gradients[currentScenario](theta1, theta2);
+    const gradNorm = Math.sqrt(grad.dx ** 2 + grad.dy ** 2);
+    if (gradNorm > 0.01) {
+      const arrowLength = 50;
+      const arrowX = currentX + (grad.dx / gradNorm) * arrowLength;
+      const arrowY = currentY + (grad.dy / gradNorm) * arrowLength;
+      
+      ctx.strokeStyle = '#45b7d1';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(currentX, currentY);
+      ctx.lineTo(arrowX, arrowY);
+      ctx.stroke();
+      
+      // 箭头
+      const angle = Math.atan2(arrowY - currentY, arrowX - currentX);
+      ctx.beginPath();
+      ctx.moveTo(arrowX, arrowY);
+      ctx.lineTo(arrowX - 10 * Math.cos(angle - Math.PI / 6), arrowY - 10 * Math.sin(angle - Math.PI / 6));
+      ctx.moveTo(arrowX, arrowY);
+      ctx.lineTo(arrowX - 10 * Math.cos(angle + Math.PI / 6), arrowY - 10 * Math.sin(angle + Math.PI / 6));
+      ctx.stroke();
+    }
+  }
+
+  function drawContourLines() {
+    const lossFunc = lossFunctions[currentScenario];
+    const levels = [1, 5, 10, 20, 50];
+    
+    ctx.strokeStyle = '#e0e0e0';
+    ctx.lineWidth = 1;
+    
+    for (const level of levels) {
+      ctx.beginPath();
+      for (let x = -5; x <= 5; x += 0.5) {
+        for (let y = -5; y <= 5; y += 0.5) {
+          if (Math.abs(lossFunc(x, y) - level) < 1) {
+            const cx = mapToCanvas(x);
+            const cy = mapToCanvas(y);
+            ctx.arc(cx, cy, 2, 0, 2 * Math.PI);
+          }
+        }
+      }
+      ctx.stroke();
+    }
+  }
+
+  function mapToCanvas(value) {
+    return (value + 5) * (canvas.width / 10);
+  }
+
+  function updateParameters() {
+    const learningRate = parseFloat(learningRateSlider.value);
+    const grad = gradients[currentScenario](theta1, theta2);
+    
+    // 更新参数
+    theta1 = theta1 - learningRate * grad.dx;
+    theta2 = theta2 - learningRate * grad.dy;
+    
+    // 记录轨迹
+    trajectory.push({
+      x: mapToCanvas(theta1),
+      y: mapToCanvas(theta2)
+    });
+    
+    // 限制轨迹长度
+    if (trajectory.length > 100) {
+      trajectory.shift();
+    }
+    
+    // 更新显示
+    currentIteration++;
+    iterationCount.textContent = currentIteration;
+    currentLoss.textContent = lossFunctions[currentScenario](theta1, theta2).toFixed(2);
+    param1Display.textContent = theta1.toFixed(2);
+    param2Display.textContent = theta2.toFixed(2);
+    grad1Display.textContent = grad.dx.toFixed(2);
+    grad2Display.textContent = grad.dy.toFixed(2);
+    
+    // 绘制
+    drawVisualization();
+    
+    // 检查收敛
+    if (Math.abs(grad.dx) < 0.001 && Math.abs(grad.dy) < 0.001) {
+      showFeedback('已收敛到最小值！', 'success');
+      if (isPlaying) {
+        pauseAnimation();
+      }
+    }
+  }
+
+  function animate() {
+    if (!isPlaying) return;
+    
+    updateParameters();
+    animationId = requestAnimationFrame(animate);
+  }
+
+  function startAnimation() {
+    isPlaying = true;
+    playPauseBtn.textContent = '⏸️ 暂停';
+    animate();
+    showFeedback('开始梯度下降演示', 'info');
+  }
+
+  function pauseAnimation() {
+    isPlaying = false;
+    playPauseBtn.textContent = '▶️ 继续';
+    if (animationId) {
+      cancelAnimationFrame(animationId);
+    }
+  }
+
+  function resetAnimation() {
+    pauseAnimation();
+    currentIteration = 0;
+    theta1 = 5.0;
+    theta2 = 5.0;
+    trajectory = [];
+    iterationCount.textContent = '0';
+    currentLoss.textContent = lossFunctions[currentScenario](theta1, theta2).toFixed(2);
+    param1Display.textContent = theta1.toFixed(2);
+    param2Display.textContent = theta2.toFixed(2);
+    grad1Display.textContent = '0.00';
+    grad2Display.textContent = '0.00';
+    drawVisualization();
+    showFeedback('已重置到初始状态', 'info');
+  }
+
+  function showFeedback(message, type) {
+    feedbackPlaceholder.textContent = message;
+    feedbackPlaceholder.className = `feedback-placeholder ${type}`;
+    setTimeout(() => {
+      feedbackPlaceholder.textContent = '';
+      feedbackPlaceholder.className = 'feedback-placeholder';
+    }, 3000);
+  }
+
+  // 事件监听器
+  learningRateSlider.addEventListener('input', function() {
+    lrValueDisplay.textContent = this.value;
+    showFeedback(`学习率调整为 ${this.value}`, 'info');
+  });
+
+  playPauseBtn.addEventListener('click', function() {
+    if (isPlaying) {
+      pauseAnimation();
+    } else {
+      startAnimation();
+    }
+  });
+
+  resetBtn.addEventListener('click', resetAnimation);
+
+  stepBtn.addEventListener('click', function() {
+    if (!isPlaying) {
+      updateParameters();
+    }
+  });
+
+  scenarioBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      scenarioBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      currentScenario = this.dataset.scenario;
+      resetAnimation();
+      showFeedback(`切换到${this.textContent}场景`, 'info');
+    });
+  });
+
+  submitQuizBtn.addEventListener('click', function() {
+    const selectedOption = document.querySelector('input[name="q1"]:checked');
+    if (!selectedOption) {
+      quizFeedback.textContent = '请选择一个答案';
+      quizFeedback.className = 'quiz-feedback error';
+      return;
+    }
+    
+    const answer = selectedOption.value;
+    if (answer === 'b') {
+      quizFeedback.textContent = '正确！学习率过大时会在最小值附近震荡，难以精确收敛。';
+      quizFeedback.className = 'quiz-feedback success';
+    } else {
+      const explanations = {
+        a: '学习率0.4太大，不会稳定收敛。',
+        c: '虽然可能震荡，但在这个场景下不会完全发散。',
+        d: '学习率0.4很大，不会收敛缓慢。'
+      };
+      quizFeedback.textContent = `不正确。${explanations[answer]}`;
+      quizFeedback.className = 'quiz-feedback error';
+    }
+  });
+
+  // 初始化
+  drawVisualization();
+});
+</script>

@@ -1,0 +1,128 @@
+{
+  "experiment_id": "exp_20260112_202121_v3_compare_contrast_01",
+  "timestamp": "2026-01-12T20:21:21.009069",
+  "dsl_version": "v3",
+  "agent_version": "v5",
+  "test_node_id": "v3_compare_contrast_01",
+  "test_node": {
+    "node_id": "v3_compare_contrast_01",
+    "lesson_id": "test_lesson_v3",
+    "title": "回归与分类的本质区别",
+    "constructor": "CompareContrast",
+    "slots": {
+      "concept_a": {
+        "name": "回归",
+        "definition": "预测连续数值的监督学习任务",
+        "examples": [
+          "房价预测",
+          "温度预测",
+          "销量预测"
+        ]
+      },
+      "concept_b": {
+        "name": "分类",
+        "definition": "预测离散类别的监督学习任务",
+        "examples": [
+          "垃圾邮件识别",
+          "图像分类",
+          "疾病诊断"
+        ]
+      },
+      "comparison_dimensions": [
+        {
+          "dimension": "输出类型",
+          "a": "连续数值",
+          "b": "离散类别"
+        },
+        {
+          "dimension": "损失函数",
+          "a": "MSE/MAE",
+          "b": "交叉熵"
+        },
+        {
+          "dimension": "评估指标",
+          "a": "R²/RMSE",
+          "b": "准确率/F1"
+        }
+      ],
+      "classification_rule": "如果要预测的是'多少'，用回归；如果要预测的是'哪一类'，用分类",
+      "practice_items": [
+        {
+          "question": "预测明天的最高气温",
+          "answer": 0,
+          "explanation": "温度是连续数值"
+        },
+        {
+          "question": "判断邮件是否为垃圾邮件",
+          "answer": 1,
+          "explanation": "是/否是离散类别"
+        },
+        {
+          "question": "预测股票明天的收盘价",
+          "answer": 0,
+          "explanation": "价格是连续数值"
+        },
+        {
+          "question": "识别图片中的动物种类",
+          "answer": 1,
+          "explanation": "种类是离散类别"
+        },
+        {
+          "question": "预测用户的信用评分",
+          "answer": 0,
+          "explanation": "评分是连续数值"
+        }
+      ]
+    },
+    "optional_slots": {
+      "common_confusion": "有时分类的类别是数字（如评分1-5），容易误认为是回归问题"
+    },
+    "node_type": "concept_explain",
+    "knowledge_point": "回归预测连续数值，分类预测离散类别",
+    "knowledge_type": "concept",
+    "learning_goal": "能够根据问题类型判断应该使用回归还是分类",
+    "bloom_level": "understand",
+    "presentation_mode": "positive_negative_examples",
+    "interaction_level": "high",
+    "duration_min": 10,
+    "difficulty_level": "core",
+    "visual_intent": "左右双列对比",
+    "theory_tags": [
+      "dual_coding",
+      "compare_contrast"
+    ],
+    "assessment_mode": "inline_check",
+    "agent_hooks": {
+      "html_agent": true,
+      "markdown_agent": false
+    }
+  },
+  "metrics": {
+    "has_edu_node_container": true,
+    "has_node_header": true,
+    "has_main_content": true,
+    "has_script": true,
+    "has_style": true,
+    "has_feedback": true,
+    "button_count": 18,
+    "input_count": 4,
+    "select_count": 0,
+    "textarea_count": 0,
+    "interaction_count": 22,
+    "has_event_listener": true,
+    "has_state_management": false,
+    "has_placeholder": false,
+    "has_forbidden_words": false,
+    "html_length": 23254,
+    "requires_satisfied": 1.0,
+    "requires_details": {},
+    "js_syntax_valid": true,
+    "generation_time_sec": 172.3442883491516,
+    "structure_score": 25,
+    "interaction_score": 25,
+    "content_score": 20,
+    "contract_score": 20,
+    "overall_score": 90
+  },
+  "html_file": "exp_20260112_202121_v3_compare_contrast_01.html"
+}

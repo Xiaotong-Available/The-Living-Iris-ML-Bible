@@ -1,0 +1,97 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import LpUnitBall from '@/components/viz/LpUnitBall';
+import ManhattanDemo from '@/components/viz/ManhattanDemo';
+import LpMultiContour from '@/components/viz/LpMultiContour';
+import TriangleInequality from '@/components/viz/TriangleInequality';
+import LpNormPlay from '@/components/viz/LpNormPlay';
+import DistanceComparePlay from '@/components/viz/DistanceComparePlay';
+import NormAxiomsPlay from '@/components/viz/NormAxiomsPlay';
+import L1L2RegularizationPlay from '@/components/viz/L1L2RegularizationPlay';
+import WhyNormPlay from '@/components/viz/WhyNormPlay';
+
+<Hero 
+  title="Ch03 向量范数" 
+  subtitle="Vector Norm · 为什么「距离」不止一种？" 
+/>
+
+<WhyNormPlay />
+
+<Section title="开篇" lead="刚才的游戏揭示了一个关键问题">
+
+**同一段路，三种距离**：出租车走了 7 格，无人机飞了 5 单位，国王只需 4 步。
+
+这不是魔法，而是**不同的度量方式**——数学上叫做**范数 (Norm)**。
+
+</Section>
+
+<Section title="3.1 动手试试：调节 p 值" lead="🎯 目标：理解 ‖x‖ₚ = (|x₁|ᵖ + |x₂|ᵖ)^(1/p)，观察 p 变化时范数和单位球形状如何变化">
+
+<LpNormPlay />
+
+</Section>
+
+<Section title="3.2 三种距离对比" lead="🎯 目标：理解 L¹(街区)、L²(直线)、L∞(棋盘) 的现实含义">
+
+<DistanceComparePlay />
+
+</Section>
+
+<Section title="3.3 单位球的形状" lead="「距离=1」的所有点构成什么形状？">
+
+<div className="flex justify-center gap-8 my-8 flex-wrap">
+  <LpUnitBall p={1} width={240} height={220} />
+  <LpUnitBall p={2} width={240} height={220} />
+  <LpUnitBall p={100} width={240} height={220} />
+</div>
+
+**关键发现**：L¹ 的菱形有**尖角在坐标轴上**——这就是 L¹ 正则化产生稀疏解的几何原因！
+
+</Section>
+
+<Section title="🔬 实验：p 从 1 到 ∞ 的连续变化" lead="🎯 目标：观察单位球如何从菱形渐变为正方形">
+
+<LpMultiContour />
+
+</Section>
+
+<Section title="3.4 范数的三条公理" lead="🎯 目标：验证非负性、齐次性、三角不等式">
+
+一个合格的范数必须满足：
+
+1. **非负性**：‖x‖ ≥ 0，且 ‖x‖=0 当且仅当 x=0
+2. **齐次性**：‖αx‖ = |α| · ‖x‖
+3. **三角不等式**：‖x+y‖ ≤ ‖x‖ + ‖y‖
+
+<NormAxiomsPlay />
+
+</Section>
+
+<Section title="🔬 实验：三角不等式" lead="🎯 目标：验证「走直线比走折线短」">
+
+<TriangleInequality />
+
+</Section>
+
+<Section title="3.5 机器学习中的正则化" lead="🎯 目标：理解为什么 L¹ 让参数稀疏，L² 让参数变小">
+
+**损失函数 = 预测误差 + λ × 参数的范数**
+
+<L1L2RegularizationPlay />
+
+**实战指南**：想自动筛选特征用 L¹ (Lasso)，想防止过拟合用 L² (Ridge)。
+
+</Section>
+
+<Section title="本章小结" lead="范数 = 度量「大小」的方式">
+
+**三种常用范数**：
+- **L¹ 曼哈顿**：Σ|xᵢ| → 菱形 → 稀疏
+- **L² 欧氏**：√(Σxᵢ²) → 圆形 → 平滑  
+- **L∞ 切比雪夫**：max|xᵢ| → 正方形 → 最坏情况
+
+**核心公式**：‖x‖∞ ≤ ‖x‖₂ ≤ ‖x‖₁
+
+**📚 下一章**：Ch04 矩阵基础
+
+</Section>

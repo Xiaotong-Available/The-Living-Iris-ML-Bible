@@ -1,0 +1,99 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import ProjectionPlayground from '@/components/viz/ProjectionPlayground';
+import OrthoBasisExplorer from '@/components/viz/OrthoBasisExplorer';
+import ProjectionMatrixViz from '@/components/viz/ProjectionMatrixViz';
+import LeastSquaresViz from '@/components/viz/LeastSquaresViz';
+import GramSchmidtViz from '@/components/viz/GramSchmidtViz';
+import WhyProjectionPlay from '@/components/viz/WhyProjectionPlay';
+
+<Hero 
+  title="Ch09 正交投影" 
+  subtitle="Orthogonal Projection · 找最近点的艺术" 
+/>
+
+<WhyProjectionPlay />
+
+<Section title="开篇" lead="投影无处不在">
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+  <div className="bg-amber-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">☀️</div>
+    <div className="font-bold text-amber-700">影子</div>
+    <div className="text-sm text-slate-600">3D 物体 → 2D 地面</div>
+  </div>
+  <div className="bg-emerald-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">📍</div>
+    <div className="font-bold text-emerald-700">导航</div>
+    <div className="text-sm text-slate-600">找道路上最近的点</div>
+  </div>
+  <div className="bg-blue-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">📈</div>
+    <div className="font-bold text-blue-700">回归</div>
+    <div className="text-sm text-slate-600">数据投影到模型空间</div>
+  </div>
+</div>
+
+**核心思想**：投影 = 在约束空间内找到离原始点最近的点，误差向量 ⊥ 投影方向。
+
+</Section>
+
+<Section title="9.1 向量投影" lead="🎯 目标：理解 proj = (v·u/‖u‖²)u，误差 e = v - proj 垂直于 u">
+
+<ProjectionPlayground />
+
+</Section>
+
+<Section title="9.2 正交基" lead="🎯 目标：理解正交基让坐标计算简化为点积 cᵢ = v·eᵢ，无需解方程组">
+
+<OrthoBasisExplorer />
+
+</Section>
+
+<Section title="9.3 投影矩阵" lead="🎯 目标：理解 P = ûûᵀ 的性质：对称、幂等（P² = P）">
+
+<ProjectionMatrixViz />
+
+</Section>
+
+<Section title="9.4 Gram-Schmidt 正交化" lead="🎯 目标：理解如何将任意基变成正交基——逐个减去在已有向量上的投影">
+
+<GramSchmidtViz />
+
+</Section>
+
+<Section title="9.5 最小二乘法" lead="🎯 目标：理解 x̂ = (AᵀA)⁻¹Aᵀb 是 b 在列空间上的投影，残差 ⊥ 列空间">
+
+<LeastSquaresViz />
+
+</Section>
+
+<Section title="本章小结" lead="投影是线性代数最重要的几何操作">
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-slate-50 rounded-xl p-4">
+    <div className="font-bold text-slate-700 mb-2">核心公式</div>
+    <div className="text-sm text-slate-600 space-y-1 font-mono">
+      <div>proj = (v·u / ‖u‖²) × u</div>
+      <div>P = A(AᵀA)⁻¹Aᵀ</div>
+      <div>x̂ = (AᵀA)⁻¹Aᵀb</div>
+    </div>
+  </div>
+  <div className="bg-indigo-50 rounded-xl p-4">
+    <div className="font-bold text-indigo-700 mb-2">投影矩阵性质</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• **对称**：Pᵀ = P</div>
+      <div>• **幂等**：P² = P（投影两次 = 一次）</div>
+      <div>• **秩**：rank(P) = tr(P) = 子空间维度</div>
+    </div>
+  </div>
+</div>
+
+**关键理解**：
+- 投影 = 找最近点
+- 正交基让计算变简单
+- 最小二乘 = 投影到列空间
+
+**📚 下一章**：Ch10 数据投影
+
+</Section>

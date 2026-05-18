@@ -1,0 +1,117 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  nickname  String
+  password  String   // 密码（实际应用应该加密，这里简化处理）
+  role      String   @default("teacher")
+  createdAt DateTime @default(now())
+
+  lessons LessonPlan[]
+  ratings LessonRating[]
+  logs    GenerationLog[]
+
+  @@index([email])
+}
+
+model LessonPlan {
+  id              String   @id @default(uuid())
+  title           String
+  description     String?
+  subjectTags     String   // 逗号分隔的标签字符串
+  creatorId       String
+  creatorNickname String
+  learnerProfile  String   // JSON字符串
+  nodeCount       Int      @default(3)
+  durationMinutes Int      @default(30)
+  teachingStyle   String?
+  eduflowSpec     String   // JSON字符串
+  viewCount       Int      @default(0)
+  ratingAvg       Float?
+  ratingCount     Int      @default(0)
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  creator   User           @relation(fields: [creatorId], references: [id])
+  ratings   LessonRating[]
+  logs      GenerationLog[]
+  nodeHtmls NodeHtml[]
+}
+
+model LessonRating {
+  id              String   @id @default(uuid())
+  lessonId        String
+  raterId         String?  // 可选，允许匿名评分
+  userEmail       String?  // 用户邮箱（可选）
+  
+  // A/B Test版本信息
+  versionType     String   @default("eduflow") // "eduflow" or "baseline"
+  dslVersion      String   @default("v2")
+  agentVersion    String   @default("v2")
+  
+  // 6题评分
+  q1StructureClarity      Int      // 1-5: 结构清晰度
+  q1Comment               String?
+  q2AdaptiveVisible       Int      // 1-5: 学情适应性
+  q2Comment               String?
+  q3InteractionUseful     Int      // 1-5: 交互组件实用性
+  q3Comment               String?
+  q4OverallSatisfaction   Int      // 1-5: 整体满意度
+  q5WouldUse              String   // "yes", "maybe", "no"
+  q6GeneralFeedback       String?
+  
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  lesson LessonPlan @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  rater  User?      @relation(fields: [raterId], references: [id])
+
+  @@index([lessonId])
+  @@index([raterId])
+  @@index([versionType])
+  @@index([q4OverallSatisfaction(sort: Desc)])
+  @@index([createdAt(sort: Desc)])
+}
+
+model NodeHtml {
+  id        String   @id @default(uuid())
+  lessonId  String
+  nodeId    String   // 节点ID (例如: N01, N02)
+  htmlContent String // HTML交互组件内容
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  lesson LessonPlan @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([lessonId, nodeId])
+  @@index([lessonId])
+}
+
+model GenerationLog {
+  id                     String   @id @default(uuid())
+  lessonId               String?
+  userId                 String
+  inputParams            String   // JSON字符串
+  generationDurationSecs Int?
+  llmModel               String?
+  promptTokens           Int?
+  completionTokens       Int?
+  status                 String
+  errorMessage           String?
+  createdAt              DateTime @default(now())
+
+  lesson LessonPlan? @relation(fields: [lessonId], references: [id])
+  user   User        @relation(fields: [userId], references: [id])
+
+  @@index([userId])
+  @@index([status])
+  @@index([createdAt(sort: Desc)])
+}

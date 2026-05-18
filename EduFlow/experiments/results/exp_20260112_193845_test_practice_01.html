@@ -1,0 +1,681 @@
+<section class="edu-node" data-node-id="mse_guided_practice" data-knowledge-type="guided_practice">
+  <div class="node-header">
+    <h1 class="node-title">均方误差(MSE)计算练习</h1>
+    <div class="node-meta">
+      <span>时长: 10分钟</span>
+      <span>引导式练习</span>
+    </div>
+  </div>
+  
+  <div class="node-main-content">
+    <!-- 公式展示区 -->
+    <div data-section-type="formula_display" class="formula-section">
+      <h2>均方误差公式</h2>
+      <div class="formula-box">
+        <span class="formula">MSE = (1/n) × Σ(y_pred - y_true)²</span>
+      </div>
+      <p class="formula-explanation">
+        其中：n是样本数量，y_pred是预测值，y_true是真实值
+      </p>
+    </div>
+
+    <!-- 练习数据区 -->
+    <div data-section-type="practice_data" class="data-section">
+      <h2>练习数据</h2>
+      <div class="data-table">
+        <table>
+          <thead>
+            <tr>
+              <th>样本</th>
+              <th>真实值 (y_true)</th>
+              <th>预测值 (y_pred)</th>
+            </tr>
+          </thead>
+          <tbody id="dataTable">
+            <tr>
+              <td>1</td>
+              <td>3.2</td>
+              <td>3.0</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>5.1</td>
+              <td>5.5</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>2.8</td>
+              <td>2.5</td>
+            </tr>
+            <tr>
+              <td>4</td>
+              <td>4.6</td>
+              <td>4.8</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <button id="newDataBtn" class="secondary-btn">生成新数据</button>
+    </div>
+
+    <!-- 分步计算区 -->
+    <div data-section-type="step_calculation" class="steps-section">
+      <h2>分步计算</h2>
+      <div class="step-controls">
+        <button id="playBtn" class="control-btn">▶ 播放</button>
+        <button id="pauseBtn" class="control-btn" disabled>⏸ 暂停</button>
+        <button id="resetBtn" class="control-btn">↺ 重置</button>
+      </div>
+      
+      <div class="steps-container" id="stepsContainer">
+        <!-- 步骤1：计算差值 -->
+        <div class="step" data-step="1">
+          <h3>步骤 1：计算每个样本的差值 (y_pred - y_true)</h3>
+          <div class="step-content">
+            <div class="calculation-row">
+              <span>样本1: 3.0 - 3.2 = </span>
+              <input type="number" class="step-input" id="diff1" step="0.1" placeholder="输入差值">
+              <span class="correct-answer" style="display:none">-0.2</span>
+            </div>
+            <div class="calculation-row">
+              <span>样本2: 5.5 - 5.1 = </span>
+              <input type="number" class="step-input" id="diff2" step="0.1" placeholder="输入差值">
+              <span class="correct-answer" style="display:none">0.4</span>
+            </div>
+            <div class="calculation-row">
+              <span>样本3: 2.5 - 2.8 = </span>
+              <input type="number" class="step-input" id="diff3" step="0.1" placeholder="输入差值">
+              <span class="correct-answer" style="display:none">-0.3</span>
+            </div>
+            <div class="calculation-row">
+              <span>样本4: 4.8 - 4.6 = </span>
+              <input type="number" class="step-input" id="diff4" step="0.1" placeholder="输入差值">
+              <span class="correct-answer" style="display:none">0.2</span>
+            </div>
+            <button class="check-btn" onclick="checkStep1()">检查答案</button>
+          </div>
+        </div>
+
+        <!-- 步骤2：计算平方 -->
+        <div class="step" data-step="2" style="display:none">
+          <h3>步骤 2：计算差值的平方 (y_pred - y_true)²</h3>
+          <div class="step-content">
+            <div class="calculation-row">
+              <span>样本1: (-0.2)² = </span>
+              <input type="number" class="step-input" id="sq1" step="0.01" placeholder="输入平方值">
+              <span class="correct-answer" style="display:none">0.04</span>
+            </div>
+            <div class="calculation-row">
+              <span>样本2: (0.4)² = </span>
+              <input type="number" class="step-input" id="sq2" step="0.01" placeholder="输入平方值">
+              <span class="correct-answer" style="display:none">0.16</span>
+            </div>
+            <div class="calculation-row">
+              <span>样本3: (-0.3)² = </span>
+              <input type="number" class="step-input" id="sq3" step="0.01" placeholder="输入平方值">
+              <span class="correct-answer" style="display:none">0.09</span>
+            </div>
+            <div class="calculation-row">
+              <span>样本4: (0.2)² = </span>
+              <input type="number" class="step-input" id="sq4" step="0.01" placeholder="输入平方值">
+              <span class="correct-answer" style="display:none">0.04</span>
+            </div>
+            <button class="check-btn" onclick="checkStep2()">检查答案</button>
+          </div>
+        </div>
+
+        <!-- 步骤3：求和 -->
+        <div class="step" data-step="3" style="display:none">
+          <h3>步骤 3：计算平方和 Σ(y_pred - y_true)²</h3>
+          <div class="step-content">
+            <div class="calculation-row">
+              <span>0.04 + 0.16 + 0.09 + 0.04 = </span>
+              <input type="number" class="step-input" id="sum" step="0.01" placeholder="输入总和">
+              <span class="correct-answer" style="display:none">0.33</span>
+            </div>
+            <button class="check-btn" onclick="checkStep3()">检查答案</button>
+          </div>
+        </div>
+
+        <!-- 步骤4：计算MSE -->
+        <div class="step" data-step="4" style="display:none">
+          <h3>步骤 4：计算均方误差 MSE = (1/n) × Σ(y_pred - y_true)²</h3>
+          <div class="step-content">
+            <div class="calculation-row">
+              <span>MSE = (1/4) × 0.33 = </span>
+              <input type="number" class="step-input" id="mse" step="0.001" placeholder="输入MSE值">
+              <span class="correct-answer" style="display:none">0.0825</span>
+            </div>
+            <button class="check-btn" onclick="checkStep4()">检查答案</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 反馈区域 -->
+    <div class="feedback-placeholder" aria-live="polite" role="status">
+      <div id="feedbackContent" class="feedback-content"></div>
+    </div>
+
+    <!-- 最终练习区 -->
+    <div data-section-type="final_practice" class="final-practice-section">
+      <h2>独立练习</h2>
+      <p>请独立计算以下数据的MSE：</p>
+      <div class="practice-problem" id="practiceProblem">
+        <table>
+          <thead>
+            <tr>
+              <th>样本</th>
+              <th>真实值</th>
+              <th>预测值</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>1</td>
+              <td>2.5</td>
+              <td>2.3</td>
+            </tr>
+            <tr>
+              <td>2</td>
+              <td>4.0</td>
+              <td>4.2</td>
+            </tr>
+            <tr>
+              <td>3</td>
+              <td>3.5</td>
+              <td>3.4</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="final-answer">
+        <label for="finalMSE">计算得到的MSE值：</label>
+        <input type="number" id="finalMSE" step="0.001" placeholder="输入你的答案">
+        <button id="submitFinalBtn" class="primary-btn">提交答案</button>
+        <button id="retryFinalBtn" class="secondary-btn">重试</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 全局变量
+    let currentStep = 1;
+    let isPlaying = false;
+    let playInterval = null;
+    let currentData = [
+      {true: 3.2, pred: 3.0},
+      {true: 5.1, pred: 5.5},
+      {true: 2.8, pred: 2.5},
+      {true: 4.6, pred: 4.8}
+    ];
+
+    // DOM加载完成后初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      initializeEventListeners();
+      showFeedback('开始练习！请按照步骤计算MSE。', 'info');
+    });
+
+    // 初始化事件监听器
+    function initializeEventListeners() {
+      // 播放控制
+      const playBtn = document.getElementById('playBtn');
+      const pauseBtn = document.getElementById('pauseBtn');
+      const resetBtn = document.getElementById('resetBtn');
+      const newDataBtn = document.getElementById('newDataBtn');
+      const submitFinalBtn = document.getElementById('submitFinalBtn');
+      const retryFinalBtn = document.getElementById('retryFinalBtn');
+
+      if (playBtn) playBtn.addEventListener('click', startAnimation);
+      if (pauseBtn) pauseBtn.addEventListener('click', pauseAnimation);
+      if (resetBtn) resetBtn.addEventListener('click', resetAnimation);
+      if (newDataBtn) newDataBtn.addEventListener('click', generateNewData);
+      if (submitFinalBtn) submitFinalBtn.addEventListener('click', checkFinalAnswer);
+      if (retryFinalBtn) retryFinalBtn.addEventListener('click', retryFinalAnswer);
+
+      // 为所有输入框添加实时验证
+      const inputs = document.querySelectorAll('.step-input');
+      inputs.forEach(input => {
+        input.addEventListener('input', function() {
+          this.classList.remove('correct', 'incorrect');
+        });
+      });
+    }
+
+    // 播放动画
+    function startAnimation() {
+      if (isPlaying) return;
+      
+      isPlaying = true;
+      document.getElementById('playBtn').disabled = true;
+      document.getElementById('pauseBtn').disabled = false;
+      
+      playInterval = setInterval(() => {
+        if (currentStep <= 4) {
+          showStep(currentStep);
+          currentStep++;
+        } else {
+          pauseAnimation();
+        }
+      }, 3000);
+    }
+
+    // 暂停动画
+    function pauseAnimation() {
+      isPlaying = false;
+      clearInterval(playInterval);
+      document.getElementById('playBtn').disabled = false;
+      document.getElementById('pauseBtn').disabled = true;
+    }
+
+    // 重置动画
+    function resetAnimation() {
+      pauseAnimation();
+      currentStep = 1;
+      
+      // 隐藏所有步骤
+      const steps = document.querySelectorAll('.step');
+      steps.forEach(step => step.style.display = 'none');
+      
+      // 清空所有输入
+      const inputs = document.querySelectorAll('.step-input');
+      inputs.forEach(input => {
+        input.value = '';
+        input.classList.remove('correct', 'incorrect');
+      });
+      
+      // 隐藏正确答案
+      const answers = document.querySelectorAll('.correct-answer');
+      answers.forEach(answer => answer.style.display = 'none');
+      
+      showFeedback('练习已重置，请重新开始。', 'info');
+    }
+
+    // 显示指定步骤
+    function showStep(stepNum) {
+      const steps = document.querySelectorAll('.step');
+      steps.forEach((step, index) => {
+        if (index < stepNum) {
+          step.style.display = 'block';
+        } else {
+          step.style.display = 'none';
+        }
+      });
+    }
+
+    // 检查步骤1答案
+    function checkStep1() {
+      const answers = [-0.2, 0.4, -0.3, 0.2];
+      let allCorrect = true;
+      
+      for (let i = 1; i <= 4; i++) {
+        const input = document.getElementById(`diff${i}`);
+        const correctAnswer = answers[i-1];
+        
+        if (Math.abs(parseFloat(input.value) - correctAnswer) < 0.01) {
+          input.classList.add('correct');
+          input.classList.remove('incorrect');
+        } else {
+          input.classList.add('incorrect');
+          input.classList.remove('correct');
+          allCorrect = false;
+        }
+      }
+      
+      if (allCorrect) {
+        showFeedback('步骤1正确！差值计算无误。', 'success');
+        showStep(2);
+      } else {
+        showFeedback('步骤1有误，请检查计算。提示：注意正负号。', 'error');
+      }
+    }
+
+    // 检查步骤2答案
+    function checkStep2() {
+      const answers = [0.04, 0.16, 0.09, 0.04];
+      let allCorrect = true;
+      
+      for (let i = 1; i <= 4; i++) {
+        const input = document.getElementById(`sq${i}`);
+        const correctAnswer = answers[i-1];
+        
+        if (Math.abs(parseFloat(input.value) - correctAnswer) < 0.001) {
+          input.classList.add('correct');
+          input.classList.remove('incorrect');
+        } else {
+          input.classList.add('incorrect');
+          input.classList.remove('correct');
+          allCorrect = false;
+        }
+      }
+      
+      if (allCorrect) {
+        showFeedback('步骤2正确！平方计算无误。', 'success');
+        showStep(3);
+      } else {
+        showFeedback('步骤2有误，请检查平方计算。', 'error');
+      }
+    }
+
+    // 检查步骤3答案
+    function checkStep3() {
+      const input = document.getElementById('sum');
+      const correctAnswer = 0.33;
+      
+      if (Math.abs(parseFloat(input.value) - correctAnswer) < 0.01) {
+        input.classList.add('correct');
+        input.classList.remove('incorrect');
+        showFeedback('步骤3正确！总和计算无误。', 'success');
+        showStep(4);
+      } else {
+        input.classList.add('incorrect');
+        input.classList.remove('correct');
+        showFeedback('步骤3有误，请检查求和计算。', 'error');
+      }
+    }
+
+    // 检查步骤4答案
+    function checkStep4() {
+      const input = document.getElementById('mse');
+      const correctAnswer = 0.0825;
+      
+      if (Math.abs(parseFloat(input.value) - correctAnswer) < 0.001) {
+        input.classList.add('correct');
+        input.classList.remove('incorrect');
+        showFeedback('恭喜！MSE计算正确！最终答案是 0.0825', 'success');
+      } else {
+        input.classList.add('incorrect');
+        input.classList.remove('correct');
+        showFeedback('步骤4有误，请检查MSE计算。提示：记得除以样本数量n=4', 'error');
+      }
+    }
+
+    // 生成新数据
+    function generateNewData() {
+      // 生成随机数据
+      currentData = [];
+      for (let i = 0; i < 4; i++) {
+        const trueVal = (Math.random() * 5 + 1).toFixed(1);
+        const predVal = (parseFloat(trueVal) + (Math.random() - 0.5) * 2).toFixed(1);
+        currentData.push({true: parseFloat(trueVal), pred: parseFloat(predVal)});
+      }
+      
+      // 更新表格
+      const tbody = document.getElementById('dataTable');
+      tbody.innerHTML = '';
+      currentData.forEach((data, index) => {
+        const row = tbody.insertRow();
+        row.innerHTML = `
+          <td>${index + 1}</td>
+          <td>${data.true}</td>
+          <td>${data.pred}</td>
+        `;
+      });
+      
+      // 重置练习
+      resetAnimation();
+      showFeedback('新数据已生成，请重新计算。', 'info');
+    }
+
+    // 检查最终答案
+    function checkFinalAnswer() {
+      const input = document.getElementById('finalMSE');
+      const userAnswer = parseFloat(input.value);
+      const correctAnswer = 0.0233; // (0.04 + 0.04 + 0.01) / 3
+      
+      if (Math.abs(userAnswer - correctAnswer) < 0.001) {
+        showFeedback('太棒了！独立练习答案正确！MSE = 0.0233', 'success');
+        input.classList.add('correct');
+        input.classList.remove('incorrect');
+        document.getElementById('submitFinalBtn').disabled = true;
+      } else {
+        showFeedback('答案不正确，请重新计算。提示：先计算每个样本的差值平方，再求平均。', 'error');
+        input.classList.add('incorrect');
+        input.classList.remove('correct');
+      }
+    }
+
+    // 重试最终答案
+    function retryFinalAnswer() {
+      const input = document.getElementById('finalMSE');
+      input.value = '';
+      input.classList.remove('correct', 'incorrect');
+      document.getElementById('submitFinalBtn').disabled = false;
+      showFeedback('已重置，请重新计算。', 'info');
+    }
+
+    // 显示反馈信息
+    function showFeedback(message, type) {
+      const feedbackContent = document.getElementById('feedbackContent');
+      feedbackContent.textContent = message;
+      feedbackContent.className = `feedback-content ${type}`;
+      
+      // 3秒后清除反馈
+      setTimeout(() => {
+        if (feedbackContent.textContent === message) {
+          feedbackContent.textContent = '';
+          feedbackContent.className = 'feedback-content';
+        }
+      }, 3000);
+    }
+  </script>
+
+  <style>
+    .edu-node {
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .node-header {
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+
+    .node-title {
+      color: #2c3e50;
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .node-meta {
+      margin-top: 10px;
+      color: #7f8c8d;
+    }
+
+    .node-meta span {
+      margin-right: 20px;
+    }
+
+    .formula-section {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .formula-box {
+      background: white;
+      padding: 15px;
+      border-radius: 6px;
+      text-align: center;
+      margin: 15px 0;
+    }
+
+    .formula {
+      font-size: 20px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+
+    .data-section {
+      margin-bottom: 30px;
+    }
+
+    .data-table table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 15px 0;
+    }
+
+    .data-table th, .data-table td {
+      border: 1px solid #ddd;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .data-table th {
+      background: #3498db;
+      color: white;
+    }
+
+    .steps-section {
+      margin-bottom: 30px;
+    }
+
+    .step-controls {
+      margin-bottom: 20px;
+    }
+
+    .control-btn {
+      background: #3498db;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin-right: 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .control-btn:hover {
+      background: #2980b9;
+    }
+
+    .control-btn:disabled {
+      background: #bdc3c7;
+      cursor: not-allowed;
+    }
+
+    .step {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      border-left: 4px solid #3498db;
+    }
+
+    .step h3 {
+      color: #2c3e50;
+      margin-top: 0;
+    }
+
+    .calculation-row {
+      margin: 10px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-input {
+      width: 100px;
+      padding: 8px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+
+    .step-input.correct {
+      border-color: #27ae60;
+      background: #d5f4e6;
+    }
+
+    .step-input.incorrect {
+      border-color: #e74c3c;
+      background: #fadbd8;
+    }
+
+    .check-btn, .primary-btn, .secondary-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+    }
+
+    .check-btn, .primary-btn {
+      background: #27ae60;
+      color: white;
+    }
+
+    .check-btn:hover, .primary-btn:hover {
+      background: #229954;
+    }
+
+    .secondary-btn {
+      background: #95a5a6;
+      color: white;
+    }
+
+    .secondary-btn:hover {
+      background: #7f8c8d;
+    }
+
+    .feedback-placeholder {
+      min-height: 40px;
+      margin: 20px 0;
+    }
+
+    .feedback-content {
+      padding: 12px;
+      border-radius: 5px;
+      font-weight: 500;
+    }
+
+    .feedback-content.success {
+      background: #d5f4e6;
+      color: #27ae60;
+      border: 1px solid #27ae60;
+    }
+
+    .feedback-content.error {
+      background: #fadbd8;
+      color: #e74c3c;
+      border: 1px solid #e74c3c;
+    }
+
+    .feedback-content.info {
+      background: #d6eaf8;
+      color: #3498db;
+      border: 1px solid #3498db;
+    }
+
+    .final-practice-section {
+      background: #fff3cd;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ffc107;
+    }
+
+    .final-answer {
+      margin-top: 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .final-answer label {
+      font-weight: bold;
+    }
+
+    .final-answer input {
+      padding: 8px;
+      border: 2px solid #ddd;
+      border-radius: 4px;
+      width: 120px;
+    }
+  </style>
+</section>

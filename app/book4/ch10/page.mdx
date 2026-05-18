@@ -1,0 +1,94 @@
+
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import WhyDeterminantPlay from '@/components/viz/WhyDeterminantPlay';
+import DeterminantAreaViz from '@/components/viz/DeterminantAreaViz';
+import MatrixDetArea from '@/components/viz/MatrixDetArea';
+
+<Hero 
+  title="Ch10 行列式" 
+  subtitle="Determinant · 面积/体积缩放因子" 
+/>
+
+<WhyDeterminantPlay />
+
+<Section title="10.1 直观理解" lead="🎯 目标：把 det 当成“变换仪表盘”——一眼判断：放大/缩小、翻转、塌缩">
+
+行列式 det(A) 的绝对值表示缩放倍数；符号表示是否发生了方向翻转。
+
+<DeterminantAreaViz />
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+  <div className="panel">
+    <div className="panel-title">缩放倍数</div>
+    <div className="panel-desc">|det(A)| = 2 意味着面积变为 2 倍（体积同理）。</div>
+  </div>
+  <div className="panel">
+    <div className="panel-title">方向翻转</div>
+    <div className="panel-desc">det(A) &lt; 0 代表发生了镜像翻转（坐标系手性改变）。</div>
+  </div>
+</div>
+
+</Section>
+
+<Section title="10.2 det = 0：信息塌缩" lead="🎯 目标：理解 det=0 不是‘算出来刚好为0’，而是变换把平面压成一条线">
+
+<div className="panel">
+  <div className="panel-title">把多个点压到同一点，就没有逆</div>
+  <div className="panel-desc">
+    机器学习里这意味着：特征出现冗余、矩阵不可逆、数值计算不稳定（比如求解线性方程会崩）。
+  </div>
+</div>
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div className="panel">
+    <div className="panel-title">症状</div>
+    <div className="panel-desc">det(A) = 0（或非常接近 0）</div>
+  </div>
+  <div className="panel">
+    <div className="panel-title">几何原因</div>
+    <div className="panel-desc">两列向量几乎共线，面积趋近 0</div>
+  </div>
+  <div className="panel">
+    <div className="panel-title">工程后果</div>
+    <div className="panel-desc">求逆/解方程敏感：小噪声被放大</div>
+  </div>
+</div>
+
+</Section>
+
+<Section title="🔬 10.3 行列式实验室：从矩阵到面积" lead="🎯 目标：把 det 从“公式”变成“可控旋钮”——改 a,b,c,d，看单位正方形如何变形">
+
+<MatrixDetArea />
+
+<div className="panel">
+  <div className="panel-title">你应该观察到的 3 个规律</div>
+  <div className="panel-desc">
+    1) |det| 越大，变换后的区域越“胖”（面积放大越多）。<br />
+    2) det &lt; 0 时，图形方向翻转（类似镜像）。<br />
+    3) det ≈ 0 时，图形被压扁成细条，几乎不可逆。
+  </div>
+</div>
+
+</Section>
+
+<Section title="本章小结" lead="行列式连接代数与几何">
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+  <div className="panel">
+    <div className="panel-title">一句话</div>
+    <div className="panel-desc">det 是线性变换对“面积/体积 + 方向”的摘要。</div>
+  </div>
+  <div className="panel">
+    <div className="panel-title">最重要的判断</div>
+    <div className="panel-desc">det=0 ⇢ 不可逆 ⇢ 信息丢失（塌缩）。</div>
+  </div>
+  <div className="panel">
+    <div className="panel-title">为下一章铺垫</div>
+    <div className="panel-desc">解 Ax=b 依赖“可逆/稳定”，det 是第一道预警。</div>
+  </div>
+</div>
+
+**📚 下一章**：Ch11 线性方程组
+
+</Section>

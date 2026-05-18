@@ -1,0 +1,93 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import GradientExplorer from '@/components/viz/GradientExplorer';
+import HessianExplorer from '@/components/viz/HessianExplorer';
+import DirectionalDerivPlay from '@/components/viz/DirectionalDerivPlay';
+import TaylorExpansionPlay from '@/components/viz/TaylorExpansionPlay';
+import GradientDescentPlay from '@/components/viz/GradientDescentPlay';
+import WhyGradientPlay from '@/components/viz/WhyGradientPlay';
+
+<Hero 
+  title="Ch17 多元函数微分" 
+  subtitle="Multivariable Calculus · 梯度指引下降方向" 
+/>
+
+<WhyGradientPlay />
+
+<Section title="开篇" lead="微分是理解函数局部行为的钥匙">
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+  <div className="bg-red-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">🔺</div>
+    <div className="font-bold text-red-700">∇f</div>
+    <div className="text-sm text-slate-600">指向最陡上坡方向</div>
+  </div>
+  <div className="bg-emerald-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">🔻</div>
+    <div className="font-bold text-emerald-700">-∇f</div>
+    <div className="text-sm text-slate-600">梯度下降方向</div>
+  </div>
+  <div className="bg-purple-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">📐</div>
+    <div className="font-bold text-purple-700">H</div>
+    <div className="text-sm text-slate-600">Hessian 判断极值类型</div>
+  </div>
+</div>
+
+</Section>
+
+<Section title="17.1 梯度向量" lead="🎯 目标：理解梯度 = 偏导数组成的向量，指向函数增长最快方向，垂直于等高线">
+
+<GradientExplorer />
+
+</Section>
+
+<Section title="17.2 Hessian 矩阵" lead="🎯 目标：理解 H 的正定/负定/不定决定极小/极大/鞍点">
+
+<HessianExplorer />
+
+</Section>
+
+<Section title="17.3 方向导数" lead="🎯 目标：理解任意方向的变化率 = ∇f · u，沿梯度方向最大">
+
+<DirectionalDerivPlay />
+
+</Section>
+
+<Section title="17.4 泰勒展开" lead="🎯 目标：理解一阶展开（切平面）和二阶展开（含曲率）的局部近似">
+
+<TaylorExpansionPlay />
+
+</Section>
+
+<Section title="17.5 梯度下降" lead="🎯 目标：体验沿负梯度方向迭代逼近最小值的过程">
+
+<GradientDescentPlay />
+
+</Section>
+
+<Section title="本章小结" lead="微分是优化的基础">
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-slate-50 rounded-xl p-4">
+    <div className="font-bold text-slate-700 mb-2">核心公式</div>
+    <div className="text-sm text-slate-600 space-y-1 font-mono">
+      <div>∇f = [∂f/∂x₁, ..., ∂f/∂xₙ]ᵀ</div>
+      <div>D_u f = ∇f · u</div>
+      <div>f ≈ f(a) + ∇f·(x-a) + ½(x-a)ᵀH(x-a)</div>
+    </div>
+  </div>
+  <div className="bg-orange-50 rounded-xl p-4">
+    <div className="font-bold text-orange-700 mb-2">极值判定</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• **∇f = 0**：临界点</div>
+      <div>• **H 正定**：极小值</div>
+      <div>• **H 负定**：极大值</div>
+      <div>• **H 不定**：鞍点</div>
+    </div>
+  </div>
+</div>
+
+**📚 下一章**：Ch18 拉格朗日乘子法
+
+</Section>

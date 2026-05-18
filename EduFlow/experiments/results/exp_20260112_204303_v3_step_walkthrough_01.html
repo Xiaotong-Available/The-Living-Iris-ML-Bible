@@ -1,0 +1,818 @@
+<section class="edu-node" data-node-id="gradient_descent_demo" data-knowledge-type="procedure_demo">
+  <div class="node-header">
+    <h1 class="node-title">梯度下降：学习率的影响</h1>
+    <div class="node-meta">
+      <span>时长: 15分钟</span>
+      <span>步骤演示</span>
+    </div>
+  </div>
+  
+  <div class="node-main-content">
+    <!-- 可视化区域 -->
+    <div class="visualization-section" data-section-type="visualization">
+      <h2>梯度下降可视化</h2>
+      <div class="canvas-container">
+        <canvas id="gradientCanvas" width="600" height="400"></canvas>
+        <div class="legend">
+          <div class="legend-item">
+            <span class="legend-color" style="background: #ff6b6b;"></span>
+            <span>当前位置</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background: #4ecdc4;"></span>
+            <span>移动轨迹</span>
+          </div>
+          <div class="legend-item">
+            <span class="legend-color" style="background: #45b7d1;"></span>
+            <span>最优解</span>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 控制面板 -->
+      <div class="control-panel">
+        <div class="control-group">
+          <label for="learningRate">学习率 (α):</label>
+          <input type="range" id="learningRate" min="0.01" max="0.5" step="0.01" value="0.1">
+          <span id="learningRateValue">0.1</span>
+        </div>
+        
+        <div class="control-group">
+          <label for="iterations">迭代次数:</label>
+          <input type="number" id="iterations" min="10" max="200" value="50">
+        </div>
+        
+        <div class="button-group">
+          <button id="playBtn" class="btn-primary">▶ 播放</button>
+          <button id="pauseBtn" class="btn-secondary" disabled>⏸ 暂停</button>
+          <button id="resetBtn" class="btn-tertiary">↺ 重置</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 步骤说明区域 -->
+    <div class="steps-section" data-section-type="steps">
+      <h2>梯度下降步骤</h2>
+      <div class="step-flow">
+        <div class="step-item active" data-step="1">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h3>初始化参数</h3>
+            <p>随机选择起始点 (x₀, y₀)，设置学习率 α</p>
+          </div>
+        </div>
+        
+        <div class="step-item" data-step="2">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h3>计算梯度</h3>
+            <p>计算当前位置的梯度 ∇f(x, y)</p>
+          </div>
+        </div>
+        
+        <div class="step-item" data-step="3">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h3>更新参数</h3>
+            <p>沿负梯度方向移动：θ = θ - α∇f(θ)</p>
+          </div>
+        </div>
+        
+        <div class="step-item" data-step="4">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h3>检查收敛</h3>
+            <p>判断是否达到最优解或最大迭代次数</p>
+          </div>
+        </div>
+      </div>
+      
+      <div class="step-navigation">
+        <button id="prevStep" class="btn-nav" disabled>← 上一步</button>
+        <span id="stepIndicator">步骤 1/4</span>
+        <button id="nextStep" class="btn-nav">下一步 →</button>
+      </div>
+    </div>
+    
+    <!-- 学习率对比区域 -->
+    <div class="comparison-section" data-section-type="comparison">
+      <h2>学习率影响对比</h2>
+      <div class="rate-comparison">
+        <div class="rate-option" data-rate="low">
+          <h3>低学习率 (α = 0.01)</h3>
+          <ul>
+            <li>收敛速度慢</li>
+            <li>稳定性好</li>
+            <li>可能陷入局部最优</li>
+          </ul>
+          <button class="btn-demo" data-demo-rate="0.01">演示</button>
+        </div>
+        
+        <div class="rate-option" data-rate="optimal">
+          <h3>适中学习率 (α = 0.1)</h3>
+          <ul>
+            <li>收敛速度快</li>
+            <li>稳定性适中</li>
+            <li>通常效果最佳</li>
+          </ul>
+          <button class="btn-demo" data-demo-rate="0.1">演示</button>
+        </div>
+        
+        <div class="rate-option" data-rate="high">
+          <h3>高学习率 (α = 0.5)</h3>
+          <ul>
+            <li>可能震荡</li>
+            <li>不稳定</li>
+            <li>可能发散</li>
+          </ul>
+          <button class="btn-demo" data-demo-rate="0.5">演示</button>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 快速测验 -->
+    <div class="quiz-section" data-section-type="quiz">
+      <h2>快速测验</h2>
+      <div class="quiz-container">
+        <div class="question">
+          <p>当学习率设置过高时，梯度下降最可能出现什么情况？</p>
+        </div>
+        
+        <div class="options">
+          <label class="option-label">
+            <input type="radio" name="q1" value="a">
+            <span>A. 收敛速度加快</span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="q1" value="b">
+            <span>B. 震荡或发散</span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="q1" value="c">
+            <span>C. 精度提高</span>
+          </label>
+          <label class="option-label">
+            <input type="radio" name="q1" value="d">
+            <span>D. 计算量减少</span>
+          </label>
+        </div>
+        
+        <div class="quiz-actions">
+          <button id="submitQuiz" class="btn-primary">提交答案</button>
+          <button id="retryQuiz" class="btn-secondary" style="display: none;">重试</button>
+        </div>
+        
+        <div class="feedback-placeholder" aria-live="polite"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  // 梯度下降可视化类
+  class GradientDescentVisualizer {
+    constructor(canvasId) {
+      this.canvas = document.getElementById(canvasId);
+      this.ctx = this.canvas.getContext('2d');
+      this.width = this.canvas.width;
+      this.height = this.canvas.height;
+      
+      // 初始化参数
+      this.reset();
+      this.isAnimating = false;
+      this.animationId = null;
+    }
+    
+    reset() {
+      // 损失函数: f(x, y) = (x-2)² + (y-3)²
+      this.currentX = -2;
+      this.currentY = -2;
+      this.learningRate = 0.1;
+      this.trajectory = [];
+      this.optimalX = 2;
+      this.optimalY = 3;
+      this.iteration = 0;
+      this.maxIterations = 50;
+    }
+    
+    // 计算梯度
+    computeGradient(x, y) {
+      // ∇f = [2(x-2), 2(y-3)]
+      return {
+        dx: 2 * (x - this.optimalX),
+        dy: 2 * (y - this.optimalY)
+      };
+    }
+    
+    // 更新参数
+    updateParameters() {
+      const gradient = this.computeGradient(this.currentX, this.currentY);
+      
+      // 记录轨迹
+      this.trajectory.push({x: this.currentX, y: this.currentY});
+      
+      // 梯度下降更新
+      this.currentX -= this.learningRate * gradient.dx;
+      this.currentY -= this.learningRate * gradient.dy;
+      
+      this.iteration++;
+    }
+    
+    // 坐标转换
+    toCanvasCoords(x, y) {
+      const scale = 30;
+      const centerX = this.width / 2;
+      const centerY = this.height / 2;
+      return {
+        x: centerX + x * scale,
+        y: centerY - y * scale
+      };
+    }
+    
+    // 绘制函数
+    draw() {
+      this.ctx.clearRect(0, 0, this.width, this.height);
+      
+      // 绘制等高线
+      this.drawContours();
+      
+      // 绘制轨迹
+      if (this.trajectory.length > 0) {
+        this.ctx.strokeStyle = '#4ecdc4';
+        this.ctx.lineWidth = 2;
+        this.ctx.beginPath();
+        
+        for (let i = 0; i < this.trajectory.length; i++) {
+          const point = this.toCanvasCoords(this.trajectory[i].x, this.trajectory[i].y);
+          if (i === 0) {
+            this.ctx.moveTo(point.x, point.y);
+          } else {
+            this.ctx.lineTo(point.x, point.y);
+          }
+        }
+        this.ctx.stroke();
+      }
+      
+      // 绘制当前位置
+      const currentPoint = this.toCanvasCoords(this.currentX, this.currentY);
+      this.ctx.fillStyle = '#ff6b6b';
+      this.ctx.beginPath();
+      this.ctx.arc(currentPoint.x, currentPoint.y, 8, 0, Math.PI * 2);
+      this.ctx.fill();
+      
+      // 绘制最优解
+      const optimalPoint = this.toCanvasCoords(this.optimalX, this.optimalY);
+      this.ctx.fillStyle = '#45b7d1';
+      this.ctx.beginPath();
+      this.ctx.arc(optimalPoint.x, optimalPoint.y, 6, 0, Math.PI * 2);
+      this.ctx.fill();
+      
+      // 显示迭代信息
+      this.ctx.fillStyle = '#333';
+      this.ctx.font = '14px Arial';
+      this.ctx.fillText(`迭代: ${this.iteration}`, 10, 20);
+      this.ctx.fillText(`位置: (${this.currentX.toFixed(2)}, ${this.currentY.toFixed(2)})`, 10, 40);
+    }
+    
+    // 绘制等高线
+    drawContours() {
+      const levels = [1, 4, 9, 16, 25];
+      this.ctx.strokeStyle = '#e0e0e0';
+      this.ctx.lineWidth = 1;
+      
+      for (const level of levels) {
+        const radius = Math.sqrt(level) * 30;
+        const center = this.toCanvasCoords(this.optimalX, this.optimalY);
+        
+        this.ctx.beginPath();
+        this.ctx.arc(center.x, center.y, radius, 0, Math.PI * 2);
+        this.ctx.stroke();
+      }
+    }
+    
+    // 动画循环
+    animate() {
+      if (!this.isAnimating || this.iteration >= this.maxIterations) {
+        this.isAnimating = false;
+        return;
+      }
+      
+      this.updateParameters();
+      this.draw();
+      
+      this.animationId = requestAnimationFrame(() => this.animate());
+    }
+    
+    start() {
+      this.isAnimating = true;
+      this.animate();
+    }
+    
+    pause() {
+      this.isAnimating = false;
+      if (this.animationId) {
+        cancelAnimationFrame(this.animationId);
+      }
+    }
+  }
+  
+  // 初始化可视化
+  const visualizer = new GradientDescentVisualizer('gradientCanvas');
+  visualizer.draw();
+  
+  // 学习率滑块
+  const learningRateSlider = document.getElementById('learningRate');
+  const learningRateValue = document.getElementById('learningRateValue');
+  
+  learningRateSlider.addEventListener('input', function() {
+    const value = parseFloat(this.value);
+    learningRateValue.textContent = value.toFixed(2);
+    visualizer.learningRate = value;
+  });
+  
+  // 迭代次数输入
+  const iterationsInput = document.getElementById('iterations');
+  iterationsInput.addEventListener('change', function() {
+    visualizer.maxIterations = parseInt(this.value);
+  });
+  
+  // 播放控制
+  const playBtn = document.getElementById('playBtn');
+  const pauseBtn = document.getElementById('pauseBtn');
+  const resetBtn = document.getElementById('resetBtn');
+  
+  playBtn.addEventListener('click', function() {
+    visualizer.start();
+    this.disabled = true;
+    pauseBtn.disabled = false;
+  });
+  
+  pauseBtn.addEventListener('click', function() {
+    visualizer.pause();
+    this.disabled = true;
+    playBtn.disabled = false;
+  });
+  
+  resetBtn.addEventListener('click', function() {
+    visualizer.reset();
+    visualizer.draw();
+    playBtn.disabled = false;
+    pauseBtn.disabled = true;
+  });
+  
+  // 步骤导航
+  let currentStep = 1;
+  const totalSteps = 4;
+  const stepItems = document.querySelectorAll('.step-item');
+  const prevStepBtn = document.getElementById('prevStep');
+  const nextStepBtn = document.getElementById('nextStep');
+  const stepIndicator = document.getElementById('stepIndicator');
+  
+  function updateStepDisplay() {
+    stepItems.forEach((item, index) => {
+      item.classList.toggle('active', index + 1 === currentStep);
+    });
+    
+    prevStepBtn.disabled = currentStep === 1;
+    nextStepBtn.disabled = currentStep === totalSteps;
+    stepIndicator.textContent = `步骤 ${currentStep}/${totalSteps}`;
+  }
+  
+  prevStepBtn.addEventListener('click', function() {
+    if (currentStep > 1) {
+      currentStep--;
+      updateStepDisplay();
+    }
+  });
+  
+  nextStepBtn.addEventListener('click', function() {
+    if (currentStep < totalSteps) {
+      currentStep++;
+      updateStepDisplay();
+    }
+  });
+  
+  // 学习率演示按钮
+  const demoButtons = document.querySelectorAll('.btn-demo');
+  demoButtons.forEach(btn => {
+    btn.addEventListener('click', function() {
+      const rate = parseFloat(this.dataset.demoRate);
+      learningRateSlider.value = rate;
+      learningRateValue.textContent = rate.toFixed(2);
+      visualizer.reset();
+      visualizer.learningRate = rate;
+      visualizer.draw();
+      
+      // 高亮对应的选项
+      document.querySelectorAll('.rate-option').forEach(option => {
+        option.classList.remove('highlighted');
+      });
+      this.closest('.rate-option').classList.add('highlighted');
+    });
+  });
+  
+  // 测验功能
+  const submitQuizBtn = document.getElementById('submitQuiz');
+  const retryQuizBtn = document.getElementById('retryQuiz');
+  const feedbackPlaceholder = document.querySelector('.feedback-placeholder');
+  
+  submitQuizBtn.addEventListener('click', function() {
+    const selectedOption = document.querySelector('input[name="q1"]:checked');
+    
+    if (!selectedOption) {
+      feedbackPlaceholder.innerHTML = '<div class="feedback error">请选择一个答案</div>';
+      return;
+    }
+    
+    const answer = selectedOption.value;
+    const isCorrect = answer === 'b';
+    
+    if (isCorrect) {
+      feedbackPlaceholder.innerHTML = `
+        <div class="feedback success">
+          <strong>正确！</strong>
+          <p>高学习率会导致参数更新步长过大，可能在最优解附近震荡甚至发散，无法收敛。</p>
+        </div>
+      `;
+      submitQuizBtn.style.display = 'none';
+      retryQuizBtn.style.display = 'inline-block';
+      
+      // 禁用所有选项
+      document.querySelectorAll('input[name="q1"]').forEach(input => {
+        input.disabled = true;
+      });
+    } else {
+      feedbackPlaceholder.innerHTML = `
+        <div class="feedback error">
+          <strong>不正确</strong>
+          <p>请再思考一下。学习率过高会导致什么问题？</p>
+        </div>
+      `;
+    }
+  });
+  
+  retryQuizBtn.addEventListener('click', function() {
+    // 重置测验
+    document.querySelectorAll('input[name="q1"]').forEach(input => {
+      input.checked = false;
+      input.disabled = false;
+    });
+    
+    feedbackPlaceholder.innerHTML = '';
+    submitQuizBtn.style.display = 'inline-block';
+    this.style.display = 'none';
+  });
+  
+  // 添加CSS样式
+  const style = document.createElement('style');
+  style.textContent = `
+    .edu-node {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    .node-header {
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+    
+    .node-title {
+      font-size: 28px;
+      color: #2c3e50;
+      margin: 0 0 10px 0;
+    }
+    
+    .node-meta span {
+      margin-right: 20px;
+      color: #7f8c8d;
+      font-size: 14px;
+    }
+    
+    .visualization-section {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+    
+    .canvas-container {
+      position: relative;
+      margin-bottom: 20px;
+    }
+    
+    #gradientCanvas {
+      border: 1px solid #ddd;
+      background: white;
+      display: block;
+      margin: 0 auto;
+    }
+    
+    .legend {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 14px;
+    }
+    
+    .legend-color {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+    }
+    
+    .control-panel {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .control-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .control-group label {
+      font-weight: 500;
+    }
+    
+    .control-group input[type="range"] {
+      width: 150px;
+    }
+    
+    .control-group input[type="number"] {
+      width: 80px;
+      padding: 5px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+    }
+    
+    .button-group {
+      display: flex;
+      gap: 10px;
+    }
+    
+    .btn-primary, .btn-secondary, .btn-tertiary, .btn-nav, .btn-demo {
+      padding: 8px 16px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+      background: #3498db;
+      color: white;
+    }
+    
+    .btn-primary:hover:not(:disabled) {
+      background: #2980b9;
+    }
+    
+    .btn-secondary {
+      background: #95a5a6;
+      color: white;
+    }
+    
+    .btn-secondary:hover:not(:disabled) {
+      background: #7f8c8d;
+    }
+    
+    .btn-tertiary {
+      background: #ecf0f1;
+      color: #2c3e50;
+    }
+    
+    .btn-tertiary:hover {
+      background: #bdc3c7;
+    }
+    
+    .btn-nav {
+      background: #e74c3c;
+      color: white;
+    }
+    
+    .btn-nav:hover:not(:disabled) {
+      background: #c0392b;
+    }
+    
+    .btn-demo {
+      background: #27ae60;
+      color: white;
+    }
+    
+    .btn-demo:hover {
+      background: #229954;
+    }
+    
+    button:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    
+    .steps-section {
+      margin-bottom: 30px;
+    }
+    
+    .step-flow {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+      position: relative;
+    }
+    
+    .step-flow::before {
+      content: '';
+      position: absolute;
+      top: 30px;
+      left: 50px;
+      right: 50px;
+      height: 2px;
+      background: #e0e0e0;
+      z-index: 0;
+    }
+    
+    .step-item {
+      flex: 1;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+    
+    .step-number {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: #ecf0f1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      font-weight: bold;
+      margin: 0 auto 10px;
+      transition: all 0.3s ease;
+    }
+    
+    .step-item.active .step-number {
+      background: #3498db;
+      color: white;
+    }
+    
+    .step-content h3 {
+      margin: 0 0 5px 0;
+      font-size: 16px;
+    }
+    
+    .step-content p {
+      margin: 0;
+      font-size: 14px;
+      color: #7f8c8d;
+    }
+    
+    .step-navigation {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+    }
+    
+    .comparison-section {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+    
+    .rate-comparison {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      margin-top: 20px;
+    }
+    
+    .rate-option {
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      border: 2px solid #e0e0e0;
+      transition: all 0.3s ease;
+    }
+    
+    .rate-option.highlighted {
+      border-color: #3498db;
+      box-shadow: 0 4px 8px rgba(52, 152, 219, 0.2);
+    }
+    
+    .rate-option h3 {
+      margin: 0 0 10px 0;
+      color: #2c3e50;
+    }
+    
+    .rate-option ul {
+      margin: 0 0 15px 0;
+      padding-left: 20px;
+    }
+    
+    .rate-option li {
+      margin-bottom: 5px;
+      font-size: 14px;
+    }
+    
+    .quiz-section {
+      background: #fff3cd;
+      padding: 20px;
+      border-radius: 8px;
+      border: 1px solid #ffeaa7;
+    }
+    
+    .quiz-container {
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .question {
+      font-size: 18px;
+      font-weight: 500;
+      margin-bottom: 20px;
+    }
+    
+    .options {
+      margin-bottom: 20px;
+    }
+    
+    .option-label {
+      display: block;
+      padding: 10px;
+      margin-bottom: 10px;
+      background: white;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+    
+    .option-label:hover {
+      background: #f8f9fa;
+    }
+    
+    .option-label input {
+      margin-right: 10px;
+    }
+    
+    .quiz-actions {
+      text-align: center;
+    }
+    
+    .feedback {
+      padding: 15px;
+      border-radius: 4px;
+      margin-top: 20px;
+    }
+    
+    .feedback.success {
+      background: #d4edda;
+      border: 1px solid #c3e6cb;
+      color: #155724;
+    }
+    
+    .feedback.error {
+      background: #f8d7da;
+      border: 1px solid #f5c6cb;
+      color: #721c24;
+    }
+    
+    @media (max-width: 768px) {
+      .rate-comparison {
+        grid-template-columns: 1fr;
+      }
+      
+      .step-flow {
+        flex-direction: column;
+        gap: 20px;
+      }
+      
+      .step-flow::before {
+        display: none;
+      }
+      
+      .control-panel {
+        flex-direction: column;
+      }
+    }
+  `;
+  document.head.appendChild(style);
+})();
+</script>

@@ -1,0 +1,79 @@
+{
+  "experiment_id": "exp_20260112_191426_test_concept_01",
+  "timestamp": "2026-01-12T19:14:26.996684",
+  "dsl_version": "v2",
+  "agent_version": "v4",
+  "test_node_id": "test_concept_01",
+  "test_node": {
+    "node_id": "test_concept_01",
+    "lesson_id": "test_lesson_001",
+    "node_type": "concept_explain",
+    "title": "回归与分类的本质区别",
+    "knowledge_point": "回归预测连续数值，分类预测离散类别",
+    "knowledge_type": "concept",
+    "learning_goal": "能够根据问题类型判断应该使用回归还是分类",
+    "bloom_level": "understand",
+    "presentation_mode": "positive_negative_examples",
+    "interaction_level": "high",
+    "duration_min": 10,
+    "difficulty_level": "core",
+    "visual_intent": "左右双列对比，中间总结表格，底部练习判断",
+    "theory_tags": [
+      "dual_coding",
+      "compare_contrast"
+    ],
+    "assessment_mode": "inline_check",
+    "assessment_brief": "判断5个场景应该用回归还是分类",
+    "agent_hooks": {
+      "html_agent": true,
+      "markdown_agent": false
+    },
+    "reveal_rule": "输出是数值用回归，输出是类别用分类",
+    "manipulated_vars": [
+      "selected_scenario"
+    ],
+    "observed_vars": [
+      "classification_result",
+      "feedback_message"
+    ],
+    "interaction_type": "classify_and_feedback",
+    "layout_schema": "compare_layout",
+    "requires": [
+      "classify-and-feedback",
+      "inline-check"
+    ],
+    "expected_interactions": 6,
+    "description": "测试概念对比节点的双列布局和分类练习"
+  },
+  "metrics": {
+    "has_edu_node_container": true,
+    "has_node_header": true,
+    "has_main_content": true,
+    "has_script": true,
+    "has_style": true,
+    "has_feedback": true,
+    "button_count": 14,
+    "input_count": 0,
+    "select_count": 1,
+    "textarea_count": 0,
+    "interaction_count": 15,
+    "has_event_listener": true,
+    "has_state_management": false,
+    "has_placeholder": false,
+    "has_forbidden_words": false,
+    "html_length": 22787,
+    "requires_satisfied": 1.0,
+    "requires_details": {
+      "classify-and-feedback": true,
+      "inline-check": true
+    },
+    "js_syntax_valid": true,
+    "generation_time_sec": 108.42652153968811,
+    "structure_score": 25,
+    "interaction_score": 25,
+    "content_score": 20,
+    "contract_score": 20,
+    "overall_score": 90
+  },
+  "html_file": "exp_20260112_191426_test_concept_01.html"
+}

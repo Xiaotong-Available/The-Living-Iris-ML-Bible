@@ -1,0 +1,37 @@
+{
+  "topic": "信息论基础：熵、互信息与KL散度",
+  "topic_context": "信息论是机器学习的数学基础之一，核心概念：\n- 信息量：-log₂p(x)，稀有事件携带更多信息\n- 香农熵：H(X) = -Σ p(x)log p(x)，不确定性的度量\n- 联合熵与条件熵：H(X,Y) = H(X) + H(Y|X)\n- 互信息：I(X;Y) = H(X) - H(X|Y)，两变量共享的信息量\n- KL散度：D_KL(P||Q) = Σ p(x)log(p(x)/q(x))，分布差异度量（非对称）\n- 交叉熵：H(P,Q) = H(P) + D_KL(P||Q)，深度学习损失函数的理论基础\n挑战点：KL散度的非对称性直觉、互信息与相关性的区别、为什么交叉熵是分类任务的自然损失函数",
+  "learner_profile": {
+    "difficulty": "undergraduate",
+    "major": "计算机科学",
+    "math_background": "概率论+微积分+线性代数",
+    "prior_knowledge": ["概率分布", "对数函数", "Python编程", "基础机器学习"],
+    "learning_style": "formula",
+    "grade": "",
+    "score_band": "",
+    "strong_subjects": [],
+    "weak_subjects": [],
+    "interests": [],
+    "research_area": ""
+  },
+  "operator_contexts": {
+    "pattern_extraction": {"data_type": "numerical", "n_instances": 4, "is_comparison": true},
+    "level_elevation": {"learner_level": "intermediate", "has_formula": true},
+    "selective_suppression": {"data_type": "numerical"},
+    "instantiation": {"data_type": "numerical"},
+    "encoding_shift": {"data_type": "numerical"},
+    "coordinate_reframing": {"data_type": "structural"},
+    "perspective_shift": {"data_type": "numerical"},
+    "decomposition": {"data_type": "structural"},
+    "composition": {"data_type": "structural"},
+    "reordering": {"data_type": "numerical"},
+    "parameter_variation": {"data_type": "numerical", "is_comparison": true, "n_instances": 4},
+    "boundary_stressing": {"data_type": "numerical"},
+    "assumption_replacement": {"data_type": "structural"},
+    "constraint_relaxation": {"data_type": "numerical"},
+    "isomorphic_mapping": {"data_type": "textual"},
+    "analogical_transfer": {"data_type": "textual", "is_comparison": false, "learner_level": "intermediate"},
+    "structural_embedding": {"data_type": "structural"}
+  },
+  "output_subdir": "information_theory"
+}

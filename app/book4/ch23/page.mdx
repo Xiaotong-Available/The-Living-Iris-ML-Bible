@@ -1,0 +1,84 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import GramMatrixPlay from '@/components/viz/GramMatrixPlay';
+import FourSubspacesPlay from '@/components/viz/FourSubspacesPlay';
+import FourSubspacesSVD from '@/components/viz/FourSubspacesSVD';
+import WhyDataSpacePlay from '@/components/viz/WhyDataSpacePlay';
+
+<Hero 
+  title="Ch23 数据空间" 
+  subtitle="Data Space · 矩阵的四个基本子空间" 
+/>
+
+<WhyDataSpacePlay />
+
+<Section title="开篇" lead="数据矩阵蕴含丰富的几何结构">
+
+<div className="grid grid-cols-2 md:grid-cols-4 gap-3 my-6">
+  <div className="bg-blue-50 rounded-xl p-3 text-center">
+    <div className="text-xl mb-1">📊</div>
+    <div className="font-bold text-blue-700 text-sm">行空间</div>
+    <div className="text-xs text-slate-500">Row(X) ⊂ ℝᵈ</div>
+  </div>
+  <div className="bg-purple-50 rounded-xl p-3 text-center">
+    <div className="text-xl mb-1">📈</div>
+    <div className="font-bold text-purple-700 text-sm">列空间</div>
+    <div className="text-xs text-slate-500">Col(X) ⊂ ℝⁿ</div>
+  </div>
+  <div className="bg-slate-100 rounded-xl p-3 text-center">
+    <div className="text-xl mb-1">🔇</div>
+    <div className="font-bold text-slate-700 text-sm">零空间</div>
+    <div className="text-xs text-slate-500">Null(X) ⊥ Row</div>
+  </div>
+  <div className="bg-amber-50 rounded-xl p-3 text-center">
+    <div className="text-xl mb-1">🔈</div>
+    <div className="font-bold text-amber-700 text-sm">左零空间</div>
+    <div className="text-xs text-slate-500">Null(Xᵀ) ⊥ Col</div>
+  </div>
+</div>
+
+</Section>
+
+<Section title="23.1 Gram 矩阵" lead="🎯 目标：理解 XᵀX 和 XXᵀ 分别编码特征/样本间的内积关系">
+
+<GramMatrixPlay />
+
+</Section>
+
+<Section title="23.2 四个基本子空间" lead="🎯 目标：理解 Row⊕Null = ℝᵈ，Col⊕Null(Xᵀ) = ℝⁿ 的正交分解">
+
+<FourSubspacesPlay />
+
+</Section>
+
+<Section title="23.3 SVD 与子空间" lead="🎯 目标：理解 SVD 如何同时揭示四个子空间及其基">
+
+<FourSubspacesSVD />
+
+</Section>
+
+<Section title="本章小结" lead="子空间结构是理解数据的关键">
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-slate-50 rounded-xl p-4">
+    <div className="font-bold text-slate-700 mb-2">四个子空间</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• **Row(X)**：行向量张成，dim = r</div>
+      <div>• **Col(X)**：列向量张成，dim = r</div>
+      <div>• **Null(X)**：Xv=0 的解，dim = d-r</div>
+      <div>• **Null(Xᵀ)**：Xᵀu=0 的解，dim = n-r</div>
+    </div>
+  </div>
+  <div className="bg-indigo-50 rounded-xl p-4">
+    <div className="font-bold text-indigo-700 mb-2">正交关系</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• Row(X) ⊥ Null(X) 在 ℝᵈ 中</div>
+      <div>• Col(X) ⊥ Null(Xᵀ) 在 ℝⁿ 中</div>
+      <div>• SVD: U=[Col|Null(Xᵀ)], V=[Row|Null]</div>
+    </div>
+  </div>
+</div>
+
+**📚 下一章**：Ch24 数据分解
+
+</Section>

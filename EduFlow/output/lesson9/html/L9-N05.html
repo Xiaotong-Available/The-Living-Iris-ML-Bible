@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L9-N05</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .edu-node {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .node-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.1); opacity: 0.8; }
+        }
+
+        .node-title {
+            font-size: 2em;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 1;
+            animation: fadeInDown 0.8s ease-out;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-meta {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .node-meta span {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .node-main-content {
+            padding: 40px;
+        }
+
+        /* 概念图样式 */
+        .concept-map-container {
+            position: relative;
+            min-height: 400px;
+            padding: 30px;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .concept-node {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            animation: scaleIn 0.5s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .concept-node:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .concept-node.central {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.2em;
+            text-align: center;
+            margin: 20px auto;
+            max-width: 400px;
+        }
+
+        .concept-node h3, .concept-node h4 {
+            margin-bottom: 10px;
+            color: inherit;
+        }
+
+        .related-concepts, .sub-nodes {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .related-concepts .concept-node, .sub-nodes .concept-node {
+            animation-delay: calc(var(--index, 0) * 0.1s);
+        }
+
+        .sub-nodes {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* 评估部分样式 */
+        .assessment-section {
+            margin-top: 40px;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        .assessment-section h3 {
+            color: #667eea;
+            margin-bottom: 20px;
+            font-size: 1.5em;
+        }
+
+        .inline-question {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .question-options, .inline-options {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .question-options li, .inline-options li {
+            margin: 12px 0;
+            padding: 12px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .question-options li:hover, .inline-options li:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .question-options label, .inline-options label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.1em;
+        }
+
+        .question-options input[type="radio"], .inline-options input[type="radio"] {
+            margin-right: 10px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .inline-options li label {
+            width: 100%;
+        }
+
+        .inline-options li label span {
+            flex: 1;
+        }
+
+        .submit-check-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .submit-check-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+        }
+
+        .submit-check-btn:active {
+            transform: translateY(0);
+        }
+
+        .feedback-placeholder {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            min-height: 50px;
+            transition: all 0.3s ease;
+        }
+
+        .feedback-placeholder.correct {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .feedback-placeholder.incorrect {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* 导航样式 */
+        .node-navigation {
+            padding: 30px;
+            background: #f8f9fa;
+            text-align: center;
+            border-top: 1px solid #dee2e6;
+        }
+
+        .next-node-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-decoration: none;
+            padding: 15px 40px;
+            border-radius: 30px;
+            font-size: 1.1em;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .next-node-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+
+        /* SVG连接线样式 */
+        .connection-lines {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .connection-lines line {
+            stroke: #667eea;
+            stroke-width: 2;
+            stroke-dasharray: 5,5;
+            animation: dash 2s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes dash {
+            to {
+                stroke-dashoffset: -20;
+            }
+        }
+
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .node-main-content {
+                padding: 20px;
+            }
+
+            .concept-map-container {
+                padding: 15px;
+            }
+
+            .related-concepts {
+                grid-template-columns: 1fr;
+            }
+
+            .node-title {
+                font-size: 1.5em;
+            }
+        }
+
+        /* 其他节点类型的样式 */
+        section[data-node-id] {
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .scenario-intro {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .scenario-intro h2 {
+            margin-bottom: 15px;
+        }
+
+        .interactive-placeholder {
+            margin-top: 20px;
+            min-height: 200px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+
+        .meta-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .meta-info p {
+            margin: 0;
+        }
+
+        .duration {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <section class="edu-node" data-node-id="L9-N05" data-knowledge-type="concept">
+  <div class="node-header">
+    <h1 class="node-title">概念：模型评估的度量衡</h1>
+    <div class="node-meta">
+      <span>时长: 5分钟</span>
+      <span>definition_plus_diagram</span>
+      <div class="theory-tags">
+        <span class="tag">Dual Coding Theory</span>
+        <span class="tag">Analogical Reasoning</span>
+      </div>
+    </div>
+  </div>
+  
+  <div class="node-main-content">
+    <!-- 顶部：一句话定义 + 视觉快照 -->
+    <div class="concept-intro">
+      <div class="intro-left">
+        <h2>模型评估技术</h2>
+        <p>模型评估技术是衡量预测模型性能的标准化工具，通过量化预测值与真实值之间的差异，帮助我们判断模型的优劣并指导模型优化。</p>
+      </div>
+      <div class="intro-right">
+        <div class="visual-snapshot">
+          <svg width="200" height="120" viewBox="0 0 200 120">
+            <!-- 坐标轴 -->
+            <line x1="20" y1="100" x2="180" y2="100" stroke="#666" stroke-width="2"/>
+            <line x1="20" y1="20" x2="20" y2="100" stroke="#666" stroke-width="2"/>
+            <!-- 理想线 y=x -->
+            <line x1="20" y1="100" x2="180" y2="20" stroke="#4CAF50" stroke-width="2" stroke-dasharray="5,5"/>
+            <!-- 数据点 -->
+            <circle cx="40" cy="85" r="4" fill="#2196F3"/>
+            <circle cx="60" cy="70" r="4" fill="#2196F3"/>
+            <circle cx="80" cy="55" r="4" fill="#2196F3"/>
+            <circle cx="100" cy="45" r="4" fill="#2196F3"/>
+            <circle cx="120" cy="35" r="4" fill="#2196F3"/>
+            <circle cx="140" cy="25" r="4" fill="#2196F3"/>
+            <circle cx="160" cy="30" r="4" fill="#FF5722"/>
+            <circle cx="170" cy="40" r="4" fill="#FF5722"/>
+            <!-- 残差线 -->
+            <line x1="160" y1="30" x2="160" y2="40" stroke="#FF5722" stroke-width="1" opacity="0.5"/>
+            <line x1="170" y1="40" x2="170" y2="30" stroke="#FF5722" stroke-width="1" opacity="0.5"/>
+            <!-- 标签 -->
+            <text x="100" y="115" text-anchor="middle" font-size="12" fill="#666">真实值</text>
+            <text x="10" y="60" text-anchor="middle" font-size="12" fill="#666" transform="rotate(-90 10 60)">预测值</text>
+          </svg>
+          <p class="caption">残差图：点偏离绿色虚线越远，误差越大</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 主区域：三栏布局 -->
+    <div class="three-column-layout">
+      <!-- 左栏：正式定义 -->
+      <div class="left-column">
+        <div class="formal-definition">
+          <h3>正式定义</h3>
+          <p>模型评估技术是一套数学指标，用于量化回归模型的预测准确性。这些指标基于残差（真实值与预测值的差异）计算，反映了模型在不同维度上的表现。</p>
+          
+          <div class="formula-explanation">
+            <h4>核心公式体系</h4>
+            <div class="formula-item">
+              <strong>残差：</strong> eᵢ = yᵢ - ŷᵢ
+              <p>其中 yᵢ 是真实值，ŷᵢ 是预测值</p>
+            </div>
+            <div class="formula-item">
+              <strong>总平方和：</strong> SST = Σ(yᵢ - ȳ)²
+              <p>数据的总变异程度</p>
+            </div>
+            <div class="formula-item">
+              <strong>残差平方和：</strong> SSR = Σ(yᵢ - ŷᵢ)²
+              <p>模型无法解释的变异</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 中栏：Tabbed Interface - 评估指标详解 -->
+      <div class="middle-column">
+        <div class="tabbed-interface">
+          <div class="tab-headers">
+            <button class="tab-btn active" data-tab="mse">MSE</button>
+            <button class="tab-btn" data-tab="rmse">RMSE</button>
+            <button class="tab-btn" data-tab="mae">MAE</button>
+            <button class="tab-btn" data-tab="r2">R²</button>
+          </div>
+          
+          <div class="tab-content">
+            <!-- MSE Tab -->
+            <div class="tab-pane active" id="mse">
+              <h4>均方误差 (Mean Squared Error)</h4>
+              <div class="formula-display">
+                MSE = (1/n) × Σ(yᵢ - ŷᵢ)²
+              </div>
+              <div class="residual-plot">
+                <svg width="300" height="200" viewBox="0 0 300 200">
+                  <!-- 坐标轴 -->
+                  <line x1="30" y1="170" x2="270" y2="170" stroke="#666" stroke-width="1"/>
+                  <line x1="30" y1="30" x2="30" y2="170" stroke="#666" stroke-width="1"/>
+                  <!-- 数据点和残差 -->
+                  <circle cx="60" cy="140" r="3" fill="#2196F3"/>
+                  <rect x="58" y="140" width="4" height="20" fill="#FF5722" opacity="0.6"/>
+                  <circle cx="100" cy="110" r="3" fill="#2196F3"/>
+                  <rect x="98" y="110" width="4" height="35" fill="#FF5722" opacity="0.6"/>
+                  <circle cx="140" cy="80" r="3" fill="#2196F3"/>
+                  <rect x="138" y="80" width="4" height="50" fill="#FF5722" opacity="0.6"/>
+                  <circle cx="180" cy="60" r="3" fill="#2196F3"/>
+                  <rect x="178" y="60" width="4" height="65" fill="#FF5722" opacity="0.6"/>
+                  <circle cx="220" cy="50" r="3" fill="#2196F3"/>
+                  <rect x="218" y="50" width="4" height="75" fill="#FF5722" opacity="0.6"/>
+                  <!-- 标签 -->
+                  <text x="150" y="190" text-anchor="middle" font-size="11" fill="#666">样本点</text>
+                  <text x="15" y="100" text-anchor="middle" font-size="11" fill="#666" transform="rotate(-90 15 100)">残差²</text>
+                </svg>
+              </div>
+              <p class="interpretation">特点：对大误差敏感（平方放大），单位是原单位的平方</p>
+            </div>
+            
+            <!-- RMSE Tab -->
+            <div class="tab-pane" id="rmse">
+              <h4>均方根误差 (Root Mean Squared Error)</h4>
+              <div class="formula-display">
+                RMSE = √[(1/n) × Σ(yᵢ - ŷᵢ)²]
+              </div>
+              <div class="residual-plot">
+                <svg width="300" height="200" viewBox="0 0 300 200">
+                  <!-- 坐标轴 -->
+                  <line x1="30" y1="170" x2="270" y2="170" stroke="#666" stroke-width="1"/>
+                  <line x1="30" y1="30" x2="30" y2="170" stroke="#666" stroke-width="1"/>
+                  <!-- 数据点和残差（取平方根） -->
+                  <circle cx="60" cy="140" r="3" fill="#2196F3"/>
+                  <rect x="58" y="140" width="4" height="15" fill="#4CAF50" opacity="0.6"/>
+                  <circle cx="100" cy="110" r="3" fill="#2196F3"/>
+                  <rect x="98" y="110" width="4" height="25" fill="#4CAF50" opacity="0.6"/>
+                  <circle cx="140" cy="80" r="3" fill="#2196F3"/>
+                  <rect x="138" y="80" width="4" height="35" fill="#4CAF50" opacity="0.6"/>
+                  <circle cx="180" cy="60" r="3" fill="#2196F3"/>
+                  <rect x="178" y="60" width="4" height="45" fill="#4CAF50" opacity="0.6"/>
+                  <circle cx="220" cy="50" r="3" fill="#2196F3"/>
+                  <rect x="218" y="50" width="4" height="50" fill="#4CAF50" opacity="0.6"/>
+                  <!-- 标签 -->
+                  <text x="150" y="190" text-anchor="middle" font-size="11" fill="#666">样本点</text>
+                  <text x="15" y="100" text-anchor="middle" font-size="11" fill="#666" transform="rotate(-90 15 100)">|残差|</text>
+                </svg>
+              </div>
+              <p class="interpretation">特点：与原数据单位相同，便于解释，仍对大误差敏感</p>
+            </div>
+            
+            <!-- MAE Tab -->
+            <div class="tab-pane" id="mae">
+              <h4>平均绝对误差 (Mean Absolute Error)</h4>
+              <div class="formula-display">
+                MAE = (1/n) × Σ|yᵢ - ŷᵢ|
+              </div>
+              <div class="residual-plot">
+                <svg width="300" height="200" viewBox="0 0 300 200">
+                  <!-- 坐标轴 -->
+                  <line x1="30" y1="170" x2="270" y2="170" stroke="#666" stroke-width="1"/>
+                  <line x1="30" y1="30" x2="30" y2="170" stroke="#666" stroke-width="1"/>
+                  <!-- 数据点和绝对残差 -->
+                  <circle cx="60" cy="140" r="3" fill="#2196F3"/>
+                  <rect x="58" y="140" width="4" height="12" fill="#FF9800" opacity="0.6"/>
+                  <circle cx="100" cy="110" r="3" fill="#2196F3"/>
+                  <rect x="98" y="110" width="4" height="20" fill="#FF9800" opacity="0.6"/>
+                  <circle cx="140" cy="80" r="3" fill="#2196F3"/>
+                  <rect x="138" y="80" width="4" height="28" fill="#FF9800" opacity="0.6"/>
+                  <circle cx="180" cy="60" r="3" fill="#2196F3"/>
+                  <rect x="178" y="60" width="4" height="36" fill="#FF9800" opacity="0.6"/>
+                  <circle cx="220" cy="50" r="3" fill="#2196F3"/>
+                  <rect x="218" y="50" width="4" height="40" fill="#FF9800" opacity="0.6"/>
+                  <!-- 标签 -->
+                  <text x="150" y="190" text-anchor="middle" font-size="11" fill="#666">样本点</text>
+                  <text x="15" y="100" text-anchor="middle" font-size="11" fill="#666" transform="rotate(-90 15 100)">|残差|</text>
+                </svg>
+              </div>
+              <p class="interpretation">特点：对异常值不敏感，直观反映平均误差大小</p>
+            </div>
+            
+            <!-- R² Tab -->
+            <div class="tab-pane" id="r2">
+              <h4>决定系数 (R-squared)</h4>
+              <div class="formula-display">
+                R² = 1 - (SSR/SST) = 1 - [Σ(yᵢ - ŷᵢ)² / Σ(yᵢ - ȳ)²]
+              </div>
+              <div class="r2-visualization">
+                <svg width="300" height="200" viewBox="0 0 300 200">
+                  <!-- 总变异 SST -->
+                  <rect x="30" y="50" width="100" height="100" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+                  <text x="80" y="105" text-anchor="middle" font-size="12" fill="#1976D2">SST</text>
+                  <text x="80" y="120" text-anchor="middle" font-size="10" fill="#666">总变异</text>
+                  
+                  <!-- 残差变异 SSR -->
+                  <rect x="170" y="80" width="60" height="60" fill="#FFEBEE" stroke="#D32F2F" stroke-width="2"/>
+                  <text x="200" y="115" text-anchor="middle" font-size="12" fill="#D32F2F">SSR</text>
+                  <text x="200" y="130" text-anchor="middle" font-size="10" fill="#666">残差</text>
+                  
+                  <!-- 箭头表示关系 -->
+                  <path d="M 130 100 L 170 110" stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>
+                  <text x="150" y="95" text-anchor="middle" font-size="11" fill="#666">R² = 1 - SSR/SST</text>
+                  
+                  <!-- 箭头定义 -->
+                  <defs>
+                    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                      <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+                    </marker>
+                  </defs>
+                </svg>
+              </div>
+              <p class="interpretation">特点：值域[0,1]，表示模型解释的变异比例，0.7表示解释70%变异</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右栏：类比和正反例 -->
+      <div class="right-column">
+        <div class="analogy-section">
+          <h4>生活类比：天气预报</h4>
+          <div class="analogy-content">
+            <p><strong>模型评估就像评价天气预报的准确性：</strong></p>
+            <ul>
+              <li><strong>MSE</strong>：像"温度误差平方和"，对极端错误（预测30°C实际0°C）惩罚严重</li>
+              <li><strong>RMSE</strong>：像"平均温度误差"，单位是度，容易理解</li>
+              <li><strong>MAE</strong>：像"平均绝对温度差"，不管偏高偏低都一样对待</li>
+              <li><strong>R²</strong>：像"预报准确率"，0.8表示预报解释了80%的温度变化</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="examples-section">
+          <h4>正反例对比</h4>
+          <div class="positive-example">
+            <strong>✓ 正例：房价预测</strong>
+            <p>使用RMSE评估，因为房价单位（万元）直观，且大误差（预测差100万）确实应该被重视。</p>
+          </div>
+          <div class="negative-example">
+            <strong>✗ 反例：传感器异常检测</strong>
+            <p>若只用MSE，单个异常传感器会主导评估结果。此时MAE更合适，因为它对异常值不敏感。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 下方：你来解释 & 小测试 -->
+    <div class="practice-section">
+      <div class="explain-section">
+        <h3>你来解释</h3>
+        <p>用你自己的话解释：什么时候应该选择MAE而不是RMSE？</p>
+        <textarea class="reflection-input" placeholder="写下你的思考...（提示：考虑数据中是否存在异常值）" rows="3"></textarea>
+        <button class="submit-reflection-btn">提交解释</button>
+        <div class="feedback-placeholder" aria-live="polite"></div>
+      </div>
+      
+      <div class="assessment-section inline-check">
+        <h3>即时检查</h3>
+        <div class="inline-question">
+          <p>场景：我们正在开发一个股票价格预测模型，特别不希望出现预测偏差极大的异常点。应该选择哪个评估指标？</p>
+          <ul class="question-options">
+            <li>
+              <label>
+                <input type="radio" name="q1" value="mae">
+                <span>MAE（平均绝对误差）</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="radio" name="q1" value="mse">
+                <span>MSE（均方误差）</span>
+              </label>
+            </li>
+            <li>
+              <label>
+                <input type="radio" name="q1" value="r2">
+                <span>R²（决定系数）</span>
+              </label>
+            </li>
+          </ul>
+          <button class="submit-check-btn">提交答案</button>
+          <div class="feedback-placeholder" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function() {
+      // Tab切换功能
+      const tabBtns = document.querySelectorAll('.tab-btn');
+      const tabPanes = document.querySelectorAll('.tab-pane');
+      
+      tabBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+          const targetTab = this.dataset.tab;
+          
+          // 移除所有active类
+          tabBtns.forEach(b => b.classList.remove('active'));
+          tabPanes.forEach(p => p.classList.remove('active'));
+          
+          // 添加active类到当前选中的
+          this.classList.add('active');
+          document.getElementById(targetTab).classList.add('active');
+        });
+      });
+      
+      // 提交解释功能
+      const submitReflectionBtn = document.querySelector('.submit-reflection-btn');
+      const reflectionInput = document.querySelector('.reflection-input');
+      const reflectionFeedback = document.querySelector('.explain-section .feedback-placeholder');
+      
+      if (submitReflectionBtn && reflectionInput && reflectionFeedback) {
+        submitReflectionBtn.addEventListener('click', function() {
+          const answer = reflectionInput.value.trim();
+          if (!answer) {
+            reflectionFeedback.innerHTML = '<div class="feedback-error">请输入你的解释</div>';
+            reflectionFeedback.className = 'feedback-placeholder feedback-error';
+            return;
+          }
+          
+          // 简单的关键词检查
+          const hasKeywords = answer.includes('异常值') || answer.includes('异常') || answer.includes('outlier') || 
+                             answer.includes('敏感') || answer.includes('鲁棒');
+          
+          if (hasKeywords) {
+            reflectionFeedback.innerHTML = '<div class="feedback-success">✓ 很好！你提到了关键点：MAE对异常值不敏感，更适合存在异常值的数据。</div>';
+            reflectionFeedback.className = 'feedback-placeholder feedback-success';
+          } else {
+            reflectionFeedback.innerHTML = '<div class="feedback-warning">⚠ 接近了！再想想：当数据中存在极端异常值时，哪个指标更稳定？</div>';
+            reflectionFeedback.className = 'feedback-placeholder feedback-warning';
+          }
+        });
+      }
+      
+      // 即时检查功能
+      const submitCheckBtn = document.querySelector('.submit-check-btn');
+      const checkFeedback = document.querySelector('.assessment-section .feedback-placeholder');
+      
+      if (submitCheckBtn && checkFeedback) {
+        submitCheckBtn.addEventListener('click', function() {
+          const selectedOption = document.querySelector('input[name="q1"]:checked');
+          
+          if (!selectedOption) {
+            checkFeedback.innerHTML = '<div class="feedback-error">请选择一个答案</div>';
+            checkFeedback.className = 'feedback-placeholder feedback-error';
+            return;
+          }
+          
+          if (selectedOption.value === 'mse') {
+            checkFeedback.innerHTML = '<div class="feedback-success">✓ 正确！MSE通过平方放大了大误差的影响，能更好地识别和惩罚预测偏差极大的异常点。</div>';
+            checkFeedback.className = 'feedback-placeholder feedback-success';
+          } else if (selectedOption.value === 'mae') {
+            checkFeedback.innerHTML = '<div class="feedback-error">✗ 不太对。MAE对异常值不敏感，可能会忽略我们特别关注的极大偏差点。</div>';
+            checkFeedback.className = 'feedback-placeholder feedback-error';
+          } else {
+            checkFeedback.innerHTML = '<div class="feedback-error">✗ 不太对。R²衡量的是模型解释变异的比例，不直接反映单个预测点的偏差大小。</div>';
+            checkFeedback.className = 'feedback-placeholder feedback-error';
+          }
+        });
+      }
+    })();
+  </script>
+</section>
+    
+    <script>
+        // 概念节点交互
+        document.addEventListener('DOMContentLoaded', function() {
+            // 为概念节点添加点击动画
+            const conceptNodes = document.querySelectorAll('.concept-node');
+            conceptNodes.forEach((node, index) => {
+                node.style.setProperty('--index', index);
+                node.addEventListener('click', function() {
+                    this.style.animation = 'none';
+                    setTimeout(() => {
+                        this.style.animation = 'scaleIn 0.3s ease-out';
+                    }, 10);
+                });
+            });
+
+            // 绘制概念图连接线
+            drawConceptConnections();
+
+            // 处理内联评估
+            setupInlineAssessment();
+        });
+
+        function drawConceptConnections() {
+            const container = document.querySelector('.concept-map-container');
+            if (!container) return;
+
+            // 查找或创建SVG容器
+            let svg = container.querySelector('.connection-lines, .connections-placeholder');
+            if (!svg) {
+                svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                svg.setAttribute('class', 'connection-lines');
+                svg.setAttribute('style', 'position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;');
+                container.style.position = 'relative';
+                container.insertBefore(svg, container.firstChild);
+            }
+
+            // 清空现有连接线
+            svg.innerHTML = '';
+
+            const centralNode = container.querySelector('.concept-node.central');
+            const subNodes = container.querySelectorAll('.concept-node:not(.central), .sub-nodes .concept-node, .related-concepts .concept-node');
+
+            if (!centralNode || subNodes.length === 0) return;
+
+            // 等待布局稳定后再绘制
+            setTimeout(() => {
+                const containerRect = container.getBoundingClientRect();
+                const centralRect = centralNode.getBoundingClientRect();
+                const centralX = centralRect.left + centralRect.width / 2 - containerRect.left;
+                const centralY = centralRect.top + centralRect.height / 2 - containerRect.top;
+
+                subNodes.forEach(subNode => {
+                    const subRect = subNode.getBoundingClientRect();
+                    const subX = subRect.left + subRect.width / 2 - containerRect.left;
+                    const subY = subRect.top + subRect.height / 2 - containerRect.top;
+
+                    const line = document.createElementNS('http://www.w3.org/2000/svg', 'line');
+                    line.setAttribute('x1', centralX);
+                    line.setAttribute('y1', centralY);
+                    line.setAttribute('x2', subX);
+                    line.setAttribute('y2', subY);
+                    line.setAttribute('stroke', '#667eea');
+                    line.setAttribute('stroke-width', '2');
+                    line.setAttribute('stroke-dasharray', '5,5');
+                    line.setAttribute('opacity', '0.6');
+                    svg.appendChild(line);
+                });
+            }, 100);
+
+            // 窗口大小改变时重新绘制
+            let resizeTimer;
+            window.addEventListener('resize', function() {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(drawConceptConnections, 250);
+            });
+        }
+
+        function setupInlineAssessment() {
+            // 处理有提交按钮的评估
+            const submitBtn = document.querySelector('.submit-check-btn');
+            if (submitBtn) {
+                submitBtn.addEventListener('click', function() {
+                    const question = this.closest('.inline-question, .assessment-section');
+                    if (!question) return;
+
+                    const selected = question.querySelector('input[type="radio"]:checked');
+                    const feedbackDiv = question.querySelector('.feedback-placeholder, .assessment-feedback-placeholder');
+
+                    if (!selected) {
+                        if (feedbackDiv) {
+                            feedbackDiv.textContent = '请先选择一个答案';
+                            feedbackDiv.className = 'feedback-placeholder incorrect';
+                        }
+                        return;
+                    }
+
+                    // 根据问题内容判断正确答案
+                    const questionText = question.textContent || '';
+                    let correctAnswers = [];
+                    
+                    // 根据问题内容推断正确答案
+                    if (questionText.includes('顶点') || questionText.includes('人') || questionText.includes('城市')) {
+                        correctAnswers = ['b', 'vertex', '顶点'];
+                    } else if (questionText.includes('边') || questionText.includes('航线') || questionText.includes('连接')) {
+                        correctAnswers = ['a', 'edge', '边'];
+                    }
+
+                    const isCorrect = correctAnswers.includes(selected.value);
+
+                    if (feedbackDiv) {
+                        feedbackDiv.textContent = isCorrect 
+                            ? '✓ 回答正确！很好，你理解了核心概念。' 
+                            : '✗ 回答不正确。请再思考一下。';
+                        feedbackDiv.className = `feedback-placeholder ${isCorrect ? 'correct' : 'incorrect'}`;
+                        feedbackDiv.style.animation = 'fadeInUp 0.5s ease-out';
+                    }
+
+                    // 禁用已选择的选项
+                    question.querySelectorAll('input[type="radio"]').forEach(radio => {
+                        radio.disabled = true;
+                    });
+                    this.disabled = true;
+                    this.textContent = '已提交';
+                });
+            }
+
+            // 处理点击选项即反馈的评估（无提交按钮）
+            const assessmentSections = document.querySelectorAll('.assessment-section[data-assessment-mode="inline_check"]');
+            assessmentSections.forEach(section => {
+                const radios = section.querySelectorAll('input[type="radio"]');
+                const feedbackDiv = section.querySelector('.assessment-feedback-placeholder, .feedback-placeholder');
+                
+                if (radios.length > 0 && feedbackDiv && !section.querySelector('.submit-check-btn')) {
+                    radios.forEach(radio => {
+                        radio.addEventListener('change', function() {
+                            // 根据问题内容判断正确答案
+                            const questionText = section.textContent || '';
+                            let correctAnswers = [];
+                            
+                            if (questionText.includes('顶点') || questionText.includes('人')) {
+                                correctAnswers = ['vertex', '顶点'];
+                            } else if (questionText.includes('边') || questionText.includes('连接')) {
+                                correctAnswers = ['edge', '边'];
+                            }
+
+                            const isCorrect = correctAnswers.includes(this.value);
+                            
+                            feedbackDiv.textContent = isCorrect 
+                                ? '✓ 回答正确！很好，你理解了核心概念。' 
+                                : '✗ 回答不正确。请再思考一下。';
+                            feedbackDiv.className = `feedback-placeholder ${isCorrect ? 'correct' : 'incorrect'}`;
+                            feedbackDiv.style.animation = 'fadeInUp 0.5s ease-out';
+                            
+                            // 禁用所有选项
+                            radios.forEach(r => r.disabled = true);
+                        });
+                    });
+                }
+            });
+        }
+
+        // 添加滚动时的视差效果
+        window.addEventListener('scroll', function() {
+            const nodes = document.querySelectorAll('.concept-node');
+            const scrollY = window.scrollY;
+            
+            nodes.forEach((node, index) => {
+                const rect = node.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight && rect.bottom > 0;
+                
+                if (isVisible) {
+                    const offset = (rect.top - window.innerHeight / 2) * 0.1;
+                    node.style.transform = `translateY(${offset}px)`;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

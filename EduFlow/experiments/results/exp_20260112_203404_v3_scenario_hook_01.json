@@ -1,0 +1,68 @@
+{
+  "experiment_id": "exp_20260112_203404_v3_scenario_hook_01",
+  "timestamp": "2026-01-12T20:34:04.415896",
+  "dsl_version": "v3",
+  "agent_version": "v5",
+  "test_node_id": "v3_scenario_hook_01",
+  "test_node": {
+    "node_id": "v3_scenario_hook_01",
+    "lesson_id": "test_lesson_v3",
+    "title": "导入：PageRank算法的核心思想",
+    "constructor": "ScenarioHook",
+    "slots": {
+      "hook_scenario": "想象你是一个搜索引擎的工程师，面对数十亿网页，你需要决定哪些网页应该排在搜索结果的前面。一个朴素的想法是：被更多网页链接的网页应该更重要。但这够吗？",
+      "curiosity_question": "如果网页A被100个垃圾网页链接，网页B被3个权威网站链接，谁应该排在前面？",
+      "target_concept": "PageRank的核心洞察：网页的重要性不仅取决于链接数量，还取决于链接来源的质量。这形成了一个递归定义。"
+    },
+    "optional_slots": {
+      "visual_metaphor": "学术引用网络：被顶刊引用 vs 被水刊引用",
+      "prior_knowledge_link": "回忆我们学过的图论中节点度的概念"
+    },
+    "node_type": "intro",
+    "knowledge_point": "PageRank算法通过迭代更新网页重要性分数",
+    "knowledge_type": "concept",
+    "learning_goal": "理解PageRank的基本直觉",
+    "bloom_level": "understand",
+    "presentation_mode": "story_card",
+    "interaction_level": "medium",
+    "duration_min": 5,
+    "difficulty_level": "intro",
+    "visual_intent": "用生动的场景引入",
+    "theory_tags": [
+      "curiosity_trigger"
+    ],
+    "assessment_mode": "none",
+    "agent_hooks": {
+      "html_agent": true,
+      "markdown_agent": false
+    }
+  },
+  "metrics": {
+    "has_edu_node_container": true,
+    "has_node_header": true,
+    "has_main_content": true,
+    "has_script": true,
+    "has_style": true,
+    "has_feedback": true,
+    "button_count": 7,
+    "input_count": 5,
+    "select_count": 0,
+    "textarea_count": 0,
+    "interaction_count": 12,
+    "has_event_listener": true,
+    "has_state_management": false,
+    "has_placeholder": false,
+    "has_forbidden_words": false,
+    "html_length": 15270,
+    "requires_satisfied": 1.0,
+    "requires_details": {},
+    "js_syntax_valid": true,
+    "generation_time_sec": 107.75510096549988,
+    "structure_score": 25,
+    "interaction_score": 25,
+    "content_score": 20,
+    "contract_score": 20,
+    "overall_score": 90
+  },
+  "html_file": "exp_20260112_203404_v3_scenario_hook_01.html"
+}

@@ -1,0 +1,87 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import MeanCentroidPlay from '@/components/viz/MeanCentroidPlay';
+import VariancePlay from '@/components/viz/VariancePlay';
+import CovariancePlay from '@/components/viz/CovariancePlay';
+import CovMatrixPlay from '@/components/viz/CovMatrixPlay';
+import WhyStatisticsPlay from '@/components/viz/WhyStatisticsPlay';
+
+<Hero 
+  title="Ch22 数据与统计" 
+  subtitle="Statistics · 用数字描述数据的特征" 
+/>
+
+<WhyStatisticsPlay />
+
+<Section title="开篇" lead="统计量是理解数据的第一步">
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+  <div className="bg-amber-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">📍</div>
+    <div className="font-bold text-amber-700">均值 μ</div>
+    <div className="text-sm text-slate-600">数据的"中心"</div>
+  </div>
+  <div className="bg-cyan-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">📊</div>
+    <div className="font-bold text-cyan-700">方差 σ²</div>
+    <div className="text-sm text-slate-600">数据的"离散程度"</div>
+  </div>
+  <div className="bg-emerald-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">🔗</div>
+    <div className="font-bold text-emerald-700">协方差 Cov</div>
+    <div className="text-sm text-slate-600">变量间的"关联"</div>
+  </div>
+</div>
+
+</Section>
+
+<Section title="22.1 均值与中心" lead="🎯 目标：理解均值 μ = E[X] 是数据的质心，几何上是所有点的重心">
+
+<MeanCentroidPlay />
+
+</Section>
+
+<Section title="22.2 方差与标准差" lead="🎯 目标：理解方差 σ² = E[(X-μ)²] 度量数据的离散程度">
+
+<VariancePlay />
+
+</Section>
+
+<Section title="22.3 协方差" lead="🎯 目标：理解 Cov(X,Y) = E[(X-μₓ)(Y-μᵧ)] 度量两变量的联合变化">
+
+<CovariancePlay />
+
+</Section>
+
+<Section title="22.4 协方差矩阵" lead="🎯 目标：理解多变量数据的协方差矩阵 Σ 及其几何意义">
+
+<CovMatrixPlay />
+
+</Section>
+
+<Section title="本章小结" lead="统计量是数据分析的基础">
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-slate-50 rounded-xl p-4">
+    <div className="font-bold text-slate-700 mb-2">核心公式</div>
+    <div className="text-sm text-slate-600 space-y-1 font-mono">
+      <div>μ = E[X] = Σxᵢ/n</div>
+      <div>σ² = E[(X-μ)²]</div>
+      <div>Cov(X,Y) = E[(X-μₓ)(Y-μᵧ)]</div>
+      <div>r = Cov(X,Y)/(σₓσᵧ)</div>
+    </div>
+  </div>
+  <div className="bg-cyan-50 rounded-xl p-4">
+    <div className="font-bold text-cyan-700 mb-2">相关系数解读</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• **r = 1**：完全正相关</div>
+      <div>• **r = -1**：完全负相关</div>
+      <div>• **r = 0**：线性无关</div>
+      <div>• **|r| {'>'} 0.7**：强相关</div>
+    </div>
+  </div>
+</div>
+
+**📚 下一章**：Ch23 数据空间
+
+</Section>

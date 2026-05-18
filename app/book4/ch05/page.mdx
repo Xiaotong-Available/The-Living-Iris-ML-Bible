@@ -1,0 +1,89 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import DotProductPlayground from '@/components/viz/DotProductPlayground';
+import OuterProductPlayground from '@/components/viz/OuterProductPlayground';
+import MatrixVectorTransformPlay from '@/components/viz/MatrixVectorTransformPlay';
+import MatrixMulStepByStep from '@/components/viz/MatrixMulStepByStep';
+import TransformCompositionPlay from '@/components/viz/TransformCompositionPlay';
+import MatrixMulInspector from '@/components/viz/MatrixMulInspector';
+import MatrixProductHeatmap from '@/components/viz/MatrixProductHeatmap';
+import MatrixStatsDemo from '@/components/viz/MatrixStatsDemo';
+import WhyMatrixMulPlay from '@/components/viz/WhyMatrixMulPlay';
+
+<Hero 
+  title="Ch05 矩阵乘法" 
+  subtitle="Matrix Multiplication · 线性代数最重要的运算" 
+/>
+
+<WhyMatrixMulPlay />
+
+<Section title="开篇" lead="矩阵乘法无处不在">
+
+图形变换、神经网络、推荐系统、PageRank——它们的核心都是**矩阵乘法**。
+
+</Section>
+
+<Section title="5.1 向量内积" lead="🎯 目标：理解 xᵀy = ‖x‖‖y‖cos θ，结果是标量">
+
+<DotProductPlayground />
+
+</Section>
+
+<Section title="5.2 向量外积" lead="🎯 目标：理解 xyᵀ 生成秩-1 矩阵">
+
+<OuterProductPlayground />
+
+</Section>
+
+<Section title="5.3 矩阵乘向量" lead="🎯 目标：理解 y = Ax 是线性变换">
+
+<MatrixVectorTransformPlay />
+
+</Section>
+
+<Section title="5.4 矩阵乘矩阵" lead="🎯 目标：理解 Cᵢⱼ = A的第i行 · B的第j列">
+
+<MatrixMulStepByStep />
+
+</Section>
+
+<Section title="🔬 实验：矩阵乘法探索" lead="🎯 目标：自定义矩阵，观察乘法结果">
+
+<MatrixMulInspector />
+
+</Section>
+
+<Section title="🔬 实验：乘积热力图" lead="🎯 目标：可视化数值模式">
+
+<MatrixProductHeatmap />
+
+</Section>
+
+<Section title="5.5 变换的复合" lead="🎯 目标：理解 AB 表示先 B 后 A（从右往左读）">
+
+<TransformCompositionPlay />
+
+</Section>
+
+<Section title="5.6 矩阵与统计" lead="🎯 目标：用矩阵语言表达求和、均值、方差">
+
+<MatrixStatsDemo />
+
+</Section>
+
+<Section title="本章小结" lead="矩阵乘法速查">
+
+**乘法形态**：
+- 内积 xᵀy → 标量（相似度）
+- 外积 xyᵀ → 秩-1 矩阵
+- Ax → 线性变换
+- AB → 变换复合
+
+**核心规则**：
+- 形状兼容：(m×k) × (k×n) = (m×n)
+- AB ≠ BA（不可交换）
+- (AB)x = A(Bx)（从右往左）
+
+**📚 下一章**：Ch06 特殊矩阵
+
+</Section>

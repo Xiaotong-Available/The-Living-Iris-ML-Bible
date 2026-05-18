@@ -1,0 +1,102 @@
+{
+  "experiment_id": "exp_20260112_204303_v3_step_walkthrough_01",
+  "timestamp": "2026-01-12T20:43:03.046474",
+  "dsl_version": "v3",
+  "agent_version": "v4",
+  "test_node_id": "v3_step_walkthrough_01",
+  "test_node": {
+    "node_id": "v3_step_walkthrough_01",
+    "lesson_id": "test_lesson_v3",
+    "title": "梯度下降的迭代步骤",
+    "constructor": "StepWalkthrough",
+    "slots": {
+      "procedure_name": "梯度下降算法",
+      "steps": [
+        {
+          "step_num": 1,
+          "action": "初始化参数θ为随机值",
+          "reason": "需要一个起点开始优化",
+          "result": "θ₀ = 随机值"
+        },
+        {
+          "step_num": 2,
+          "action": "计算当前位置的梯度∇L(θ)",
+          "reason": "梯度指向损失增大最快的方向",
+          "result": "得到梯度向量"
+        },
+        {
+          "step_num": 3,
+          "action": "沿负梯度方向更新参数：θ = θ - α∇L(θ)",
+          "reason": "负梯度方向是损失减小最快的方向",
+          "result": "参数向最优解移动一步"
+        },
+        {
+          "step_num": 4,
+          "action": "检查是否收敛（梯度接近0或达到最大迭代次数）",
+          "reason": "判断是否已到达最优解附近",
+          "result": "若未收敛，回到步骤2"
+        }
+      ],
+      "step_visualizations": [
+        "在损失曲面上标记初始点",
+        "画出当前点的梯度向量",
+        "展示参数点沿负梯度移动",
+        "显示收敛判断结果"
+      ],
+      "common_errors": [
+        "学习率α过大导致震荡不收敛",
+        "学习率α过小导致收敛极慢",
+        "初始点选在鞍点附近难以逃脱"
+      ]
+    },
+    "optional_slots": {
+      "prerequisite_check": "需要理解偏导数和向量的概念"
+    },
+    "node_type": "procedure_demo",
+    "knowledge_point": "梯度下降通过沿负梯度方向更新参数来最小化损失",
+    "knowledge_type": "procedure",
+    "learning_goal": "理解学习率对收敛速度和稳定性的影响",
+    "bloom_level": "apply",
+    "presentation_mode": "step_flow",
+    "interaction_level": "high",
+    "duration_min": 15,
+    "difficulty_level": "core",
+    "visual_intent": "动态展示参数移动",
+    "theory_tags": [
+      "procedural_knowledge"
+    ],
+    "assessment_mode": "quick_quiz",
+    "agent_hooks": {
+      "html_agent": true,
+      "markdown_agent": false
+    }
+  },
+  "metrics": {
+    "has_edu_node_container": true,
+    "has_node_header": true,
+    "has_main_content": true,
+    "has_script": true,
+    "has_style": false,
+    "has_feedback": true,
+    "button_count": 10,
+    "input_count": 6,
+    "select_count": 0,
+    "textarea_count": 0,
+    "interaction_count": 16,
+    "has_event_listener": true,
+    "has_state_management": false,
+    "has_placeholder": false,
+    "has_forbidden_words": false,
+    "html_length": 20142,
+    "requires_satisfied": 1.0,
+    "requires_details": {},
+    "js_syntax_valid": true,
+    "generation_time_sec": 108.1435694694519,
+    "structure_score": 25,
+    "interaction_score": 25,
+    "content_score": 20,
+    "contract_score": 20,
+    "overall_score": 90
+  },
+  "html_file": "exp_20260112_204303_v3_step_walkthrough_01.html"
+}

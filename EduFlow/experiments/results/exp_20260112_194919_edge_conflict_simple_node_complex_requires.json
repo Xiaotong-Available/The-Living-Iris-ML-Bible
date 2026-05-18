@@ -1,0 +1,66 @@
+{
+  "experiment_id": "exp_20260112_194919_edge_conflict_simple_node_complex_requires",
+  "timestamp": "2026-01-12T19:49:19.619664",
+  "dsl_version": "v2",
+  "agent_version": "v4",
+  "test_node_id": "edge_conflict_simple_node_complex_requires",
+  "test_node": {
+    "node_id": "edge_conflict",
+    "lesson_id": "test_lesson_edge",
+    "node_type": "intro",
+    "title": "神经网络是什么",
+    "knowledge_point": "神经网络模拟人脑神经元的连接方式",
+    "knowledge_type": "concept",
+    "learning_goal": "建立对神经网络的直觉理解",
+    "bloom_level": "understand",
+    "presentation_mode": "analogy_panel",
+    "interaction_level": "low",
+    "duration_min": 5,
+    "difficulty_level": "intro",
+    "visual_intent": "用类比解释神经网络",
+    "theory_tags": [
+      "analogy"
+    ],
+    "assessment_mode": "none",
+    "agent_hooks": {
+      "html_agent": true,
+      "markdown_agent": false
+    },
+    "requires": [
+      "3d-visualization",
+      "step-player"
+    ],
+    "description": "边界测试：冲突场景，简单intro节点但要求3D和步骤播放"
+  },
+  "metrics": {
+    "has_edu_node_container": true,
+    "has_node_header": true,
+    "has_main_content": true,
+    "has_script": true,
+    "has_style": true,
+    "has_feedback": true,
+    "button_count": 7,
+    "input_count": 3,
+    "select_count": 0,
+    "textarea_count": 0,
+    "interaction_count": 10,
+    "has_event_listener": true,
+    "has_state_management": false,
+    "has_placeholder": false,
+    "has_forbidden_words": false,
+    "html_length": 14015,
+    "requires_satisfied": 0.5,
+    "requires_details": {
+      "3d-visualization": false,
+      "step-player": true
+    },
+    "js_syntax_valid": true,
+    "generation_time_sec": 64.82521915435791,
+    "structure_score": 25,
+    "interaction_score": 25,
+    "content_score": 20,
+    "contract_score": 10,
+    "overall_score": 80
+  },
+  "html_file": "exp_20260112_194919_edge_conflict_simple_node_complex_requires.html"
+}

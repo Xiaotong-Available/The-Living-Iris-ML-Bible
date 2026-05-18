@@ -1,0 +1,490 @@
+{
+  "lesson_id": "Week9",
+  "lesson_title": "多元线性回归_回归模型评估_案例2_客户价值预测模型",
+  "nodes": [
+    {
+      "node_id": "L9-N01",
+      "lesson_id": "Week9",
+      "title": "导入：客户价值预测的商业挑战",
+      "node_type": "intro",
+      "knowledge_point": "[KP05] 案例实战分析",
+      "knowledge_type": "concept",
+      "learning_goal": "掌握 [KP05] 案例实战分析 的核心概念。",
+      "bloom_level": "remember",
+      "duration_min": 5,
+      "prerequisite_nodes": [],
+      "next_nodes": [
+        "L9-N02"
+      ],
+      "presentation_mode": "scenario_task_card",
+      "interaction_level": "low",
+      "assessment_mode": "none",
+      "assessment_brief": "",
+      "visual_intent": "用可视化方式理解 [KP05] 案例实战分析。",
+      "theory_tags": [
+        "Situated Learning",
+        "Problem-Based Learning"
+      ],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "centered-story-card with business-icon",
+      "markdown_style": null,
+      "presentation_guidance": {
+        "knowledge_type": "concept",
+        "presentation_mode": "scenario_task_card",
+        "theoretical_basis": [
+          "图式理论：知识是以'图式'（知识单元）的形式存储在大脑中的。概念图是外部化图式的绝佳工具。",
+          "双重编码理论：人类认知系统存在'语言编码'和'非语言编码'两个独立但关联的系统。当知识点同时以两种形式呈现时，记忆效率比单一文字呈现提升50%以上。",
+          "相关理论标签：Situated Learning, Problem-Based Learning"
+        ],
+        "content_requirements": [],
+        "visual_design_hints": [
+          "视觉意图：用可视化方式理解 [KP05] 案例实战分析。"
+        ],
+        "interaction_suggestions": []
+      }
+    },
+    {
+      "node_id": "L9-N02",
+      "lesson_id": "Week9",
+      "title": "概念：多元线性回归的几何直观",
+      "node_type": "concept_explain",
+      "knowledge_point": "[KP01] 多元线性回归",
+      "knowledge_type": "concept",
+      "learning_goal": "掌握 [KP01] 多元线性回归 的核心概念。",
+      "bloom_level": "understand",
+      "duration_min": 5,
+      "prerequisite_nodes": [
+        "L9-N01"
+      ],
+      "next_nodes": [
+        "L9-N03"
+      ],
+      "presentation_mode": "step_flow",
+      "interaction_level": "medium",
+      "assessment_mode": "inline_check",
+      "assessment_brief": "学生通过拖动滑块调整一个特征的系数，观察拟合平面的倾斜程度变化，理解系数的几何意义。",
+      "visual_intent": "用可视化方式理解 [KP01] 多元线性回归。",
+      "theory_tags": [
+        "Dual Coding Theory",
+        "Cognitive Load Theory"
+      ],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "two-column-layout: text-left | svg-3d-plot-right",
+      "markdown_style": null,
+      "presentation_guidance": {
+        "knowledge_type": "concept",
+        "presentation_mode": "step_flow",
+        "theoretical_basis": [
+          "图式理论：知识是以'图式'（知识单元）的形式存储在大脑中的。概念图是外部化图式的绝佳工具。",
+          "双重编码理论：人类认知系统存在'语言编码'和'非语言编码'两个独立但关联的系统。当知识点同时以两种形式呈现时，记忆效率比单一文字呈现提升50%以上。",
+          "相关理论标签：Dual Coding Theory, Cognitive Load Theory"
+        ],
+        "content_requirements": [],
+        "visual_design_hints": [
+          "视觉意图：用可视化方式理解 [KP01] 多元线性回归。"
+        ],
+        "interaction_suggestions": []
+      }
+    },
+    {
+      "node_id": "L9-N03",
+      "lesson_id": "Week9",
+      "title": "概念：特征选择的方法图谱",
+      "node_type": "concept_explain",
+      "knowledge_point": "[KP02] 特征选择方法",
+      "knowledge_type": "concept",
+      "learning_goal": "掌握 [KP02] 特征选择方法 的核心概念。",
+      "bloom_level": "understand",
+      "duration_min": 5,
+      "prerequisite_nodes": [
+        "L9-N02"
+      ],
+      "next_nodes": [
+        "L9-N04"
+      ],
+      "presentation_mode": "step_flow",
+      "interaction_level": "medium",
+      "assessment_mode": "inline_check",
+      "assessment_brief": "提供一个方法描述（如“递归特征消除”），让学生在概念图中点击对应的方法类别。",
+      "visual_intent": "用可视化方式理解 [KP02] 特征选择方法。",
+      "theory_tags": [
+        "Cognitive Load Theory",
+        "Constructivism"
+      ],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "full-width-svg-concept-map",
+      "markdown_style": null,
+      "presentation_guidance": {
+        "knowledge_type": "concept",
+        "presentation_mode": "step_flow",
+        "theoretical_basis": [
+          "图式理论：知识是以'图式'（知识单元）的形式存储在大脑中的。概念图是外部化图式的绝佳工具。",
+          "双重编码理论：人类认知系统存在'语言编码'和'非语言编码'两个独立但关联的系统。当知识点同时以两种形式呈现时，记忆效率比单一文字呈现提升50%以上。",
+          "相关理论标签：Cognitive Load Theory, Constructivism"
+        ],
+        "content_requirements": [],
+        "visual_design_hints": [
+          "视觉意图：用可视化方式理解 [KP02] 特征选择方法。"
+        ],
+        "interaction_suggestions": []
+      }
+    },
+    {
+      "node_id": "L9-N04",
+      "lesson_id": "Week9",
+      "title": "案例：客户数据特征初筛",
+      "node_type": "example_walkthrough",
+      "knowledge_point": "[KP02] 特征选择方法",
+      "knowledge_type": "procedure",
+      "learning_goal": "掌握 [KP02] 特征选择方法 的核心概念。",
+      "bloom_level": "apply",
+      "duration_min": 5,
+      "prerequisite_nodes": [
+        "L9-N03"
+      ],
+      "next_nodes": [
+        "L9-N05"
+      ],
+      "presentation_mode": "scenario_task_card",
+      "interaction_level": "high",
+      "assessment_mode": "quick_quiz",
+      "assessment_brief": "学生完成拖拽排序后，系统自动计算其排序与标准排序的斯皮尔曼等级相关系数，作为评分依据。",
+      "visual_intent": "用可视化方式理解 [KP02] 特征选择方法。",
+      "theory_tags": [
+        "Experiential Learning",
+        "Behaviorism"
+      ],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "two-column-layout: correlation-heatmap-left | drag-sort-list-right",
+      "markdown_style": null,
+      "presentation_guidance": {
+        "knowledge_type": "procedure",
+        "presentation_mode": "scenario_task_card",
+        "theoretical_basis": [
+          "认知学徒制：专家将内部的思维过程和问题解决策略外显给新手。分步演示和出声思考正是这种'思维外显化'的实践。",
+          "镜像神经元理论：大脑中的镜像神经元在'观察他人动作'时会被激活，如同自己执行该动作。分步演示视频的'动作特写'能激活学生的镜像神经元。",
+          "建构主义理论：学习是通过与环境的互动主动建构的。交互式模拟提供了建构的环境。",
+          "情境认知理论：技能的学习需在'真实或模拟的情境'中进行，交互式模拟创造了'安全的试错环境'。",
+          "相关理论标签：Experiential Learning, Behaviorism"
+        ],
+        "content_requirements": [],
+        "visual_design_hints": [
+          "视觉意图：用可视化方式理解 [KP02] 特征选择方法。"
+        ],
+        "interaction_suggestions": []
+      }
+    },
+    {
+      "node_id": "L9-N05",
+      "lesson_id": "Week9",
+      "title": "概念：模型评估的度量衡",
+      "node_type": "concept_explain",
+      "knowledge_point": "[KP03] 模型评估技术",
+      "knowledge_type": "concept",
+      "learning_goal": "掌握 [KP03] 模型评估技术 的核心概念。",
+      "bloom_level": "understand",
+      "duration_min": 5,
+      "prerequisite_nodes": [
+        "L9-N04"
+      ],
+      "next_nodes": [
+        "L9-N06"
+      ],
+      "presentation_mode": "definition_plus_diagram",
+      "interaction_level": "medium",
+      "assessment_mode": "inline_check",
+      "assessment_brief": "给出一个场景（如“我们特别不希望有预测偏差极大的点”），让学生选择最合适的评估指标。",
+      "visual_intent": "用可视化方式理解 [KP03] 模型评估技术。",
+      "theory_tags": [
+        "Dual Coding Theory",
+        "Analogical Reasoning"
+      ],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "tabbed-interface: each tab for one metric (MSE, RMSE, MAE, R²) with formula and residual-plot",
+      "markdown_style": null,
+      "presentation_guidance": {
+        "knowledge_type": "concept",
+        "presentation_mode": "definition_plus_diagram",
+        "theoretical_basis": [
+          "图式理论：知识是以'图式'（知识单元）的形式存储在大脑中的。概念图是外部化图式的绝佳工具。",
+          "双重编码理论：人类认知系统存在'语言编码'和'非语言编码'两个独立但关联的系统。当知识点同时以两种形式呈现时，记忆效率比单一文字呈现提升50%以上。",
+          "相关理论标签：Dual Coding Theory, Analogical Reasoning"
+        ],
+        "content_requirements": [
+          "上方文字定义区域，下方图示占位区域",
+          "同时呈现语言定义和可视化图表，形成双向联结"
+        ],
+        "visual_design_hints": [
+          "视觉意图：用可视化方式理解 [KP03] 模型评估技术。"
+        ],
+        "interaction_suggestions": []
+      }
+    },
+    {
+      "node_id": "L9-N06",
+      "lesson_id": "Week9",
+      "title": "概念：过拟合与欠拟合的权衡",
+      "node_type": "concept_explain",
+      "knowledge_point": "[KP04] 过拟合和欠拟合",
+      "knowledge_type": "concept",
+      "learning_goal": "掌握 [KP04] 过拟合和欠拟合 的核心概念。",
+      "bloom_level": "understand",
+      "duration_min": 5,
+      "prerequisite_nodes": [
+        "L9-N05"
+      ],
+      "next_nodes": [
+        "L9-N07"
+      ],
+      "presentation_mode": "definition_plus_diagram",
+      "interaction_level": "medium",
+      "assessment_mode": "inline_check",
+      "assessment_brief": "学生将滑块拖动到他们认为“过拟合”最严重的区域，系统进行判断并给出解释。",
+      "visual_intent": "用可视化方式理解 [KP04] 过拟合和欠拟合。",
+      "theory_tags": [
+        "Visual Learning",
+        "Inquiry-Based Learning"
+      ],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "full-width-svg-bias-variance-tradeoff with interactive-slider",
+      "markdown_style": null,
+      "presentation_guidance": {
+        "knowledge_type": "concept",
+        "presentation_mode": "definition_plus_diagram",
+        "theoretical_basis": [
+          "图式理论：知识是以'图式'（知识单元）的形式存储在大脑中的。概念图是外部化图式的绝佳工具。",
+          "双重编码理论：人类认知系统存在'语言编码'和'非语言编码'两个独立但关联的系统。当知识点同时以两种形式呈现时，记忆效率比单一文字呈现提升50%以上。",
+          "相关理论标签：Visual Learning, Inquiry-Based Learning"
+        ],
+        "content_requirements": [
+          "上方文字定义区域，下方图示占位区域",
+          "同时呈现语言定义和可视化图表，形成双向联结"
+        ],
+        "visual_design_hints": [
+          "视觉意图：用可视化方式理解 [KP04] 过拟合和欠拟合。"
+        ],
+        "interaction_suggestions": []
+      }
+    },
+    {
+      "node_id": "L9-N07",
+      "lesson_id": "Week9",
+      "title": "实践：交叉验证的步骤拆解",
+      "node_type": "guided_practice",
+      "knowledge_point": "[KP03] 模型评估技术",
+      "knowledge_type": "procedure",
+      "learning_goal": "掌握 [KP03] 模型评估技术 的核心概念。",
+      "bloom_level": "apply",
+      "duration_min": 5,
+      "prerequisite_nodes": [
+        "L9-N06"
+      ],
+      "next_nodes": [
+        "L9-N08"
+      ],
+      "presentation_mode": "step_flow",
+      "interaction_level": "high",
+      "assessment_mode": "quick_quiz",
+      "assessment_brief": "在流程结束后，提问“在5折交叉验证中，每个模型最终在多少比例的数据上进行了训练？”，学生输入答案。",
+      "visual_intent": "用可视化方式理解 [KP03] 模型评估技术。",
+      "theory_tags": [
+        "Procedural Learning",
+        "Cognitive Apprenticeship"
+      ],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "interactive-step-flow with data-block-animation",
+      "markdown_style": null,
+      "presentation_guidance": {
+        "knowledge_type": "procedure",
+        "presentation_mode": "step_flow",
+        "theoretical_basis": [
+          "认知学徒制：专家将内部的思维过程和问题解决策略外显给新手。分步演示和出声思考正是这种'思维外显化'的实践。",
+          "镜像神经元理论：大脑中的镜像神经元在'观察他人动作'时会被激活，如同自己执行该动作。分步演示视频的'动作特写'能激活学生的镜像神经元。",
+          "建构主义理论：学习是通过与环境的互动主动建构的。交互式模拟提供了建构的环境。",
+          "情境认知理论：技能的学习需在'真实或模拟的情境'中进行，交互式模拟创造了'安全的试错环境'。",
+          "相关理论标签：Procedural Learning, Cognitive Apprenticeship"
+        ],
+        "content_requirements": [
+          "按'操作逻辑'拆分步骤，每步配'动作特写 + 语音解说'",
+          "使用有编号的步骤卡片列表（step 1, step 2, ...）"
+        ],
+        "visual_design_hints": [
+          "视觉意图：用可视化方式理解 [KP03] 模型评估技术。"
+        ],
+        "interaction_suggestions": [
+          "支持'我做，我们做，你做'的渐进式释放模型",
+          "教师最初提供大量支持，随着学生能力提升，逐渐撤去支持"
+        ]
+      }
+    },
+    {
+      "node_id": "L9-N08",
+      "lesson_id": "Week9",
+      "title": "案例：构建并评估最终模型",
+      "node_type": "example_walkthrough",
+      "knowledge_point": "[KP01] 多元线性回归",
+      "knowledge_type": "procedure",
+      "learning_goal": "掌握 [KP01] 多元线性回归 的核心概念。",
+      "bloom_level": "apply",
+      "duration_min": 5,
+      "prerequisite_nodes": [
+        "L9-N07"
+      ],
+      "next_nodes": [
+        "L9-N09"
+      ],
+      "presentation_mode": "case_list",
+      "interaction_level": "medium",
+      "assessment_mode": "inline_check",
+      "assessment_brief": "根据模型摘要表，让学生判断哪个特征对客户价值的正向影响最大，并选择对应的系数。",
+      "visual_intent": "用可视化方式理解 [KP01] 多元线性回归。",
+      "theory_tags": [
+        "Cognitive Apprenticeship",
+        "Worked Example Effect"
+      ],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "code-output-pair with table-highlight",
+      "markdown_style": null,
+      "presentation_guidance": {
+        "knowledge_type": "procedure",
+        "presentation_mode": "case_list",
+        "theoretical_basis": [
+          "认知学徒制：专家将内部的思维过程和问题解决策略外显给新手。分步演示和出声思考正是这种'思维外显化'的实践。",
+          "镜像神经元理论：大脑中的镜像神经元在'观察他人动作'时会被激活，如同自己执行该动作。分步演示视频的'动作特写'能激活学生的镜像神经元。",
+          "建构主义理论：学习是通过与环境的互动主动建构的。交互式模拟提供了建构的环境。",
+          "情境认知理论：技能的学习需在'真实或模拟的情境'中进行，交互式模拟创造了'安全的试错环境'。",
+          "相关理论标签：Cognitive Apprenticeship, Worked Example Effect"
+        ],
+        "content_requirements": [],
+        "visual_design_hints": [
+          "视觉意图：用可视化方式理解 [KP01] 多元线性回归。"
+        ],
+        "interaction_suggestions": []
+      }
+    },
+    {
+      "node_id": "L9-N09",
+      "lesson_id": "Week9",
+      "title": "分析：特征重要性的可视化解读",
+      "node_type": "concept_explain",
+      "knowledge_point": "[KP06] 特征重要性分析",
+      "knowledge_type": "application",
+      "learning_goal": "掌握 [KP06] 特征重要性分析 的核心概念。",
+      "bloom_level": "analyze",
+      "duration_min": 5,
+      "prerequisite_nodes": [
+        "L9-N08"
+      ],
+      "next_nodes": [
+        "L9-N10"
+      ],
+      "presentation_mode": "definition_plus_diagram",
+      "interaction_level": "medium",
+      "assessment_mode": "open_reflection",
+      "assessment_brief": "提出开放性问题：“根据特征重要性图，你认为企业应该采取哪三项具体措施来提升客户价值？请简述理由。”",
+      "visual_intent": "用可视化方式理解 [KP06] 特征重要性分析。",
+      "theory_tags": [
+        "Data-Driven Decision Making",
+        "Critical Thinking"
+      ],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "full-width-svg-bar-chart with tooltips",
+      "markdown_style": null,
+      "presentation_guidance": {
+        "knowledge_type": "application",
+        "presentation_mode": "definition_plus_diagram",
+        "theoretical_basis": [
+          "迁移理论：知识点的迁移效果取决于'学习情境与应用情境的相似性'，以及'对知识点本质规律的理解'。",
+          "问题解决的脑机制：大脑的前额叶-顶叶网络负责问题解决，真实情境任务能激活该网络的'目标导向加工'。",
+          "相关理论标签：Data-Driven Decision Making, Critical Thinking"
+        ],
+        "content_requirements": [],
+        "visual_design_hints": [
+          "视觉意图：用可视化方式理解 [KP06] 特征重要性分析。"
+        ],
+        "interaction_suggestions": []
+      }
+    },
+    {
+      "node_id": "L9-N10",
+      "lesson_id": "Week9",
+      "title": "总结：从模型到决策的闭环",
+      "node_type": "summary",
+      "knowledge_point": "[KP05] 案例实战分析",
+      "knowledge_type": "concept",
+      "learning_goal": "掌握 [KP05] 案例实战分析 的核心概念。",
+      "bloom_level": "evaluate",
+      "duration_min": 5,
+      "prerequisite_nodes": [
+        "L9-N09"
+      ],
+      "next_nodes": [],
+      "presentation_mode": "reflection_prompts",
+      "interaction_level": "medium",
+      "assessment_mode": "open_reflection",
+      "assessment_brief": "学生回答至少两个反思问题，特别是关于模型局限性和应用策略的问题，作为本节课的学习成果检验。",
+      "visual_intent": "用可视化方式理解 [KP05] 案例实战分析。",
+      "theory_tags": [
+        "Reflective Practice",
+        "Metacognition"
+      ],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "reflection-prompts-list with a final-call-to-action",
+      "markdown_style": null,
+      "presentation_guidance": {
+        "knowledge_type": "concept",
+        "presentation_mode": "reflection_prompts",
+        "theoretical_basis": [
+          "图式理论：知识是以'图式'（知识单元）的形式存储在大脑中的。概念图是外部化图式的绝佳工具。",
+          "双重编码理论：人类认知系统存在'语言编码'和'非语言编码'两个独立但关联的系统。当知识点同时以两种形式呈现时，记忆效率比单一文字呈现提升50%以上。",
+          "相关理论标签：Reflective Practice, Metacognition"
+        ],
+        "content_requirements": [],
+        "visual_design_hints": [
+          "视觉意图：用可视化方式理解 [KP05] 案例实战分析。"
+        ],
+        "interaction_suggestions": []
+      }
+    }
+  ]
+}

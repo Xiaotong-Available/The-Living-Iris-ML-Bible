@@ -1,0 +1,286 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import Link from 'next/link';
+
+<Hero title="前言 Preface" subtitle="从加减乘除到机器学习 | 《矩阵力量》导读" />
+
+<Section title="感谢" lead="首先感谢大家的信任">
+  <div className="panel">
+    <p className="panel-desc">
+      作者仅仅是在学习应用数学科学和机器学习算法时，多读了几本数学书，多做了些思考和知识整理而已。知者不言，言者不知。知者不博，博者不知。水平有限，把自己有限所学所思斗胆和大家分享，作者权当无知者无畏。希望大家在 B 站视频下方和 Github 多提意见，让这套书成为作者和读者共同参与创作的优质作品。
+    </p>
+    <p className="panel-desc">
+      特别感谢清华大学出版社的宋大成老师，从选题策划、内容创作、装帧设计，宋老师事无巨细、一路陪伴。每次和宋老师交流，我都能感受到他对优质作品的追求、对知识分享的热情。
+    </p>
+  </div>
+</Section>
+
+<Section title="出来混总是要还的" lead="曾几何时，考试是我们学习数学的唯一动力">
+  <div className="panel">
+    <h3 className="panel-title">数学的"债"</h3>
+    <p className="panel-desc">
+      考试是头悬梁的绳，是锥刺股的锥。我们中的绝大多数人从小到大为各种考试埋头题海，数学哭同嚼蜡，甚至让人恨之入骨。
+    </p>
+    <p className="panel-desc">
+      数学给我们带来了无尽的折磨。我们憎恨数学，恐惧数学，恨不得一走出校门就把数学抛之脑后，老死不相往来。
+    </p>
+    <p className="panel-desc">
+      可悲可笑的是，我们其中很多人可能会在毕业的五年或十年以后，因为工作需要，不得不重新学习微积分、线性代数、概率统计，悔恨当初没有学好数学、走了很多弯路、没能学以致用，从而迁怒于教材和老师。
+    </p>
+    <p className="panel-desc">
+      <strong>这一切不能都怪数学，值得反思的是我们学习数学的方法、目的。</strong>
+    </p>
+  </div>
+</Section>
+
+<Section title="再给自己一个学数学的理由" lead="数学是工具、是谋生手段，而不是目的">
+  <div className="panel">
+    <h3 className="panel-title">为什么要学数学？</h3>
+    <p className="panel-desc">
+      为考试而学数学，是被逼无奈的举动。而为数学而数学，则又太过高尚而遥不可及。
+    </p>
+    <p className="panel-desc">
+      相信对于绝大部分的我们来说，数学是工具、是谋生手段，而不是目的。我们主动学数学，是想用数学工具解决具体问题。
+    </p>
+    <p className="panel-desc">
+      现在，这套书给大家一个"学数学、用数学"的全新动力——<strong>数据科学、机器学习</strong>。
+    </p>
+    <p className="panel-desc">
+      数据科学和机器学习已经深度融合到我们生活的方方面面，而数学正是开启未来大门的钥匙。不是所有人生来都握有一副好牌，但是掌握"数学 + 编程 + 机器学习"绝对是王牌。这次，学习数学不再是为了考试、分数、升学，而是投资时间、自我实现、面向未来。
+    </p>
+    <p className="panel-desc">
+      <strong>未来已来，你来不来？</strong>
+    </p>
+  </div>
+</Section>
+
+<Section title="本套丛书如何帮到你" lead="让大家学数学、用数学，甚至爱上数学">
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="panel">
+      <h3 className="panel-title">🎨 数学 + 艺术</h3>
+      <p className="panel-desc">
+        全彩图解，极致可视化，让数学思想跃然纸上、生动有趣、一看就懂，同时提高大家的数据思维、几何想象力、艺术感
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">🚀 零基础</h3>
+      <p className="panel-desc">
+        从零开始学习 Python 编程，从写第一行代码到搭建数据科学和机器学习应用
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">🕸️ 知识网络</h3>
+      <p className="panel-desc">
+        打破数学板块之间的壁垒，让大家看到数学代数、几何、线性代数、微积分、概率统计等板块之间的联系，编织一张稠密的数学知识网络
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">🎣 动手</h3>
+      <p className="panel-desc">
+        授人以鱼不如授人以渔，和大家一起写代码、用 Streamlit 创作数学动画、交互 App
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">📚 学习生态</h3>
+      <p className="panel-desc">
+        构造自主探究式学习生态环境：微课视频 + 纸质图书 + 电子图书 + 代码文件 + 可视化工具 + 思维导图，提供各种优质学习资源
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">⚡ 理论 + 实践</h3>
+      <p className="panel-desc">
+        从加减乘除到机器学习，丛书内容安排由浅入深、螺旋上升、兼顾理论和实践，在编程中学习数学，学习数学时解决实际问题
+      </p>
+    </div>
+  </div>
+</Section>
+
+<Section title="聊聊数学" lead="锤子是工具，剪刀是工具，数学也是工具">
+  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div className="panel">
+      <h3 className="panel-title">🔧 数学是工具</h3>
+      <p className="panel-desc">
+        锤子是工具，剪刀是工具，数学也是工具。
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">💡 数学是思想</h3>
+      <p className="panel-desc">
+        数学是人类思想的高度抽象的结晶体。在其冷酷的外表之下，数学的内核实际上就是人类朴素的思想。学习数学时，知其然，更要知其所以然。不要死记硬背公式定理，理解背后的数学思想才是关键。如果你能画一幅图，用大白话描述清楚一个公式、一则定理，这就说明你真正理解了它。
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">🗣️ 数学是语言</h3>
+      <p className="panel-desc">
+        就好比世界各地不同种族有自己的语言，数学则是人类共同的语言和逻辑。数学这门语言极其精准、高度抽象、放之四海而皆准。虽然我们中绝大多数人没有被数学女神选中，不能为人类的对数学认知开疆扩土；但是，这丝毫不妨碍我们使用数学这门语言。就好比，我们不会成为语言学家，我们完全可以使用母语和外语交流。
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">🌐 数学是体系</h3>
+      <p className="panel-desc">
+        代数、几何、线性代数、微积分、概率统计、优化方法等等，看似一个个孤岛，实际上都是数学网络的一条条脉络线。建议大家学习时，特别关注不同数学板块之间的联系，见树，更要见林。
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">🏛️ 数学是基石</h3>
+      <p className="panel-desc">
+        拿破仑曾说"数学的日臻完善和这个国强民富息息相关。"数学是科学进步的根基，是经济繁荣的支柱，是保家卫国的武器，是探索星辰大海的航船。
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">🎭 数学是艺术</h3>
+      <p className="panel-desc">
+        数学和音乐、绘画、建筑一样，都是人类艺术体验。通过可视化工具，我们会在看似枯燥的公式、定理、数据背后，发现数学之美。
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">📜 数学是历史</h3>
+      <p className="panel-desc">
+        是人类共同记忆体。"历史是过去，又属于现在，同时在指引未来。"数学是人类的集体学习思考，把人的思维符号化、形式化、进而记录、积累、传承、创新、发展，从甲骨、泥板、石板、竹简、木牍、纸草、羊皮卷、活字印刷、纸质书，到数字媒介，这一过程持续了数千年，至今绵延不息。
+      </p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">✨ 数学的精神</h3>
+      <p className="panel-desc">
+        数学是无穷无尽的<strong>想象力</strong>，是人类的<strong>好奇心</strong>，是自我挑战的<strong>毅力</strong>，是一个接着一个的<strong>问题</strong>，是看似荒诞不经的<strong>猜想</strong>，是一次次胆大包天的<strong>批判性思考</strong>，是敢于站在前人的肩膀之上的<strong>勇气</strong>，是孜孜不倦地延展人类认知边界的<strong>不懈努力</strong>。
+      </p>
+    </div>
+  </div>
+</Section>
+
+<Section title="家园、诗、远方" lead="哲学就是怀着一种乡愁的冲动到处去寻找家园">
+  <div className="panel">
+    <p className="panel-desc">
+      诺瓦利斯曾说："哲学就是怀着一种乡愁的冲动到处去寻找家园。"
+    </p>
+    <p className="panel-desc">
+      在纷繁复杂的尘世，数学纯粹的就像精神的世外桃源。数学是，一束光，一条巷，一团不灭的希望，一股磅礴的力量，一个值得寄托的避风港。
+    </p>
+    <p className="panel-desc">
+      打破陈腐的锁链，把功利心暂放一边。我们一道怀揣一分乡愁、心存些许诗意、踏着艺术维度，投入数学张开的臂膀，驶入绚色彩斑斓、变幻无穷的深邃，感受久违的归属，一睹更美、更好的远方。
+    </p>
+  </div>
+</Section>
+
+<Section title="丛书资源" lead="本系列丛书提供的配套资源">
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="panel">
+      <h3 className="panel-title">📖 纸质图书</h3>
+      <p className="panel-desc">经过出版社五审五校修改的正式出版物</p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">📱 PDF 文件</h3>
+      <p className="panel-desc">方便移动终端学习，内容细节上会和 PDF 文件有出入</p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">🗺️ 思维导图</h3>
+      <p className="panel-desc">每章提供思维导图，纸质书提供全书思维导图海报</p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">🐍 Python 代码</h3>
+      <p className="panel-desc">直接下载运行，或者复制、粘贴到 Jupyter 运行</p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">🎮 Streamlit App</h3>
+      <p className="panel-desc">专门用 Streamlit 开发数学动画和交互 App 的文件</p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">🎬 微课视频</h3>
+      <p className="panel-desc">强调重点、讲解难点、聊聊天，发布在 B 站</p>
+    </div>
+  </div>
+  <div className="panel mt-4">
+    <h3 className="panel-title">🔗 相关链接</h3>
+    <p className="panel-desc">• GitHub 代码仓库：<a href="https://github.com/Visualize-ML" target="_blank" className="text-blue-500 hover:underline">https://github.com/Visualize-ML</a></p>
+    <p className="panel-desc">• B 站视频：<a href="https://space.bilibili.com/513194466" target="_blank" className="text-blue-500 hover:underline">生姜 DrGinger</a></p>
+    <p className="panel-desc">• 意见建议邮箱：jiang.visualize.ml@gmail.com</p>
+  </div>
+</Section>
+
+<Section title="学习步骤" lead="大家可以根据自己的偏好制定学习步骤，本书推荐如下步骤">
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="panel">
+      <h3 className="panel-title">1️⃣ 浏览思维导图</h3>
+      <p className="panel-desc">把握核心脉络，了解章节结构</p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">2️⃣ 下载配套代码</h3>
+      <p className="panel-desc">获取 Python 代码文件，准备实践环境</p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">3️⃣ 观看微课视频</h3>
+      <p className="panel-desc">阅读本章正文内容，结合视频讲解</p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">4️⃣ 动手编程实践</h3>
+      <p className="panel-desc">用 Jupyter 创建笔记，编程实践</p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">5️⃣ 尝试交互 App</h3>
+      <p className="panel-desc">尝试开发数学动画、机器学习 App</p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">6️⃣ 翻阅参考文献</h3>
+      <p className="panel-desc">深入学习，拓展视野</p>
+    </div>
+  </div>
+</Section>
+
+<Section title="全书目录" lead="《矩阵力量》共 25 章，涵盖线性代数核心内容及其在数据科学中的应用">
+  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div className="panel">
+      <h3 className="panel-title">向量基础 (Ch01-03)</h3>
+      <p className="panel-desc"><Link href="/ml/ch01" className="text-blue-500 hover:underline">Ch01 不止向量</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch02" className="text-blue-500 hover:underline">Ch02 向量运算</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch03" className="text-blue-500 hover:underline">Ch03 向量范数</Link></p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">矩阵基础 (Ch04-06)</h3>
+      <p className="panel-desc"><Link href="/ml/ch04" className="text-blue-500 hover:underline">Ch04 矩阵基础</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch05" className="text-blue-500 hover:underline">Ch05 矩阵乘法</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch06" className="text-blue-500 hover:underline">Ch06 分块矩阵</Link></p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">空间与投影 (Ch07-10)</h3>
+      <p className="panel-desc"><Link href="/ml/ch07" className="text-blue-500 hover:underline">Ch07 向量空间</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch08" className="text-blue-500 hover:underline">Ch08 几何变换</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch09" className="text-blue-500 hover:underline">Ch09 正交投影</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch10" className="text-blue-500 hover:underline">Ch10 数据投影</Link></p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">矩阵分解 (Ch11-16)</h3>
+      <p className="panel-desc"><Link href="/ml/ch11" className="text-blue-500 hover:underline">Ch11 矩阵分解(LU)</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch12" className="text-blue-500 hover:underline">Ch12 Cholesky分解</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch13" className="text-blue-500 hover:underline">Ch13 特征值分解</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch14" className="text-blue-500 hover:underline">Ch14 深入特征值分解</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch15" className="text-blue-500 hover:underline">Ch15 奇异值分解</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch16" className="text-blue-500 hover:underline">Ch16 深入奇异值分解</Link></p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">优化与几何 (Ch17-21)</h3>
+      <p className="panel-desc"><Link href="/ml/ch17" className="text-blue-500 hover:underline">Ch17 多元函数微分</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch18" className="text-blue-500 hover:underline">Ch18 拉格朗日乘子法</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch19" className="text-blue-500 hover:underline">Ch19 直线到超平面</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch20" className="text-blue-500 hover:underline">Ch20 再谈圆锥曲线</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch21" className="text-blue-500 hover:underline">Ch21 曲面和正定性</Link></p>
+    </div>
+    <div className="panel">
+      <h3 className="panel-title">数据应用 (Ch22-25)</h3>
+      <p className="panel-desc"><Link href="/ml/ch22" className="text-blue-500 hover:underline">Ch22 数据与统计</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch23" className="text-blue-500 hover:underline">Ch23 数据空间</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch24" className="text-blue-500 hover:underline">Ch24 数据分解</Link></p>
+      <p className="panel-desc"><Link href="/ml/ch25" className="text-blue-500 hover:underline">Ch25 数据应用</Link></p>
+    </div>
+  </div>
+</Section>
+
+<Section title="致谢" lead="To my parents. 谨以此书献给我的母亲父亲">
+  <div className="panel text-center">
+    <p className="panel-desc text-lg italic">
+      "琴弦的低吟浅唱中蕴涵几何；天体的星罗棋布上尽见音律。"
+    </p>
+    <p className="panel-desc text-sm text-gray-500">
+      ——毕达哥拉斯 (Pythagoras) | 古希腊哲学家、数学家和音乐理论家 | 570 ~ 495 BC
+    </p>
+  </div>
+</Section>

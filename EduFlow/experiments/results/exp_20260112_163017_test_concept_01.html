@@ -1,0 +1,62 @@
+
+<section class="edu-node" data-node-id="test_concept_01" data-knowledge-type="concept_explain">
+  <div class="node-header">
+    <h1 class="node-title">回归与分类的本质区别</h1>
+    <div class="node-meta">
+      <span>时长: 10分钟</span>
+      <span>positive_negative_examples</span>
+    </div>
+  </div>
+  <div class="node-main-content">
+    <div class="card">
+      <h3>回归预测连续数值，分类预测离散类别</h3>
+      <p>能够根据问题类型判断应该使用回归还是分类</p>
+    </div>
+
+    <div class="interaction-area">
+      <button class="btn-primary">开始探索</button>
+      <input type="text" placeholder="输入你的答案">
+      <div class="feedback-placeholder" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<script>
+(function() {
+  'use strict';
+  
+  let state = {
+    currentStep: 0,
+    answers: {},
+    isPlaying: false
+  };
+  
+  // 按钮点击
+  document.querySelectorAll('button').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.classList.add('clicked');
+      const feedback = document.querySelector('.feedback-placeholder');
+      if (feedback) {
+        feedback.textContent = '操作成功';
+        feedback.style.display = 'block';
+      }
+    });
+  });
+  
+  // 拖拽处理
+  document.querySelectorAll('.draggable-item').forEach(item => {
+    item.addEventListener('dragstart', (e) => {
+      e.dataTransfer.setData('text/plain', e.target.dataset.id);
+    });
+  });
+  
+  document.querySelectorAll('.drop-zone').forEach(zone => {
+    zone.addEventListener('dragover', (e) => e.preventDefault());
+    zone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      const id = e.dataTransfer.getData('text/plain');
+      console.log('Dropped:', id);
+    });
+  });
+})();
+</script>

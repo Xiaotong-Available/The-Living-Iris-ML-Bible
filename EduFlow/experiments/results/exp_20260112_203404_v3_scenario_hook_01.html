@@ -1,0 +1,580 @@
+<section class="edu-node" data-node-id="pagerank_intro_001" data-knowledge-type="intro">
+  <div class="node-header">
+    <h1 class="node-title">PageRank：从混乱到有序的搜索革命</h1>
+    <div class="node-meta">
+      <span>时长: 5分钟</span>
+      <span>故事卡片</span>
+    </div>
+  </div>
+  
+  <div class="node-main-content">
+    <div data-section-type="story-container">
+      <div class="story-scene" id="storyScene">
+        <div class="scene-content active" data-scene="early-web">
+          <h3>1998年的互联网困境</h3>
+          <p>想象一下1998年的互联网，那时的搜索引擎就像在巨大的图书馆里盲目寻找。你输入"苹果"，可能会得到水果、公司、甚至 Beatles 唱片公司的结果。早期的搜索引擎如 AltaVista 和 Lycos 主要依赖关键词匹配，导致大量垃圾网站和低质量内容排在前面。</p>
+          <p>斯坦福大学的两个博士生 Larry Page 和 Sergey Brin 发现了一个关键洞察：就像学术论文通过引用获得权威性一样，网页之间的链接也蕴含着重要的质量信号。一个被许多重要网页链接的页面，很可能也是重要的。</p>
+        </div>
+        
+        <div class="scene-content" data-scene="breakthrough">
+          <h3>突破性的想法</h3>
+          <p>Page 和 Brin 将这个洞察发展成了 PageRank 算法。核心思想很简单：每个网页都有一个"重要性分数"，这个分数取决于链接到它的其他网页的重要性。就像民主投票，重要的网页投出的"票"权重更大。</p>
+          <p>这个算法让 Google 在众多搜索引擎中脱颖而出。当其他搜索引擎还在数关键词时，Google 已经在理解网页之间的"社会关系"。这就是为什么早期的 Google 搜索结果质量远超竞争对手。</p>
+        </div>
+        
+        <div class="scene-content" data-scene="modern-impact">
+          <h3>深远的影响</h3>
+          <p>PageRank 不仅改变了搜索，还启发了许多其他领域。社交网络中的影响力排名、学术论文的引用分析、甚至 COVID-19 传播模型的构建，都借鉴了类似的思想。</p>
+          <p>今天，虽然 Google 的算法已经变得极其复杂，包含了数百个信号，但 PageRank 的核心思想——通过链接关系评估重要性——仍然是现代搜索引擎的基石。</p>
+        </div>
+      </div>
+      
+      <div class="scene-controls">
+        <button class="scene-btn" data-target="early-web">早期互联网</button>
+        <button class="scene-btn" data-target="breakthrough">突破时刻</button>
+        <button class="scene-btn" data-target="modern-impact">现代影响</button>
+      </div>
+    </div>
+    
+    <div data-section-type="key-points">
+      <h3>关键要点</h3>
+      <ul class="points-list">
+        <li class="point-item" data-point="1">
+          <span class="point-number">1</span>
+          <span class="point-text">网页的重要性由链接到它的其他网页决定</span>
+        </li>
+        <li class="point-item" data-point="2">
+          <span class="point-number">2</span>
+          <span class="point-text">重要网页的链接具有更大的权重</span>
+        </li>
+        <li class="point-item" data-point="3">
+          <span class="point-number">3</span>
+          <span class="point-text">PageRank 通过迭代计算不断更新分数</span>
+        </li>
+      </ul>
+    </div>
+    
+    <div data-section-type="interactive-demo">
+      <h3>互动思考：哪个网页更重要？</h3>
+      <div class="web-network">
+        <div class="network-container">
+          <svg id="networkSvg" viewBox="0 0 400 300">
+            <!-- 网页节点 -->
+            <circle cx="100" cy="100" r="25" fill="#4CAF50" class="web-node" data-node="A"/>
+            <text x="100" y="105" text-anchor="middle" fill="white" font-size="14">A</text>
+            
+            <circle cx="300" cy="100" r="25" fill="#2196F3" class="web-node" data-node="B"/>
+            <text x="300" y="105" text-anchor="middle" fill="white" font-size="14">B</text>
+            
+            <circle cx="200" cy="200" r="25" fill="#FF9800" class="web-node" data-node="C"/>
+            <text x="200" y="205" text-anchor="middle" fill="white" font-size="14">C</text>
+            
+            <circle cx="100" cy="200" r="25" fill="#9C27B0" class="web-node" data-node="D"/>
+            <text x="100" y="205" text-anchor="middle" fill="white" font-size="14">D</text>
+            
+            <circle cx="300" cy="200" r="25" fill="#F44336" class="web-node" data-node="E"/>
+            <text x="300" y="205" text-anchor="middle" fill="white" font-size="14">E</text>
+            
+            <!-- 链接线 -->
+            <path d="M 125 100 L 275 100" stroke="#666" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+            <path d="M 125 100 L 175 200" stroke="#666" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+            <path d="M 275 100 L 225 200" stroke="#666" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+            <path d="M 200 175 L 125 200" stroke="#666" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+            <path d="M 200 175 L 275 200" stroke="#666" stroke-width="2" fill="none" marker-end="url(#arrowhead)"/>
+            
+            <!-- 箭头标记 -->
+            <defs>
+              <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+                <polygon points="0 0, 10 3.5, 0 7" fill="#666"/>
+              </marker>
+            </defs>
+          </svg>
+        </div>
+        
+        <div class="prediction-area">
+          <p>观察上面的网页链接关系，哪个网页可能最重要？</p>
+          <div class="prediction-options">
+            <label class="prediction-label">
+              <input type="radio" name="importance" value="A">
+              <span>网页 A</span>
+            </label>
+            <label class="prediction-label">
+              <input type="radio" name="importance" value="B">
+              <span>网页 B</span>
+            </label>
+            <label class="prediction-label">
+              <input type="radio" name="importance" value="C">
+              <span>网页 C</span>
+            </label>
+            <label class="prediction-label">
+              <input type="radio" name="importance" value="D">
+              <span>网页 D</span>
+            </label>
+            <label class="prediction-label">
+              <input type="radio" name="importance" value="E">
+              <span>网页 E</span>
+            </label>
+          </div>
+          <button id="submitPrediction" class="submit-btn">提交预测</button>
+        </div>
+      </div>
+    </div>
+    
+    <div data-section-type="iteration-demo">
+      <h3>PageRank 迭代演示</h3>
+      <div class="iteration-controls">
+        <button id="playIteration" class="control-btn">▶ 播放</button>
+        <button id="pauseIteration" class="control-btn">⏸ 暂停</button>
+        <button id="resetIteration" class="control-btn">⟲ 重置</button>
+      </div>
+      <div class="iteration-display">
+        <div class="iteration-step">
+          <span>迭代次数: </span>
+          <span id="iterationCount">0</span>
+        </div>
+        <div class="scores-display">
+          <div class="score-item">
+            <span>A:</span>
+            <span id="scoreA">0.20</span>
+          </div>
+          <div class="score-item">
+            <span>B:</span>
+            <span id="scoreB">0.20</span>
+          </div>
+          <div class="score-item">
+            <span>C:</span>
+            <span id="scoreC">0.20</span>
+          </div>
+          <div class="score-item">
+            <span>D:</span>
+            <span id="scoreD">0.20</span>
+          </div>
+          <div class="score-item">
+            <span>E:</span>
+            <span id="scoreE">0.20</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="feedback-placeholder" aria-live="polite"></div>
+  </div>
+</section>
+
+<script>
+(function() {
+  // 场景切换交互
+  const sceneBtns = document.querySelectorAll('.scene-btn');
+  const sceneContents = document.querySelectorAll('.scene-content');
+  
+  sceneBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      const target = this.dataset.target;
+      
+      // 更新按钮状态
+      sceneBtns.forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      
+      // 切换场景内容
+      sceneContents.forEach(content => {
+        content.classList.remove('active');
+        if (content.dataset.scene === target) {
+          content.classList.add('active');
+        }
+      });
+      
+      // 显示反馈
+      showFeedback(`已切换到${this.textContent}场景`, 'info');
+    });
+  });
+  
+  // 预测提交交互
+  const submitBtn = document.getElementById('submitPrediction');
+  const predictionRadios = document.querySelectorAll('input[name="importance"]');
+  
+  submitBtn.addEventListener('click', function() {
+    const selected = document.querySelector('input[name="importance"]:checked');
+    
+    if (!selected) {
+      showFeedback('请先选择一个网页！', 'warning');
+      return;
+    }
+    
+    const value = selected.value;
+    let feedback = '';
+    
+    if (value === 'C') {
+      feedback = '🎉 正确！网页 C 被两个重要网页（A 和 B）链接，同时它又链接到其他网页，这使它成为网络中的关键节点。';
+    } else if (value === 'A' || value === 'B') {
+      feedback = '🤔 网页 A 和 B 确实很重要，它们是起始节点。但在这个网络中，网页 C 可能更关键，因为它汇集了来自 A 和 B 的重要性。';
+    } else {
+      feedback = '💡 网页 D 和 E 只接收一个链接，虽然它们也是网络的一部分，但在这个结构中不是最重要的节点。';
+    }
+    
+    showFeedback(feedback, 'success');
+    this.disabled = true;
+    setTimeout(() => {
+      this.disabled = false;
+    }, 2000);
+  });
+  
+  // PageRank 迭代演示
+  let iterationInterval = null;
+  let iterationCount = 0;
+  const scores = {
+    A: 0.20,
+    B: 0.20,
+    C: 0.20,
+    D: 0.20,
+    E: 0.20
+  };
+  
+  const playBtn = document.getElementById('playIteration');
+  const pauseBtn = document.getElementById('pauseIteration');
+  const resetBtn = document.getElementById('resetIteration');
+  
+  function updateScores() {
+    // 简化的 PageRank 计算
+    const newScores = {
+      A: 0.15, // A 没有入链，只有基础值
+      B: 0.15, // B 没有入链，只有基础值
+      C: scores.A * 0.5 + scores.B * 0.5 + 0.15, // A 和 B 各给 C 一半
+      D: scores.C * 0.5 + 0.15, // C 给 D 一半
+      E: scores.C * 0.5 + 0.15  // C 给 E 一半
+    };
+    
+    // 归一化
+    const total = Object.values(newScores).reduce((a, b) => a + b, 0);
+    Object.keys(newScores).forEach(key => {
+      scores[key] = newScores[key] / total;
+    });
+    
+    // 更新显示
+    document.getElementById('scoreA').textContent = scores.A.toFixed(3);
+    document.getElementById('scoreB').textContent = scores.B.toFixed(3);
+    document.getElementById('scoreC').textContent = scores.C.toFixed(3);
+    document.getElementById('scoreD').textContent = scores.D.toFixed(3);
+    document.getElementById('scoreE').textContent = scores.E.toFixed(3);
+    document.getElementById('iterationCount').textContent = iterationCount;
+  }
+  
+  playBtn.addEventListener('click', function() {
+    if (iterationInterval) return;
+    
+    iterationInterval = setInterval(() => {
+      iterationCount++;
+      updateScores();
+      
+      if (iterationCount >= 10) {
+        clearInterval(iterationInterval);
+        iterationInterval = null;
+        showFeedback('迭代完成！可以看到网页 C 的分数逐渐成为最高。', 'success');
+      }
+    }, 500);
+    
+    showFeedback('开始迭代计算...', 'info');
+  });
+  
+  pauseBtn.addEventListener('click', function() {
+    if (iterationInterval) {
+      clearInterval(iterationInterval);
+      iterationInterval = null;
+      showFeedback('迭代已暂停', 'info');
+    }
+  });
+  
+  resetBtn.addEventListener('click', function() {
+    clearInterval(iterationInterval);
+    iterationInterval = null;
+    iterationCount = 0;
+    
+    // 重置分数
+    Object.keys(scores).forEach(key => {
+      scores[key] = 0.20;
+    });
+    
+    updateScores();
+    showFeedback('已重置到初始状态', 'info');
+  });
+  
+  // 反馈显示函数
+  function showFeedback(message, type) {
+    const feedbackPlaceholder = document.querySelector('.feedback-placeholder');
+    feedbackPlaceholder.textContent = message;
+    feedbackPlaceholder.className = `feedback-placeholder feedback-${type}`;
+    
+    setTimeout(() => {
+      feedbackPlaceholder.textContent = '';
+      feedbackPlaceholder.className = 'feedback-placeholder';
+    }, 3000);
+  }
+  
+  // 初始化第一个场景按钮为激活状态
+  sceneBtns[0].classList.add('active');
+})();
+</script>
+
+<style>
+.edu-node {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.node-header {
+  border-bottom: 2px solid #e0e0e0;
+  padding-bottom: 15px;
+  margin-bottom: 25px;
+}
+
+.node-title {
+  color: #333;
+  font-size: 24px;
+  margin: 0 0 10px 0;
+}
+
+.node-meta {
+  display: flex;
+  gap: 20px;
+  color: #666;
+  font-size: 14px;
+}
+
+.story-scene {
+  margin-bottom: 30px;
+}
+
+.scene-content {
+  display: none;
+  padding: 20px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  line-height: 1.6;
+}
+
+.scene-content.active {
+  display: block;
+  animation: fadeIn 0.3s ease-in;
+}
+
+.scene-controls {
+  display: flex;
+  gap: 10px;
+  margin-top: 15px;
+}
+
+.scene-btn {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  background: white;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.scene-btn:hover {
+  background: #f0f0f0;
+}
+
+.scene-btn.active {
+  background: #2196F3;
+  color: white;
+  border-color: #2196F3;
+}
+
+.points-list {
+  list-style: none;
+  padding: 0;
+  margin: 20px 0;
+}
+
+.point-item {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  margin: 8px 0;
+  background: #fff;
+  border-left: 4px solid #4CAF50;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: transform 0.2s;
+}
+
+.point-item:hover {
+  transform: translateX(5px);
+}
+
+.point-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  background: #4CAF50;
+  color: white;
+  border-radius: 50%;
+  margin-right: 15px;
+  font-weight: bold;
+}
+
+.web-network {
+  margin: 20px 0;
+  padding: 20px;
+  background: #fafafa;
+  border-radius: 8px;
+}
+
+.network-container {
+  margin-bottom: 20px;
+}
+
+.web-node {
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.web-node:hover {
+  stroke-width: 3;
+  stroke: #333;
+}
+
+.prediction-area {
+  text-align: center;
+}
+
+.prediction-options {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 15px 0;
+  flex-wrap: wrap;
+}
+
+.prediction-label {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  background: white;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.prediction-label:hover {
+  border-color: #2196F3;
+}
+
+.prediction-label input[type="radio"] {
+  margin-right: 8px;
+}
+
+.submit-btn {
+  padding: 10px 24px;
+  background: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #45a049;
+}
+
+.submit-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.iteration-controls {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.control-btn {
+  padding: 8px 16px;
+  background: #2196F3;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.control-btn:hover {
+  background: #1976D2;
+}
+
+.iteration-display {
+  padding: 15px;
+  background: #f5f5f5;
+  border-radius: 4px;
+}
+
+.iteration-step {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.scores-display {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+  gap: 10px;
+}
+
+.score-item {
+  padding: 10px;
+  background: white;
+  border-radius: 4px;
+  text-align: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.score-item span:first-child {
+  font-weight: bold;
+  color: #666;
+}
+
+.score-item span:last-child {
+  display: block;
+  font-size: 18px;
+  color: #2196F3;
+  margin-top: 5px;
+}
+
+.feedback-placeholder {
+  min-height: 40px;
+  padding: 10px;
+  margin-top: 20px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.feedback-success {
+  background: #e8f5e9;
+  color: #2e7d32;
+  border-left: 4px solid #4CAF50;
+}
+
+.feedback-warning {
+  background: #fff3e0;
+  color: #f57c00;
+  border-left: 4px solid #FF9800;
+}
+
+.feedback-info {
+  background: #e3f2fd;
+  color: #1565c0;
+  border-left: 4px solid #2196F3;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+</style>

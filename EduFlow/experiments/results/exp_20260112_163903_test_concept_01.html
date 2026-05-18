@@ -1,0 +1,668 @@
+<section class="edu-node" data-node-id="regression_vs_classification" data-knowledge-type="concept_explain">
+  <div class="node-header">
+    <h1 class="node-title">回归预测连续数值，分类预测离散类别</h1>
+    <div class="node-meta">
+      <span>时长: 10分钟</span>
+      <span>正例反例对比</span>
+    </div>
+  </div>
+  
+  <div class="node-main-content">
+    <!-- 概念说明 -->
+    <div class="concept-intro" data-section-type="intro">
+      <p>在机器学习中，<strong>回归</strong>和<strong>分类</strong>是两种基本的监督学习任务。关键区别在于预测目标的类型：回归预测连续的数值，分类预测离散的类别标签。</p>
+    </div>
+
+    <!-- 正例反例对比 -->
+    <div class="examples-comparison" data-section-type="examples">
+      <div class="comparison-container">
+        <!-- 回归正例 -->
+        <div class="example-column positive">
+          <h3>✅ 回归任务正例</h3>
+          <div class="example-list">
+            <div class="example-item" data-example="house-price">
+              <div class="example-header">
+                <span class="example-title">房价预测</span>
+                <button class="expand-btn" onclick="toggleExampleDetail('house-price')">查看详情</button>
+              </div>
+              <div class="example-detail" id="detail-house-price" style="display: none;">
+                <p><strong>目标：</strong>预测房屋的具体价格（如：￥850,000）</p>
+                <p><strong>特征：</strong>面积、位置、房龄、楼层等</p>
+                <p><strong>输出：</strong>连续数值，可以是任意实数</p>
+              </div>
+            </div>
+            
+            <div class="example-item" data-example="temperature">
+              <div class="example-header">
+                <span class="example-title">温度预测</span>
+                <button class="expand-btn" onclick="toggleExampleDetail('temperature')">查看详情</button>
+              </div>
+              <div class="example-detail" id="detail-temperature" style="display: none;">
+                <p><strong>目标：</strong>预测明天的最高温度（如：28.5°C）</p>
+                <p><strong>特征：</strong>历史温度、湿度、风速、季节等</p>
+                <p><strong>输出：</strong>连续数值，可以有小数</p>
+              </div>
+            </div>
+            
+            <div class="example-item" data-example="stock-price">
+              <div class="example-header">
+                <span class="example-title">股票价格预测</span>
+                <button class="expand-btn" onclick="toggleExampleDetail('stock-price')">查看详情</button>
+              </div>
+              <div class="example-detail" id="detail-stock-price" style="display: none;">
+                <p><strong>目标：</strong>预测股票的收盘价（如：￥156.78）</p>
+                <p><strong>特征：</strong>历史价格、交易量、市场指数等</p>
+                <p><strong>输出：</strong>连续数值，精确到分</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 分类正例 -->
+        <div class="example-column positive">
+          <h3>✅ 分类任务正例</h3>
+          <div class="example-list">
+            <div class="example-item" data-example="email-spam">
+              <div class="example-header">
+                <span class="example-title">垃圾邮件识别</span>
+                <button class="expand-btn" onclick="toggleExampleDetail('email-spam')">查看详情</button>
+              </div>
+              <div class="example-detail" id="detail-email-spam" style="display: none;">
+                <p><strong>目标：</strong>判断邮件是否为垃圾邮件（是/否）</p>
+                <p><strong>特征：</strong>发件人、关键词、链接数量等</p>
+                <p><strong>输出：</strong>离散类别，只有两种可能</p>
+              </div>
+            </div>
+            
+            <div class="example-item" data-example="image-classification">
+              <div class="example-header">
+                <span class="example-title">图像分类</span>
+                <button class="expand-btn" onclick="toggleExampleDetail('image-classification')">查看详情</button>
+              </div>
+              <div class="example-detail" id="detail-image-classification" style="display: none;">
+                <p><strong>目标：</strong>识别图片中的物体（猫/狗/鸟/鱼）</p>
+                <p><strong>特征：</strong>像素值、纹理、形状等</p>
+                <p><strong>输出：</strong>离散类别，从预设类别中选择</p>
+              </div>
+            </div>
+            
+            <div class="example-item" data-example="disease-diagnosis">
+              <div class="example-header">
+                <span class="example-title">疾病诊断</span>
+                <button class="expand-btn" onclick="toggleExampleDetail('disease-diagnosis')">查看详情</button>
+              </div>
+              <div class="example-detail" id="detail-disease-diagnosis" style="display: none;">
+                <p><strong>目标：</strong>判断是否患有某种疾病（患病/健康）</p>
+                <p><strong>特征：</strong>症状、化验结果、年龄等</p>
+                <p><strong>输出：</strong>离散类别，二元或多分类</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 反例区域 -->
+      <div class="negative-examples">
+        <h3>❌ 常见错误示例</h3>
+        <div class="negative-list">
+          <div class="negative-item">
+            <strong>错误：</strong>用回归预测邮件类别（输出0.7表示垃圾邮件）
+            <br>
+            <strong>正确：</strong>应该用分类，直接输出"垃圾邮件"或"正常邮件"
+          </div>
+          <div class="negative-item">
+            <strong>错误：</strong>用分类预测房价（输出"高/中/低"三个档次）
+            <br>
+            <strong>正确：</strong>应该用回归，输出具体价格数值
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 总结表格 -->
+    <div class="summary-table" data-section-type="summary">
+      <h3>回归 vs 分类 对比总结</h3>
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>特征</th>
+            <th>回归任务</th>
+            <th>分类任务</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>目标类型</td>
+            <td>连续数值</td>
+            <td>离散类别</td>
+          </tr>
+          <tr>
+            <td>输出示例</td>
+            <td>28.5, ￥850,000, 156.78</td>
+            <td>是/否, 猫/狗/鸟, A/B/C</td>
+          </tr>
+          <tr>
+            <td>常用算法</td>
+            <td>线性回归、决策树回归、SVR</td>
+            <td>逻辑回归、SVM、决策树分类</td>
+          </tr>
+          <tr>
+            <td>评估指标</td>
+            <td>MSE、MAE、R²</td>
+            <td>准确率、精确率、召回率</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 练习判断 -->
+    <div class="practice-section" data-section-type="practice">
+      <h3>📝 场景判断练习</h3>
+      <p>判断以下5个场景应该使用回归还是分类：</p>
+      
+      <div class="practice-questions">
+        <div class="question-item" data-question="1">
+          <p><strong>场景1：</strong>根据学生的学习时长、作业完成情况，预测期末考试的具体分数（0-100分）</p>
+          <div class="answer-options">
+            <label class="option-label">
+              <input type="radio" name="q1" value="regression" onchange="selectAnswer(1, 'regression')">
+              <span>回归</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q1" value="classification" onchange="selectAnswer(1, 'classification')">
+              <span>分类</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question-item" data-question="2">
+          <p><strong>场景2：</strong>根据用户的消费记录、登录频率，预测该用户是否会流失（是/否）</p>
+          <div class="answer-options">
+            <label class="option-label">
+              <input type="radio" name="q2" value="regression" onchange="selectAnswer(2, 'regression')">
+              <span>回归</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q2" value="classification" onchange="selectAnswer(2, 'classification')">
+              <span>分类</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question-item" data-question="3">
+          <p><strong>场景3：</strong>根据历史销售数据、季节因素，预测下个月的销售额（具体金额）</p>
+          <div class="answer-options">
+            <label class="option-label">
+              <input type="radio" name="q3" value="regression" onchange="selectAnswer(3, 'regression')">
+              <span>回归</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q3" value="classification" onchange="selectAnswer(3, 'classification')">
+              <span>分类</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question-item" data-question="4">
+          <p><strong>场景4：</strong>分析评论内容，判断用户情感是正面、中性还是负面</p>
+          <div class="answer-options">
+            <label class="option-label">
+              <input type="radio" name="q4" value="regression" onchange="selectAnswer(4, 'regression')">
+              <span>回归</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q4" value="classification" onchange="selectAnswer(4, 'classification')">
+              <span>分类</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="question-item" data-question="5">
+          <p><strong>场景5：</strong>根据人脸特征，预测一个人的具体年龄（如：25.3岁）</p>
+          <div class="answer-options">
+            <label class="option-label">
+              <input type="radio" name="q5" value="regression" onchange="selectAnswer(5, 'regression')">
+              <span>回归</span>
+            </label>
+            <label class="option-label">
+              <input type="radio" name="q5" value="classification" onchange="selectAnswer(5, 'classification')">
+              <span>分类</span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="practice-controls">
+        <button class="btn-primary" onclick="submitAnswers()">提交答案</button>
+        <button class="btn-secondary" onclick="showHint()">显示提示</button>
+        <button class="btn-secondary" onclick="resetPractice()">重置练习</button>
+      </div>
+
+      <div class="feedback-placeholder" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <script>
+    // 存储用户答案
+    const userAnswers = {};
+    
+    // 正确答案
+    const correctAnswers = {
+      1: 'regression',    // 预测具体分数
+      2: 'classification', // 是否流失
+      3: 'regression',    // 预测销售额
+      4: 'classification', // 情感分类
+      5: 'regression'     // 预测年龄
+    };
+
+    // 切换示例详情
+    function toggleExampleDetail(exampleId) {
+      const detail = document.getElementById(`detail-${exampleId}`);
+      if (detail) {
+        const isVisible = detail.style.display !== 'none';
+        detail.style.display = isVisible ? 'none' : 'block';
+        
+        // 更新按钮文本
+        const button = detail.previousElementSibling.querySelector('.expand-btn');
+        if (button) {
+          button.textContent = isVisible ? '查看详情' : '收起详情';
+        }
+      }
+    }
+
+    // 选择答案
+    function selectAnswer(questionNum, answer) {
+      userAnswers[questionNum] = answer;
+      
+      // 添加视觉反馈
+      const questionItem = document.querySelector(`[data-question="${questionNum}"]`);
+      if (questionItem) {
+        questionItem.classList.add('answered');
+      }
+    }
+
+    // 提交答案
+    function submitAnswers() {
+      const feedback = document.querySelector('.feedback-placeholder');
+      
+      // 检查是否所有题目都已回答
+      if (Object.keys(userAnswers).length < 5) {
+        feedback.innerHTML = '<div class="feedback-warning">请回答所有问题后再提交！</div>';
+        return;
+      }
+
+      // 计算得分
+      let score = 0;
+      const results = [];
+      
+      for (let i = 1; i <= 5; i++) {
+        const isCorrect = userAnswers[i] === correctAnswers[i];
+        if (isCorrect) score++;
+        
+        results.push({
+          question: i,
+          userAnswer: userAnswers[i],
+          correctAnswer: correctAnswers[i],
+          isCorrect: isCorrect
+        });
+      }
+
+      // 生成反馈内容
+      let feedbackHTML = `<div class="feedback-result">
+        <h4>练习结果：${score}/5 正确</h4>
+        <div class="result-details">`;
+      
+      results.forEach(result => {
+        const status = result.isCorrect ? '✅' : '❌';
+        const userText = result.userAnswer === 'regression' ? '回归' : '分类';
+        const correctText = result.correctAnswer === 'regression' ? '回归' : '分类';
+        
+        feedbackHTML += `
+          <div class="result-item ${result.isCorrect ? 'correct' : 'incorrect'}">
+            <span class="status">${status}</span>
+            <span>场景${result.question}：</span>
+            <span>你的答案：${userText}</span>
+            ${!result.isCorrect ? `<span class="correct-answer">正确答案：${correctText}</span>` : ''}
+          </div>`;
+      });
+      
+      feedbackHTML += `</div></div>`;
+      
+      // 添加解析
+      if (score < 5) {
+        feedbackHTML += `
+          <div class="feedback-explanation">
+            <h5>解析：</h5>
+            <ul>
+              <li><strong>场景1和3：</strong>预测具体数值（分数、销售额），属于回归</li>
+              <li><strong>场景2和4：</strong>判断类别（是否流失、情感类型），属于分类</li>
+              <li><strong>场景5：</strong>预测具体年龄数值，属于回归</li>
+            </ul>
+            <p><strong>关键判断标准：</strong>看预测结果是连续数值还是离散类别</p>
+          </div>`;
+      }
+      
+      feedback.innerHTML = feedbackHTML;
+      
+      // 禁用所有选项
+      document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.disabled = true;
+      });
+    }
+
+    // 显示提示
+    function showHint() {
+      const feedback = document.querySelector('.feedback-placeholder');
+      feedback.innerHTML = `
+        <div class="feedback-hint">
+          <h4>💡 提示</h4>
+          <p>判断标准：看预测目标是什么</p>
+          <ul>
+            <li>如果预测<strong>具体数值</strong>（如价格、分数、温度）→ 回归</li>
+            <li>如果预测<strong>类别标签</strong>（如是/否、类型、等级）→ 分类</li>
+          </ul>
+        </div>`;
+    }
+
+    // 重置练习
+    function resetPractice() {
+      // 清空答案
+      for (let key in userAnswers) {
+        delete userAnswers[key];
+      }
+      
+      // 清除选中状态
+      document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.checked = false;
+        input.disabled = false;
+      });
+      
+      // 移除answered类
+      document.querySelectorAll('.question-item').forEach(item => {
+        item.classList.remove('answered');
+      });
+      
+      // 清空反馈
+      document.querySelector('.feedback-placeholder').innerHTML = '';
+    }
+
+    // 初始化
+    document.addEventListener('DOMContentLoaded', function() {
+      // 添加键盘快捷键支持
+      document.addEventListener('keydown', function(e) {
+        if (e.key === 'Enter' && e.ctrlKey) {
+          submitAnswers();
+        } else if (e.key === 'h' && e.ctrlKey) {
+          e.preventDefault();
+          showHint();
+        } else if (e.key === 'r' && e.ctrlKey) {
+          e.preventDefault();
+          resetPractice();
+        }
+      });
+    });
+  </script>
+
+  <style>
+    .edu-node {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .node-header {
+      border-bottom: 2px solid #e0e0e0;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+
+    .node-title {
+      color: #2c3e50;
+      font-size: 28px;
+      margin: 0;
+    }
+
+    .node-meta {
+      margin-top: 10px;
+      color: #7f8c8d;
+    }
+
+    .node-meta span {
+      margin-right: 20px;
+    }
+
+    .concept-intro {
+      background: #f8f9fa;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+
+    .comparison-container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+
+    .example-column {
+      background: white;
+      border: 1px solid #dee2e6;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .example-column h3 {
+      margin-top: 0;
+      color: #495057;
+    }
+
+    .example-item {
+      margin-bottom: 15px;
+      padding: 10px;
+      border: 1px solid #e9ecef;
+      border-radius: 6px;
+    }
+
+    .example-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .example-title {
+      font-weight: 600;
+      color: #343a40;
+    }
+
+    .expand-btn {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .expand-btn:hover {
+      background: #0056b3;
+    }
+
+    .example-detail {
+      margin-top: 10px;
+      padding: 10px;
+      background: #f8f9fa;
+      border-radius: 4px;
+    }
+
+    .negative-examples {
+      background: #fff5f5;
+      border: 1px solid #fed7d7;
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+
+    .negative-item {
+      margin-bottom: 10px;
+      padding: 10px;
+      background: white;
+      border-radius: 4px;
+    }
+
+    .summary-table {
+      margin-bottom: 30px;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      border: 1px solid #dee2e6;
+      padding: 12px;
+      text-align: left;
+    }
+
+    .comparison-table th {
+      background: #f8f9fa;
+      font-weight: 600;
+    }
+
+    .practice-section {
+      background: #f8f9fa;
+      padding: 25px;
+      border-radius: 8px;
+    }
+
+    .question-item {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 6px;
+      border: 1px solid #dee2e6;
+    }
+
+    .question-item.answered {
+      border-color: #28a745;
+      box-shadow: 0 0 0 2px rgba(40, 167, 69, 0.25);
+    }
+
+    .answer-options {
+      margin-top: 10px;
+    }
+
+    .option-label {
+      margin-right: 20px;
+      cursor: pointer;
+    }
+
+    .option-label input {
+      margin-right: 5px;
+    }
+
+    .practice-controls {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-primary:hover {
+      background: #0056b3;
+    }
+
+    .btn-secondary {
+      background: #6c757d;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 14px;
+    }
+
+    .btn-secondary:hover {
+      background: #545b62;
+    }
+
+    .feedback-placeholder {
+      margin-top: 20px;
+    }
+
+    .feedback-warning {
+      background: #fff3cd;
+      border: 1px solid #ffeaa7;
+      color: #856404;
+      padding: 15px;
+      border-radius: 5px;
+    }
+
+    .feedback-result {
+      background: white;
+      border: 1px solid #dee2e6;
+      padding: 20px;
+      border-radius: 5px;
+    }
+
+    .result-item {
+      padding: 8px;
+      margin-bottom: 5px;
+      border-radius: 4px;
+    }
+
+    .result-item.correct {
+      background: #d4edda;
+      color: #155724;
+    }
+
+    .result-item.incorrect {
+      background: #f8d7da;
+      color: #721c24;
+    }
+
+    .correct-answer {
+      margin-left: 10px;
+      font-weight: 600;
+    }
+
+    .feedback-explanation {
+      background: #e7f3ff;
+      border: 1px solid #b3d9ff;
+      padding: 15px;
+      border-radius: 5px;
+      margin-top: 15px;
+    }
+
+    .feedback-hint {
+      background: #d1ecf1;
+      border: 1px solid #bee5eb;
+      padding: 15px;
+      border-radius: 5px;
+    }
+
+    @media (max-width: 768px) {
+      .comparison-container {
+        grid-template-columns: 1fr;
+      }
+      
+      .practice-controls {
+        flex-direction: column;
+      }
+    }
+  </style>
+</section>

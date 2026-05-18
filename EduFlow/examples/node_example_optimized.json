@@ -1,0 +1,179 @@
+{
+  "lesson_id": "L001",
+  "lesson_title": "PageRank 算法入门",
+  "nodes": [
+    {
+      "node_id": "L001-N01",
+      "lesson_id": "L001",
+      "title": "为什么 Google 搜索结果比早期搜索引擎准确？",
+      "node_type": "intro",
+      "knowledge_point": "[KP01] PageRank算法的核心思想",
+      "learning_goal": "理解网页重要性的判定规则：被越多重要网页链接，自己就越重要",
+      "duration_min": 5,
+      "prerequisite_nodes": [],
+      "next_nodes": ["L001-N02"],
+      "reveal_rule": "重要网页 = 被更多重要网页链接的网页",
+      "what_you_see": [
+        "1990年代Yahoo搜索结果（充满SEO作弊内容）",
+        "Google搜索结果（高质量网页在前）",
+        "网页链接关系网络图"
+      ],
+      "what_you_do": {
+        "action": "点击网络图中的不同网页节点",
+        "observe": "观察该网页的PageRank分数如何根据链接数量计算",
+        "explore": "调整链接关系，实时看到排名变化"
+      },
+      "knowledge_type": "concept",
+      "bloom_level": "understand",
+      "presentation_mode": "concept_map",
+      "interaction_level": "medium",
+      "assessment_mode": "inline_check",
+      "assessment_brief": "用户能否识别哪个网页应该排名更高",
+      "visual_intent": "展示早期搜索引擎结果页，突出垃圾信息和权威信息混杂的问题",
+      "theory_tags": ["curiosity_trigger", "cognitive_conflict"],
+      "difficulty_level": "intro",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "hero-section + interactive-network-graph + comparison-cards",
+      "presentation_guidance": {
+        "theoretical_basis": [
+          "认知冲突：先展示混乱的搜索结果，引发困惑",
+          "锚定效应：用熟悉的Google对比，建立参照系"
+        ],
+        "content_requirements": [
+          "requires: svg-network-graph",
+          "至少3个网页节点，展示链接关系",
+          "即时计算并显示PageRank分数"
+        ],
+        "visual_design_hints": [
+          "用颜色深浅表示重要性",
+          "箭头方向表示链接指向",
+          "节点大小与PageRank成正比"
+        ],
+        "interaction_suggestions": [
+          "点击节点高亮其链接关系",
+          "提供添加/删除链接的功能",
+          "实时更新分数变化"
+        ]
+      }
+    },
+    
+    {
+      "node_id": "L001-N02",
+      "lesson_id": "L001",
+      "title": "PageRank 迭代计算的4个步骤",
+      "node_type": "procedure_demo",
+      "knowledge_point": "[KP02] PageRank迭代计算流程",
+      "learning_goal": "能手动计算简单网络的PageRank分数",
+      "duration_min": 8,
+      "prerequisite_nodes": ["L001-N01"],
+      "next_nodes": ["L001-N03"],
+      "reveal_rule": "迭代计算：每轮用上一轮的分数来更新这一轮的分数，直到收敛",
+      "what_you_see": [
+        "4个网页组成的链接网络",
+        "每一步的计算公式和数值变化动画",
+        "分数从初始值逐步收敛到稳定值的过程"
+      ],
+      "what_you_do": {
+        "action": "点击「下一步」按钮，逐步执行计算",
+        "observe": "每个网页的分数如何从初始的0.25逐步收敛到最终值",
+        "explore": "在空白处填写中间计算结果，系统自动检查正确性"
+      },
+      "knowledge_type": "procedure",
+      "bloom_level": "apply",
+      "presentation_mode": "step_flow",
+      "interaction_level": "high",
+      "assessment_mode": "inline_check",
+      "assessment_brief": "用户能否正确填写第2轮迭代的中间结果",
+      "visual_intent": "用步骤播放器展示迭代计算过程，每步显示公式和数值",
+      "theory_tags": ["worked_example", "scaffolding"],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "step-player + network-visualization + calculation-panel + practice-input",
+      "presentation_guidance": {
+        "theoretical_basis": [
+          "认知负荷理论：分步展示，避免信息过载",
+          "脚手架支持：先演示，再让用户尝试"
+        ],
+        "content_requirements": [
+          "requires: step-player + inline-check",
+          "至少展示3轮迭代",
+          "每步显示具体数值和公式"
+        ],
+        "visual_design_hints": [
+          "用动画展示分数从一个节点流向另一个节点",
+          "当前步骤高亮显示",
+          "已完成步骤变灰"
+        ],
+        "interaction_suggestions": [
+          "提供播放/暂停/重置控制",
+          "用户可以填写计算结果，即时验证",
+          "错误时给出提示：'检查A网页的出链数量'"
+        ]
+      }
+    },
+    
+    {
+      "node_id": "L001-N03",
+      "lesson_id": "L001",
+      "title": "练习：计算这个网络的PageRank",
+      "node_type": "guided_practice",
+      "knowledge_point": "[KP02] PageRank迭代计算流程",
+      "learning_goal": "独立完成一个新网络的PageRank计算",
+      "duration_min": 10,
+      "prerequisite_nodes": ["L001-N02"],
+      "next_nodes": ["L001-N04"],
+      "reveal_rule": "分数的传递：每个网页把自己的分数平分给它链接的所有网页",
+      "what_you_see": [
+        "一个新的5节点网络",
+        "空白的计算表格",
+        "实时反馈提示"
+      ],
+      "what_you_do": {
+        "action": "填写每个网页在每轮迭代中的分数",
+        "observe": "系统自动验证每个填写的数值是否正确",
+        "explore": "查看正确答案和详细解析"
+      },
+      "knowledge_type": "application",
+      "bloom_level": "apply",
+      "presentation_mode": "scenario_task_card",
+      "interaction_level": "high",
+      "assessment_mode": "quick_quiz",
+      "assessment_brief": "用户能否正确计算至少2轮迭代的所有节点分数",
+      "visual_intent": "提供一个练习任务，用户需要自己计算并填写答案",
+      "theory_tags": ["scaffolded_practice", "immediate_feedback"],
+      "difficulty_level": "core",
+      "agent_hooks": {
+        "html_agent": true,
+        "markdown_agent": true
+      },
+      "html_layout_hint": "task-card + network-display + input-table + feedback-panel",
+      "presentation_guidance": {
+        "theoretical_basis": [
+          "生成效应：自己计算比看演示效果更好",
+          "即时反馈：错误时立即纠正，避免错误巩固"
+        ],
+        "content_requirements": [
+          "requires: inline-check + step-hints",
+          "提供5个网页的网络",
+          "要求计算至少3轮迭代"
+        ],
+        "visual_design_hints": [
+          "正确的输入显示绿色勾",
+          "错误的输入显示红色叉",
+          "提示按钮：'需要帮助？点击查看公式'"
+        ],
+        "interaction_suggestions": [
+          "提供'检查答案'按钮",
+          "错误时给出具体提示，不直接给答案",
+          "全部正确后显示鼓励信息和进度奖励"
+        ]
+      }
+    }
+  ]
+}

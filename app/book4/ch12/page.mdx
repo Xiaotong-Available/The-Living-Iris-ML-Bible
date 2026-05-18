@@ -1,0 +1,96 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import PositiveDefiniteViz from '@/components/viz/PositiveDefiniteViz';
+import CholeskyDecompPlay from '@/components/viz/CholeskyDecompPlay';
+import CholeskyVsLUPlay from '@/components/viz/CholeskyVsLUPlay';
+import CholeskySolvePlay from '@/components/viz/CholeskySolvePlay';
+import PDMatrixGenerator from '@/components/viz/PDMatrixGenerator';
+import WhyCholeskyPlay from '@/components/viz/WhyCholeskyPlay';
+
+<Hero 
+  title="Ch12 Cholesky 分解" 
+  subtitle="Cholesky Decomposition · 对称正定矩阵的专属分解" 
+/>
+
+<WhyCholeskyPlay />
+
+<Section title="开篇" lead="对称正定矩阵是最友好的矩阵">
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+  <div className="bg-emerald-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">🚀</div>
+    <div className="font-bold text-emerald-700">快一倍</div>
+    <div className="text-sm text-slate-600">只算 L，Lᵀ 直接转置</div>
+  </div>
+  <div className="bg-blue-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">💾</div>
+    <div className="font-bold text-blue-700">省一半存储</div>
+    <div className="text-sm text-slate-600">只存下三角 L</div>
+  </div>
+  <div className="bg-purple-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">🎯</div>
+    <div className="font-bold text-purple-700">数值稳定</div>
+    <div className="text-sm text-slate-600">无需选主元</div>
+  </div>
+</div>
+
+</Section>
+
+<Section title="12.1 正定矩阵" lead="🎯 目标：理解正定的三个等价定义——xᵀAx>0、特征值全正、顺序主子式全正">
+
+<PositiveDefiniteViz />
+
+</Section>
+
+<Section title="12.2 Cholesky 分解" lead="🎯 目标：理解 A = LLᵀ，L 是下三角矩阵，对角线元素为正">
+
+<CholeskyDecompPlay />
+
+</Section>
+
+<Section title="12.3 Cholesky vs LU" lead="🎯 目标：对比两种分解的效率、存储和稳定性">
+
+<CholeskyVsLUPlay />
+
+</Section>
+
+<Section title="12.4 Cholesky 求解" lead="🎯 目标：理解 Ax=b → Ly=b（前代）→ Lᵀx=y（回代）">
+
+<CholeskySolvePlay />
+
+</Section>
+
+<Section title="12.5 正定矩阵生成" lead="🎯 目标：学习三种构造正定矩阵的方法——AᵀA、特征分解、对角占优">
+
+<PDMatrixGenerator />
+
+</Section>
+
+<Section title="本章小结" lead="Cholesky 是处理协方差矩阵的首选">
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-slate-50 rounded-xl p-4">
+    <div className="font-bold text-slate-700 mb-2">正定矩阵判定</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• 对称：A = Aᵀ</div>
+      <div>• xᵀAx {'>'} 0（对所有非零 x）</div>
+      <div>• 特征值全为正</div>
+      <div>• Cholesky 分解存在</div>
+    </div>
+  </div>
+  <div className="bg-emerald-50 rounded-xl p-4">
+    <div className="font-bold text-emerald-700 mb-2">应用场景</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>• 协方差矩阵求逆</div>
+      <div>• 高斯过程回归</div>
+      <div>• 卡尔曼滤波</div>
+      <div>• 多元正态采样</div>
+    </div>
+  </div>
+</div>
+
+**核心公式**：A = LLᵀ（L 是下三角，对角线为正）
+
+**📚 下一章**：Ch13 特征值分解
+
+</Section>

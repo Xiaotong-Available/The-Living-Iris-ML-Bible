@@ -1,0 +1,103 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import LinearComboPlayground from '@/components/viz/LinearComboPlayground';
+import SpanExplorer from '@/components/viz/SpanExplorer';
+import LinearIndependenceTest from '@/components/viz/LinearIndependenceTest';
+import BasisExplorer from '@/components/viz/BasisExplorer';
+import RankExplorer from '@/components/viz/RankExplorer';
+import FourSubspacesViz from '@/components/viz/FourSubspacesViz';
+import WhyVectorSpacePlay from '@/components/viz/WhyVectorSpacePlay';
+
+<Hero 
+  title="Ch07 向量空间" 
+  subtitle="Vector Space · 线性组合能到达哪里？" 
+/>
+
+<WhyVectorSpacePlay />
+
+<Section title="开篇" lead="向量空间回答三个核心问题">
+
+<div className="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+  <div className="bg-purple-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">🎯</div>
+    <div className="font-bold text-purple-700">能到达哪里？</div>
+    <div className="text-sm text-slate-600">Span（张成）</div>
+  </div>
+  <div className="bg-blue-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">📐</div>
+    <div className="font-bold text-blue-700">最少需要几个？</div>
+    <div className="text-sm text-slate-600">基（Basis）</div>
+  </div>
+  <div className="bg-emerald-50 rounded-xl p-4 text-center">
+    <div className="text-2xl mb-2">🔍</div>
+    <div className="font-bold text-emerald-700">有冗余吗？</div>
+    <div className="text-sm text-slate-600">线性无关</div>
+  </div>
+</div>
+
+</Section>
+
+<Section title="7.1 线性组合" lead="🎯 目标：理解 c₁v₁ + c₂v₂ + ... 的几何意义——缩放再相加">
+
+<LinearComboPlayground />
+
+</Section>
+
+<Section title="7.2 张成 (Span)" lead="🎯 目标：理解 Span 是线性组合能到达的所有点，一个向量张成直线，两个不共线向量张成平面">
+
+<SpanExplorer />
+
+</Section>
+
+<Section title="7.3 线性相关与无关" lead="🎯 目标：判断向量组是否有冗余——相关意味着某向量可被其他向量表示">
+
+<LinearIndependenceTest />
+
+</Section>
+
+<Section title="7.4 基与维度" lead="🎯 目标：理解基 = 线性无关 + 张成整个空间，维度 = 基向量个数">
+
+<BasisExplorer />
+
+</Section>
+
+<Section title="7.5 矩阵的秩" lead="🎯 目标：理解秩 = 列空间维度 = 行空间维度 = 最大线性无关组大小">
+
+<RankExplorer />
+
+</Section>
+
+<Section title="7.6 四个基本子空间" lead="🎯 目标：理解矩阵定义的四个子空间及其正交关系">
+
+<FourSubspacesViz />
+
+</Section>
+
+<Section title="本章小结" lead="向量空间是线性代数的舞台">
+
+<div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+  <div className="bg-slate-50 rounded-xl p-4">
+    <div className="font-bold text-slate-700 mb-2">概念链条</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div>线性组合 → <strong>Span</strong>（能到达的所有点）</div>
+      <div>线性无关 → <strong>无冗余</strong>（最少向量数）</div>
+      <div>基 = 无关 + 张成 → <strong>唯一坐标</strong></div>
+      <div>维度 = 基向量个数 → <strong>自由度</strong></div>
+    </div>
+  </div>
+  <div className="bg-indigo-50 rounded-xl p-4">
+    <div className="font-bold text-indigo-700 mb-2">四个子空间</div>
+    <div className="text-sm text-slate-600 space-y-1">
+      <div><strong>列空间 C(A)</strong>：维度 = r</div>
+      <div><strong>行空间 C(Aᵀ)</strong>：维度 = r</div>
+      <div><strong>零空间 N(A)</strong>：维度 = n-r</div>
+      <div><strong>左零空间 N(Aᵀ)</strong>：维度 = m-r</div>
+    </div>
+  </div>
+</div>
+
+**正交关系**：行空间 ⊥ 零空间，列空间 ⊥ 左零空间
+
+**📚 下一章**：Ch08 几何变换
+
+</Section>

@@ -1,0 +1,108 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import VectorBasic2D from '@/components/viz/VectorBasic2D';
+import VectorAdditionDemo from '@/components/viz/VectorAdditionDemo';
+import ScalarMultiplyDemo from '@/components/viz/ScalarMultiplyDemo';
+import VectorArithmetic from '@/components/viz/VectorArithmetic';
+import DotProductExplorer from '@/components/viz/DotProductExplorer';
+import CrossProductDemo from '@/components/viz/CrossProductDemo';
+import VectorAnglePlay from '@/components/viz/VectorAnglePlay';
+import ProjectionPlay from '@/components/viz/ProjectionPlay';
+import UnitVectorPlay from '@/components/viz/UnitVectorPlay';
+import HadamardProductPlay from '@/components/viz/HadamardProductPlay';
+import OuterProductPlay from '@/components/viz/OuterProductPlay';
+import WhyOperationPlay from '@/components/viz/WhyOperationPlay';
+
+<Hero 
+  title="Ch02 向量运算" 
+  subtitle="Vector Calculations · 不同运算解决不同问题" 
+/>
+
+<WhyOperationPlay />
+
+<Section title="开篇" lead="每种运算都有独特的几何意义">
+
+刚才的游戏告诉我们：**加法**用于位移，**内积**用于相似度，**叉积**用于找垂直方向。
+
+本章将系统学习向量的各种运算及其几何意义。
+
+</Section>
+
+<Section title="2.1 向量长度与单位向量" lead="🎯 目标：理解单位向量——保持方向，长度变为 1">
+
+<UnitVectorPlay />
+
+</Section>
+
+<Section title="2.2 向量加减法" lead="🎯 目标：理解平行四边形法则——对角线就是和向量">
+
+<VectorAdditionDemo />
+
+</Section>
+
+<Section title="2.3 标量乘法" lead="🎯 目标：理解向量的缩放和反向">
+
+<ScalarMultiplyDemo vx={2} vy={1} />
+
+</Section>
+
+<Section title="🔬 实验：向量算术" lead="🎯 目标：综合练习加法、减法、标量乘法">
+
+<VectorArithmetic />
+
+</Section>
+
+<Section title="2.4 向量内积" lead="🎯 目标：理解 a·b = ‖a‖‖b‖cos θ，内积=0 意味着正交">
+
+<VectorAnglePlay />
+
+</Section>
+
+<Section title="🔬 实验：内积与夹角" lead="🎯 目标：探索内积、夹角、余弦相似度的关系">
+
+<DotProductExplorer />
+
+</Section>
+
+<Section title="2.5 向量投影" lead="🎯 目标：理解投影——把向量「落」到另一个方向上">
+
+<ProjectionPlay />
+
+</Section>
+
+<Section title="2.6 向量叉积" lead="🎯 目标：理解叉积结果垂直于两个输入向量">
+
+<CrossProductDemo />
+
+</Section>
+
+<Section title="2.7 逐项积 (Hadamard)" lead="🎯 目标：理解对应元素相乘，结果仍是向量">
+
+<HadamardProductPlay />
+
+</Section>
+
+<Section title="2.8 张量积 (外积)" lead="🎯 目标：理解向量展开成矩阵，结果是秩-1 矩阵">
+
+<OuterProductPlay />
+
+</Section>
+
+<Section title="本章小结" lead="向量运算速查表">
+
+**运算类型**：
+- **加法** a + b → 向量（位移）
+- **标量乘** k·a → 向量（缩放）
+- **内积** a·b → 标量（相似度）
+- **投影** proj → 向量（最近点）
+- **叉积** a×b → 向量（垂直方向）
+- **逐项积** a⊙b → 向量（元素相乘）
+- **张量积** a⊗b → 矩阵（展开）
+
+**核心公式**：
+- 内积 = 0 ⇔ 正交
+- 投影误差 ⊥ 投影方向
+
+**📚 下一章**：Ch03 向量范数
+
+</Section>

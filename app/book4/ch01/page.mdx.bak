@@ -1,0 +1,246 @@
+import Hero from '@/components/layout/Hero';
+import Section from '@/components/layout/Section';
+import IrisScatterMatrix from '@/components/viz/IrisScatterMatrix';
+import DataProjection2D from '@/components/viz/DataProjection2D';
+import MatrixTransform2D from '@/components/viz/MatrixTransform2D';
+
+<Hero title="Ch01 不止向量" subtitle="一个有关向量的故事，从鸢尾花数据讲起 | 基于《矩阵力量》" />
+
+<Section title="引言" lead="科学的每一次巨大进步，都源于颠覆性的大胆想象">
+  <div className="panel">
+    <h3 className="panel-title">本章核心思想</h3>
+    <p className="panel-desc">• <strong>有数据的地方，必有矩阵</strong>——数据科学、机器学习算法和模型都是"数据驱动"</p>
+    <p className="panel-desc">• <strong>有矩阵的地方，更有向量</strong>——矩阵可以分割成一系列行向量或列向量</p>
+    <p className="panel-desc">• <strong>有向量的地方，就有几何</strong>——向量有丰富的几何意义：方向、长度、投影</p>
+    <p className="panel-desc">• <strong>有几何的地方，皆有空间</strong>——向量空间是理解线性代数的框架</p>
+    <p className="panel-desc">• <strong>有数据的地方，定有统计</strong>——均值、方差、协方差等统计量刻画数据特性</p>
+  </div>
+</Section>
+
+<Section title="1.1 有数据的地方，必有矩阵" lead="从鸢尾花数据集开始认识矩阵">
+  <div className="panel">
+    <h3 className="panel-title">鸢尾花数据集 (Anderson's Iris Data Set)</h3>
+    <p className="panel-desc">
+      本书使用频率最高的数据是鸢尾花卉数据集，由植物学家<strong>埃德加·安德森</strong> (Edgar Anderson) 在加拿大魁北克的加斯帕半岛上采集。
+    </p>
+    <p className="panel-desc">
+      数据包含 <strong>150 个样本</strong>，分为三个亚属：
+    </p>
+    <p className="panel-desc">• 山鸢尾 (Setosa) - 50 条</p>
+    <p className="panel-desc">• 变色鸢尾 (Versicolor) - 50 条</p>
+    <p className="panel-desc">• 维吉尼亚鸢尾 (Virginica) - 50 条</p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">四个特征</h3>
+    <p className="panel-desc">每朵鸢尾花用 4 个特征进行定量分析：</p>
+    <p className="panel-desc">• <strong>x₁</strong>: 花萼长度 (sepal length)，单位 cm</p>
+    <p className="panel-desc">• <strong>x₂</strong>: 花萼宽度 (sepal width)，单位 cm</p>
+    <p className="panel-desc">• <strong>x₃</strong>: 花瓣长度 (petal length)，单位 cm</p>
+    <p className="panel-desc">• <strong>x₄</strong>: 花瓣宽度 (petal width)，单位 cm</p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">数据矩阵 X</h3>
+    <p className="panel-desc">
+      不考虑分类标签，鸢尾花数据矩阵 X 有 150 行、4 列，记做 <strong>X₁₅₀ₓ₄</strong>。
+    </p>
+    <p className="panel-desc">
+      <strong>从数据角度来看，矩阵就是表格！</strong>
+    </p>
+    <p className="panel-desc">
+      本书用大写、粗体、斜体字母代表矩阵，比如 <em>X</em>、<em>A</em>、<em>Σ</em>、<em>Λ</em>。特别地，本书用 <em>X</em> 代表样本数据矩阵。
+    </p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">图片也是数据矩阵</h3>
+    <p className="panel-desc">
+      大家日常随手拍摄的照片实际上就是数据矩阵。把照片做黑白处理后，它变成了形状为 m × n 的矩阵。
+    </p>
+    <p className="panel-desc">
+      对于大部分机器学习应用，比如识别人脸、判断障碍物等，不需要输入彩色照片，黑白照片的数据矩阵含有的信息就足够用。
+    </p>
+  </div>
+</Section>
+
+<Section title="鸢尾花数据可视化" lead="交互式探索数据分布">
+  <IrisScatterMatrix />
+</Section>
+
+<Section title="1.2 有矩阵的地方，更有向量" lead="矩阵可以分割成一系列行向量或列向量">
+  <div className="panel">
+    <h3 className="panel-title">行向量视角</h3>
+    <p className="panel-desc">
+      矩阵 X 可以视作由一系列<strong>行向量</strong> (row vector) 上下叠加而成。
+    </p>
+    <p className="panel-desc">
+      矩阵 X 的第 i 行可以写成行向量 <strong>x⁽ⁱ⁾</strong>。上标圆括号中的 i 代表序号，对于鸢尾花数据集，i = 1 ~ 150。
+    </p>
+    <p className="panel-desc">
+      举个例子，X 的第 1 行行向量记做 x⁽¹⁾，具体为：
+    </p>
+    <p className="panel-desc">
+      <strong>x⁽¹⁾ = [5.1, 3.5, 1.4, 0.2]</strong>
+    </p>
+    <p className="panel-desc">
+      行向量 x⁽¹⁾ 代表鸢尾花数据集编号为 1 的样本。行向量 x⁽¹⁾ 的四个元素依次代表花萼长度、花萼宽度、花瓣长度和花瓣宽度测量结果。
+    </p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">列向量视角</h3>
+    <p className="panel-desc">
+      矩阵 X 也可以视作一系列<strong>列向量</strong> (column vector) 左右排列而成。
+    </p>
+    <p className="panel-desc">
+      矩阵 X 的第 j 列可以写成列向量 <strong>xⱼ</strong>，下标 j 代表列序号。对于鸢尾花数据集，不考虑分类标签的话，j = 1 ~ 4。
+    </p>
+    <p className="panel-desc">
+      列向量 x₁ 代表鸢尾花 150 个样本数据花萼长度数值。列向量 x₁ 可以视作 150 行、1 列的矩阵，即形状为 150 × 1。
+    </p>
+    <p className="panel-desc">
+      整个数据矩阵 X 可以写成四个列向量，即 <strong>X = [x₁, x₂, x₃, x₄]</strong>。
+    </p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">RGB 颜色向量</h3>
+    <p className="panel-desc">
+      大家熟悉的<strong>三原色光模式</strong> (RGB color mode) 中每种颜色实际上也可以写成列向量。
+    </p>
+    <p className="panel-desc">
+      比如灰色 [0.8, 0.8, 0.8]ᵀ、黄色 [1, 0.8, 0]ᵀ、绿色 [0.6, 0.8, 0.3]ᵀ 等。
+    </p>
+    <p className="panel-desc">
+      不要被向量、矩阵这些名词吓到。矩阵就是一个表格，而这个表格可以划分成若干行、若干列，它们分别叫行向量、列向量。
+    </p>
+  </div>
+</Section>
+
+<Section title="1.3 有向量的地方，就有几何" lead="向量的几何意义">
+  <div className="panel">
+    <h3 className="panel-title">数据云、投影</h3>
+    <p className="panel-desc">
+      取出鸢尾花前两个特征——花萼长度、花萼宽度——对应的数据。把它们以坐标的形式画在平面直角坐标系 (记做 ℝ²) 中，我们便得到平面散点图。
+    </p>
+    <p className="panel-desc">
+      这幅散点图好比样本"数据云"。
+    </p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">正交投影</h3>
+    <p className="panel-desc">
+      <strong>正交</strong> (orthogonality) 是线性代数的概念，是垂直的推广。正交投影很好理解，即原数据点和投影点连线垂直于投影点所在直线或平面。
+    </p>
+    <p className="panel-desc">
+      打个比方，头顶正上方阳光将物体影子投影在地面，而阳光光线垂直于地面。不特别强调的话，本书的投影均指正交投影。
+    </p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">线性组合</h3>
+    <p className="panel-desc">
+      是否可以将数据点投影在一条过原点的斜线上？答案是肯定的。
+    </p>
+    <p className="panel-desc">
+      观察投影点似乎是 x₁ 和 x₂ 的某种组合。也就是说，x₁ 和 x₂ 分别贡献 v₁x₁ 和 v₂x₂，两者合成 v₁x₁ + v₂x₂ 就是投影点坐标。
+    </p>
+    <p className="panel-desc">
+      v₁x₁ + v₂x₂ 也叫<strong>线性组合</strong> (linear combination)。
+    </p>
+  </div>
+</Section>
+
+<Section title="数据投影演示" lead="调节投影方向，观察数据云的投影">
+  <DataProjection2D />
+</Section>
+
+<Section title="1.4 有几何的地方，皆有空间" lead="从线性方程组说起">
+  <div className="panel">
+    <h3 className="panel-title">线性方程组</h3>
+    <p className="panel-desc">
+      从代数视角来看，<strong>矩阵乘法</strong> (matrix multiplication) 代表<strong>线性映射</strong> (linear mapping)。
+    </p>
+    <p className="panel-desc">
+      比如，在 A<sub>m×n</sub>x<sub>n×1</sub> = b<sub>m×1</sub> 中矩阵 A<sub>m×n</sub> 扮演的角色就是完成 x → b 线性映射。列向量 x<sub>n×1</sub> 在 ℝⁿ 中，列向量 b<sub>m×1</sub> 在 ℝᵐ 中。
+    </p>
+    <p className="panel-desc">
+      A<sub>m×n</sub>x<sub>n×1</sub> = b<sub>m×1</sub> 也叫做<strong>线性方程组</strong> (system of linear equations)。
+    </p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">几何视角：线性变换</h3>
+    <p className="panel-desc">
+      从几何视角来看，矩阵 A 完成的是<strong>线性变换</strong> (linear transformation)。矩阵 A 把方方正正的方格，变成平行四边形网格，不同的是网格为平行四边形。
+    </p>
+    <p className="panel-desc">
+      标准基 [e₁, e₂] 和 [a₁, a₂] 都叫做空间 ℝ² 的<strong>基底</strong> (base)。
+    </p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">从正圆到旋转椭圆</h3>
+    <p className="panel-desc">
+      我们可以把一个单位圆转化为旋转椭圆。任意向量 x 起点为原点，终点落在单位圆上，经过 A 的线性变换变成 y = Ax。
+    </p>
+    <p className="panel-desc">
+      旋转椭圆的半长轴长度、半短轴长度、半短轴和横轴夹角约——要获得这些椭圆信息，我们需要一个线性代数利器——<strong>特征值分解</strong> (eigen decomposition)。
+    </p>
+  </div>
+</Section>
+
+<Section title="矩阵线性变换" lead="调节矩阵元素，观察单位圆如何变换为椭圆">
+  <MatrixTransform2D />
+</Section>
+
+<Section title="1.5 有数据的地方，定有统计" lead="统计视角：移动向量起点">
+  <div className="panel">
+    <h3 className="panel-title">向量起点为原点</h3>
+    <p className="panel-desc">
+      本节前文行向量的起点都是原点，即零向量 <strong>0</strong>。而平面 ℝ² 这个二维空间则"装下"了这 150 个行向量。
+    </p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">向量起点移动到质心</h3>
+    <p className="panel-desc">
+      但是，统计视角下，向量的起点移动到了数据<strong>质心</strong> (centroid)。所谓数据质心就是数据每一特征均值构成的向量。
+    </p>
+    <p className="panel-desc">
+      这一点也不难理解，大家回想一下，我们在计算方差、均方差、协方差、相关性系数等统计度量时，都会去均值。从向量角度来看，这相当于移动向量起点。
+    </p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">去均值化</h3>
+    <p className="panel-desc">
+      将整团数据云质心平移到原点，这个过程就是去均值过程。结果如图所示。数据矩阵 X 去均值化得到的数据矩阵记做 <strong>X̃</strong>，显然 X̃ 的质心位于原点 0。
+    </p>
+    <p className="panel-desc">
+      去均值并不影响数据的单位，横轴、纵轴的单位还都是厘米。
+    </p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">簇质心</h3>
+    <p className="panel-desc">
+      如果考虑数据标签的话，每一类标签样本数据都有自己质心，叫做<strong>簇质心</strong>。
+    </p>
+    <p className="panel-desc">
+      此外，本书最后三章——数据三步曲——会把数据、矩阵、向量、矩阵分解、空间、优化、统计等板块联结起来。
+    </p>
+  </div>
+</Section>
+
+<Section title="本章小结" lead="向量是连接数据与几何的桥梁">
+  <div className="panel">
+    <h3 className="panel-title">核心要点</h3>
+    <p className="panel-desc">• <strong>矩阵是数据的表格表示</strong>：数据矩阵 X 的行是样本，列是特征</p>
+    <p className="panel-desc">• <strong>向量是矩阵的行或列</strong>：行向量代表样本，列向量代表特征</p>
+    <p className="panel-desc">• <strong>向量有丰富的几何意义</strong>：方向、长度、投影、线性组合</p>
+    <p className="panel-desc">• <strong>矩阵代表线性变换</strong>：正圆变椭圆，方格变平行四边形</p>
+    <p className="panel-desc">• <strong>统计与向量</strong>：质心、去均值、协方差</p>
+  </div>
+  <div className="panel">
+    <h3 className="panel-title">下一章预告</h3>
+    <p className="panel-desc">
+      Ch02 将介绍向量的基本运算：加法、标量乘法、点积、向量夹角等。
+    </p>
+  </div>
+</Section>
+
+
+
+
+
